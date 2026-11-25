@@ -25,10 +25,10 @@ genrule(
     srcs = glob(["*.h"]) + ["//cyclone/library/std"],
     outs = ["manual.tex"],
     cmd = " ".join([
-        "$(location //cyclone/tools/cycdoc)",
+        "$(execpath //cyclone/tools/cycdoc)",
         "-I$(GENDIR)/cyclone/library/std/libc",
         "-cc $(CC)",
-        " ".join(["$(location %s)" % hdr for hdr in glob(["*.h"])]),
+        " ".join(["$(execpath %s)" % hdr for hdr in glob(["*.h"])]),
         "> $@",
     ]),
     tags = ["no-cross"],

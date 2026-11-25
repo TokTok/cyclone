@@ -6,10 +6,10 @@ genrule(
     srcs = ["sample.cyc"],
     outs = ["sample.c"],
     cmd = " ".join([
-        "$(location //cyclone/tools/cyclone)",
+        "$(execpath //cyclone/tools/cyclone)",
         #"  --inf",
-        "  $(location sample.cyc)",
-        "  -o $(location sample.c)",
+        "  $(execpath sample.cyc)",
+        "  -o $(execpath sample.c)",
     ]),
     tools = ["//cyclone/tools/cyclone"],
 )

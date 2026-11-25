@@ -14,10 +14,10 @@ load("@rules_shell//shell:sh_test.bzl", "sh_test")
         "-xc",
         "-E",
         "-isystem cyclone/testsuite/compiler/lib",
-        "$(location %s)" % cyc,
+        "$(execpath %s)" % cyc,
         "-o temp.cyc",
         "&&",
-        "$(location //cyclone/tools/cyclone)",
+        "$(execpath //cyclone/tools/cyclone)",
         "--manyerrors",
         "temp.cyc",
         "-o /dev/null",
@@ -36,8 +36,8 @@ load("@rules_shell//shell:sh_test.bzl", "sh_test")
     size = "small",
     srcs = ["runtest.sh"],
     args = [
-        "$(location %s)" % ref,
-        "$(location :%s_out)" % ref[:-4],
+        "$(rootpath %s)" % ref,
+        "$(rootpath :%s_out)" % ref[:-4],
     ],
     data = [
         ref,

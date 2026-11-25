@@ -13,7 +13,7 @@ genrule(
     name = "cycbison_simple_cyc",
     srcs = ["cycbison_simple"],
     outs = ["cycbison_simple.string.cyc"],
-    cmd = "$(location //cyclone/stage1/tools/stringify) $< > $@",
+    cmd = "$(execpath //cyclone/stage1/tools/stringify) $< > $@",
     tools = ["//cyclone/stage1/tools/stringify"],
 )
 

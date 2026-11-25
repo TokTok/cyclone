@@ -41,7 +41,7 @@ cc_binary(
 genrule(
     name = "gen_config",
     outs = ["config.c"],
-    cmd = "$(location :make-config) > $@",
+    cmd = "$(execpath :make-config) > $@",
     tools = [":make-config"],
 )
 
