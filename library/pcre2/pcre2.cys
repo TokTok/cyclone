@@ -391,7 +391,9 @@ cycstub {
     let re = pcre2_compile(p, PCRE2_ZERO_TERMINATED, options, &errorcode,
                            &erroroffset, NULL);
     if (!re) {
-      fprintf(stderr, "Error at position %d:\n%s\n", (int)erroroffset, p);
+      char message[256] @zeroterm = {for i < 255 : 0};
+      pcre2_get_error_message(errorcode, message);
+      fprintf(stderr, "Error at position %d: %s\n%s\n", (int)erroroffset, message, p);
       exit(1);
     }
     return re;

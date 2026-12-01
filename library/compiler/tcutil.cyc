@@ -2092,7 +2092,8 @@ bool coerce_to_bool(exp_t e) {
   if (!coerce_sint_type(e))
     switch (compress((type_t)e->topt)) {
       case &PointerType(_):
-        unchecked_cast(e, uint_type, Other_coercion);
+        // TODO(iphydf): Get a uintptr_type here.
+        unchecked_cast(e, ulonglong_type, Other_coercion);
         break;
       default:
         return false;

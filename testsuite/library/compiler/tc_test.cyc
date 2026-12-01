@@ -937,6 +937,21 @@ CT_SUITE_BEGIN(Tc)
       }
   }
 
+  void test_coerce_pointer_to_bool() {
+      // A pointer in a condition must keep all its bits: one whose low 32 bits
+      // are zero is not NULL.
+      exp_t e = signed_int_exp(0, 0);
+      e->topt = star_type(sint_type, heap_rgn_type, al_qual_type, empty_tqual(0), false_type, false_type);
+      CT_ASSERT(Tcutil::coerce_to_bool(e));
+      switch (compress((type_t)e->topt)) {
+      case &AppType(&IntCon(Unsigned, LongLong_sz), _):
+          CT_OK();
+          break;
+      default:
+          CT_FAILM("Expected a pointer in a condition to become unsigned long long");
+      }
+  }
+
 CT_SUITE_INIT
   CT_ADD_TEST(test_tc_init)
   CT_ADD_TEST(test_tc_empty)
@@ -963,6 +978,7 @@ CT_SUITE_INIT
   CT_ADD_TEST(test_tc_func_varargs)
   CT_ADD_TEST(test_tc_func_noreturn)
   CT_ADD_TEST(test_tc_typedef_attribute)
+  CT_ADD_TEST(test_coerce_pointer_to_bool)
 CT_SUITE_END
 
 CT_MAIN_BEGIN(print_level)
