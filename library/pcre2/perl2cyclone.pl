@@ -50,10 +50,10 @@ sub optionG {
 sub pcre_options {
     local $_ = shift;
     my $ret = "0";
-    if (/i/) { $ret .= "|PCRE_CASELESS"; }
-    if (/m/) { $ret .= "|PCRE_MULTILINE"; }
-    if (/s/) { $ret .= "|PCRE_DOTALL"; }
-    if (/x/) { $ret .= "|PCRE_EXTENDED"; }
+    if (/i/) { $ret .= "|PCRE2_CASELESS"; }
+    if (/m/) { $ret .= "|PCRE2_MULTILINE"; }
+    if (/s/) { $ret .= "|PCRE2_DOTALL"; }
+    if (/x/) { $ret .= "|PCRE2_EXTENDED"; }
     $ret =~ s/0\|//;
     return $ret;
 }
@@ -62,17 +62,17 @@ sub pcre_function {
     local $_ = shift;
     if (optionE) {
         if (optionG) {
-            return "PCRE_S_EG";
+            return "PCRE2_S_EG";
         }
         else {
-            return "PCRE_S_E";
+            return "PCRE2_S_E";
         }
     }
     elsif (optionG) {
-        return "pcre_s_g";
+        return "pcre2_s_g";
     }
     else {
-        return "pcre_s";
+        return "pcre2_s";
     }
 }
 
@@ -132,12 +132,12 @@ sub match2c {
     my $s = shift;
 
     if (($pat,$options) = ($s =~ /$matchpat1/)) {
-        print "pcre_m(t,\n";
+        print "pcre2_m(t,\n";
         print "\t", pat2c($pat), ",\n";
         print "\t", pcre_options($options), ");\n";
     }
     elsif (($pat,$options) = ($s =~ /$matchpat2/)) {
-        print "pcre_m(t,\n";
+        print "pcre2_m(t,\n";
         print "\t", pat2c($pat), ",\n";
         print "\t", pcre_options($options), ");\n";
     }

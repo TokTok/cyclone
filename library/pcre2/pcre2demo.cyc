@@ -1,0 +1,55 @@
+/* Cyclone using a C library: PCRE2's `pcre2demo`, for the first match only. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "cyclone/library/pcre2/pcre2.h"
+#include "cyclone/library/std/core.h"
+
+int main(int argc, const char ?`H ?`H argv) {
+  if (argc != 3) {
+    printf("Two arguments required: a regex and a subject string\n");
+    return 1;
+  }
+
+  int errornumber;
+  PCRE2_SIZE erroroffset;
+  let re = pcre2_compile(argv[1], PCRE2_ZERO_TERMINATED, 0, &errornumber,
+                         &erroroffset, NULL);
+  if (re == NULL) {
+    char ?buffer = calloc(256, sizeof(char));
+    pcre2_get_error_message(errornumber, buffer);
+    printf("PCRE2 compilation failed at offset %d: %s\n", (int)erroroffset,
+           buffer);
+    return 1;
+  }
+
+  let match_data = pcre2_match_data_create_from_pattern(re, NULL);
+  if (match_data == NULL) {
+    printf("Out of memory\n");
+    return 1;
+  }
+  let rc = pcre2_match(re, argv[2], PCRE2_ZERO_TERMINATED, 0, 0, match_data,
+                       NULL);
+  if (rc < 0) {
+    if (rc == PCRE2_ERROR_NOMATCH)
+      printf("No match\n");
+    else
+      printf("Matching error %d\n", rc);
+    return 1;
+  }
+
+  printf("Match succeeded\n");
+  /* 0 means the ovector was too small, which can't happen with match data
+     made from the pattern. */
+  let ovector = pcre2_get_ovector(match_data);
+  for (int i = 0; i < rc; i++) {
+    const char ?substring_start = argv[2] + ovector[2 * i];
+    int substring_length = ovector[2 * i + 1] - ovector[2 * i];
+    printf("%2d: %.*s\n", i, substring_length, substring_start);
+  }
+
+  pcre2_match_data_free(match_data);
+  pcre2_code_free(re);
+  return 0;
+}

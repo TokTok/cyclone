@@ -1,0 +1,36 @@
+load("//cyclone:build_defs.bzl", "buildlib", "cyc_library", "cyc_test")
+
+buildlib(
+    name = "pcre2_buildlib",
+    src = "pcre2.cys",
+    hdrs = ["pcre2.h"],
+    visibility = ["//cyclone/library/std:__pkg__"],
+    deps = ["@pcre2"],
+)
+
+cyc_library(
+    name = "pcre2",
+    srcs = [":pcre2_buildlib"],
+    cdeps = ["@pcre2"],
+    csrcs = [":pcre2_buildlib"],
+    visibility = ["//visibility:public"],
+    deps = ["//cyclone/library/std"],
+)
+
+cyc_test(
+    name = "pcre2demo",
+    size = "small",
+    srcs = ["pcre2demo.cyc"],
+    args = [
+        "a*p",
+        "aap",
+    ],
+    deps = [":pcre2"],
+)
+
+cyc_test(
+    name = "perl_test",
+    size = "small",
+    srcs = ["perl_test.cyc"],
+    deps = [":pcre2"],
+)

@@ -1,0 +1,551 @@
+pcre2.h:
+cpp {
+  #define PCRE2_CODE_UNIT_WIDTH 8
+}
+include {
+  PCRE2_ALLOW_EMPTY_CLASS
+  PCRE2_ALT_BSUX
+  PCRE2_ANCHORED
+  PCRE2_AUTO_CALLOUT
+  PCRE2_CASELESS
+  PCRE2_DOLLAR_ENDONLY
+  PCRE2_DOTALL
+  PCRE2_DUPNAMES
+  PCRE2_ENDANCHORED
+  PCRE2_EXTENDED
+  PCRE2_EXTENDED_MORE
+  PCRE2_FIRSTLINE
+  PCRE2_LITERAL
+  PCRE2_MATCH_UNSET_BACKREF
+  PCRE2_MULTILINE
+  PCRE2_NEVER_UCP
+  PCRE2_NEVER_UTF
+  PCRE2_NO_AUTO_CAPTURE
+  PCRE2_NO_AUTO_POSSESS
+  PCRE2_NO_DOTSTAR_ANCHOR
+  PCRE2_NO_START_OPTIMIZE
+  PCRE2_NO_UTF_CHECK
+  PCRE2_UCP
+  PCRE2_UNGREEDY
+  PCRE2_UTF
+  PCRE2_NOTBOL
+  PCRE2_NOTEOL
+  PCRE2_NOTEMPTY
+  PCRE2_NOTEMPTY_ATSTART
+  PCRE2_PARTIAL_SOFT
+  PCRE2_PARTIAL_HARD
+  PCRE2_ERROR_NOMATCH
+  PCRE2_ERROR_PARTIAL
+  PCRE2_ERROR_BADDATA
+  PCRE2_ERROR_BADOFFSET
+  PCRE2_ERROR_BADOPTION
+  PCRE2_ERROR_NOMEMORY
+  PCRE2_ERROR_NOSUBSTRING
+  PCRE2_ERROR_NOUNIQUESUBSTRING
+  PCRE2_ERROR_UNAVAILABLE
+  PCRE2_ERROR_UNSET
+  PCRE2_INFO_ALLOPTIONS
+  PCRE2_INFO_ARGOPTIONS
+  PCRE2_INFO_BACKREFMAX
+  PCRE2_INFO_CAPTURECOUNT
+  PCRE2_INFO_MINLENGTH
+  PCRE2_INFO_NAMECOUNT
+  PCRE2_INFO_NAMEENTRYSIZE
+  PCRE2_SIZE
+  PCRE2_UNSET
+  PCRE2_ZERO_TERMINATED
+  pcre2_code_8
+  pcre2_compile_context_8
+  pcre2_general_context_8
+  pcre2_match_context_8
+  pcre2_match_data_8
+}
+hstub {
+  /* The C header makes these names with macros, which Cyclone can't use. */
+  typedef pcre2_code_8 pcre2_code;
+  typedef pcre2_compile_context_8 pcre2_compile_context;
+  typedef pcre2_general_context_8 pcre2_general_context;
+  typedef pcre2_match_context_8 pcre2_match_context;
+  typedef pcre2_match_data_8 pcre2_match_data;
+
+  /* Lengths are checked against the strings, and may be
+     `PCRE2_ZERO_TERMINATED` as in C. */
+  pcre2_code *pcre2_compile(const char ?pattern, PCRE2_SIZE length,
+                            unsigned int options, int @errorcode,
+                            PCRE2_SIZE @erroroffset,
+                            pcre2_compile_context *ccontext);
+  void pcre2_code_free(pcre2_code *code);
+  int pcre2_pattern_info(const pcre2_code @code, unsigned int what,
+                         unsigned int @where);
+
+  pcre2_match_data *pcre2_match_data_create(unsigned int ovecsize,
+                                            pcre2_general_context *gcontext);
+  pcre2_match_data *pcre2_match_data_create_from_pattern(
+      const pcre2_code @code, pcre2_general_context *gcontext);
+  void pcre2_match_data_free(pcre2_match_data *match_data);
+  int pcre2_match(const pcre2_code @code, const char ?subject,
+                  PCRE2_SIZE length, PCRE2_SIZE startoffset,
+                  unsigned int options, pcre2_match_data @match_data,
+                  pcre2_match_context *mcontext);
+  unsigned int pcre2_get_ovector_count(pcre2_match_data @match_data);
+  /* The ovector of the last match: 2 offsets per captured substring. */
+  PCRE2_SIZE ?pcre2_get_ovector(pcre2_match_data @match_data);
+  int pcre2_get_error_message(int errorcode, char ?buffer);
+
+  int pcre2_substring_number_from_name(const pcre2_code @code,
+                                       const char @name);
+  int pcre2_substring_length_bynumber(pcre2_match_data @match_data,
+                                      unsigned int number,
+                                      PCRE2_SIZE @length);
+  int pcre2_substring_copy_bynumber(pcre2_match_data @match_data,
+                                    unsigned int number, char ?buffer,
+                                    PCRE2_SIZE @bufflen);
+  int pcre2_substring_copy_byname(pcre2_match_data @match_data,
+                                  const char @name, char ?buffer,
+                                  PCRE2_SIZE @bufflen);
+  /* Unlike C, the substring is on the Cyclone heap: nothing to free. */
+  int pcre2_substring_get_bynumber(pcre2_match_data @match_data,
+                                   unsigned int number,
+                                   char ?`H @bufferptr, PCRE2_SIZE @bufflen);
+  int pcre2_substring_get_byname(pcre2_match_data @match_data,
+                                 const char @name, char ?`H @bufferptr,
+                                 PCRE2_SIZE @bufflen);
+}
+cstub {
+#define PCRE2_CODE_UNIT_WIDTH 8
+#include <pcre2.h>
+  /* The unused `n` lets the Cyclone declaration give the result `n`
+     elements. */
+  PCRE2_SIZE *__stub_pcre2_get_ovector(pcre2_match_data *match_data,
+                                       size_t n) {
+    (void)n;
+    return pcre2_get_ovector_pointer(match_data);
+  }
+}
+cycstub {
+#include <string.h>
+  namespace Cpcre2 {
+    extern "C" pcre2_code *pcre2_compile_8(const char *pattern,
+                                           PCRE2_SIZE length,
+                                           unsigned int options,
+                                           int @errorcode,
+                                           PCRE2_SIZE @erroroffset,
+                                           pcre2_compile_context *ccontext);
+    extern "C" void pcre2_code_free_8(pcre2_code *code);
+    extern "C" int pcre2_pattern_info_8(const pcre2_code @code,
+                                        unsigned int what,
+                                        unsigned int @where);
+    extern "C" pcre2_match_data *pcre2_match_data_create_8(
+        unsigned int ovecsize, pcre2_general_context *gcontext);
+    extern "C" pcre2_match_data *pcre2_match_data_create_from_pattern_8(
+        const pcre2_code @code, pcre2_general_context *gcontext);
+    extern "C" void pcre2_match_data_free_8(pcre2_match_data *match_data);
+    extern "C" int pcre2_match_8(const pcre2_code @code,
+                                 const char *subject, PCRE2_SIZE length,
+                                 PCRE2_SIZE startoffset,
+                                 unsigned int options,
+                                 pcre2_match_data @match_data,
+                                 pcre2_match_context *mcontext);
+    extern "C" unsigned int pcre2_get_ovector_count_8(
+        pcre2_match_data @match_data);
+    extern "C" PCRE2_SIZE @{valueof(`i)} @nozeroterm
+      __stub_pcre2_get_ovector(pcre2_match_data @match_data, tag_t<`i> n);
+    extern "C" int pcre2_get_error_message_8(int errorcode,
+                                             char *@nozeroterm buffer,
+                                             PCRE2_SIZE bufflen);
+    extern "C" int pcre2_substring_number_from_name_8(const pcre2_code @code,
+                                                      const char @name);
+    extern "C" int pcre2_substring_length_bynumber_8(
+        pcre2_match_data @match_data, unsigned int number,
+        PCRE2_SIZE @length);
+    extern "C" int pcre2_substring_length_byname_8(
+        pcre2_match_data @match_data, const char @name, PCRE2_SIZE @length);
+    extern "C" int pcre2_substring_copy_bynumber_8(
+        pcre2_match_data @match_data, unsigned int number,
+        char *@nozeroterm buffer, PCRE2_SIZE @bufflen);
+    extern "C" int pcre2_substring_copy_byname_8(
+        pcre2_match_data @match_data, const char @name,
+        char *@nozeroterm buffer, PCRE2_SIZE @bufflen);
+  }
+
+  /* Replaces `PCRE2_ZERO_TERMINATED` with the string length. Returns false
+     if `length` is past the end of `s`. */
+  static int checked_length(const char ?s, PCRE2_SIZE @length) {
+    if (*length == PCRE2_ZERO_TERMINATED) {
+      *length = strlen(s);
+      return 1;
+    }
+    return *length <= numelts(s);
+  }
+
+  pcre2_code *pcre2_compile(const char ?pattern, PCRE2_SIZE length,
+                            unsigned int options, int @errorcode,
+                            PCRE2_SIZE @erroroffset,
+                            pcre2_compile_context *ccontext) {
+    if (!pattern || !checked_length(pattern, &length)) {
+      *errorcode = PCRE2_ERROR_BADDATA;
+      *erroroffset = 0;
+      return NULL;
+    }
+    return Cpcre2::pcre2_compile_8((const char *)pattern, length, options,
+                                   errorcode, erroroffset, ccontext);
+  }
+
+  void pcre2_code_free(pcre2_code *code) {
+    Cpcre2::pcre2_code_free_8(code);
+  }
+
+  /* Only the requests that write an `unsigned int`: others write other
+     types through `where`. */
+  int pcre2_pattern_info(const pcre2_code @code, unsigned int what,
+                         unsigned int @where) {
+    switch (what) {
+    case PCRE2_INFO_ALLOPTIONS:
+    case PCRE2_INFO_ARGOPTIONS:
+    case PCRE2_INFO_BACKREFMAX:
+    case PCRE2_INFO_CAPTURECOUNT:
+    case PCRE2_INFO_MINLENGTH:
+    case PCRE2_INFO_NAMECOUNT:
+    case PCRE2_INFO_NAMEENTRYSIZE:
+      return Cpcre2::pcre2_pattern_info_8(code, what, where);
+    default:
+      return PCRE2_ERROR_BADOPTION;
+    }
+  }
+
+  pcre2_match_data *pcre2_match_data_create(unsigned int ovecsize,
+                                            pcre2_general_context *gcontext) {
+    return Cpcre2::pcre2_match_data_create_8(ovecsize, gcontext);
+  }
+
+  pcre2_match_data *pcre2_match_data_create_from_pattern(
+      const pcre2_code @code, pcre2_general_context *gcontext) {
+    return Cpcre2::pcre2_match_data_create_from_pattern_8(code, gcontext);
+  }
+
+  void pcre2_match_data_free(pcre2_match_data *match_data) {
+    Cpcre2::pcre2_match_data_free_8(match_data);
+  }
+
+  int pcre2_match(const pcre2_code @code, const char ?subject,
+                  PCRE2_SIZE length, PCRE2_SIZE startoffset,
+                  unsigned int options, pcre2_match_data @match_data,
+                  pcre2_match_context *mcontext) {
+    if (!subject || !checked_length(subject, &length))
+      return PCRE2_ERROR_BADDATA;
+    if (startoffset > length)
+      return PCRE2_ERROR_BADOFFSET;
+    return Cpcre2::pcre2_match_8(code, (const char *)subject, length,
+                                 startoffset, options, match_data, mcontext);
+  }
+
+  unsigned int pcre2_get_ovector_count(pcre2_match_data @match_data) {
+    return Cpcre2::pcre2_get_ovector_count_8(match_data);
+  }
+
+  PCRE2_SIZE ?pcre2_get_ovector(pcre2_match_data @match_data) {
+    let n<`i> = 2 * Cpcre2::pcre2_get_ovector_count_8(match_data);
+    let ovector = Cpcre2::__stub_pcre2_get_ovector(match_data, n);
+    return Core::mkfat(ovector, sizeof(PCRE2_SIZE), n);
+  }
+
+  int pcre2_get_error_message(int errorcode, char ?buffer) {
+    if (numelts(buffer) == 0)
+      return PCRE2_ERROR_NOMEMORY;
+    return Cpcre2::pcre2_get_error_message_8(
+        errorcode, (char *@nozeroterm)buffer, numelts(buffer));
+  }
+
+  int pcre2_substring_number_from_name(const pcre2_code @code,
+                                       const char @name) {
+    return Cpcre2::pcre2_substring_number_from_name_8(code, name);
+  }
+
+  int pcre2_substring_length_bynumber(pcre2_match_data @match_data,
+                                      unsigned int number,
+                                      PCRE2_SIZE @length) {
+    return Cpcre2::pcre2_substring_length_bynumber_8(match_data, number,
+                                                     length);
+  }
+
+  int pcre2_substring_copy_bynumber(pcre2_match_data @match_data,
+                                    unsigned int number, char ?buffer,
+                                    PCRE2_SIZE @bufflen) {
+    if (*bufflen > numelts(buffer) || numelts(buffer) == 0)
+      return PCRE2_ERROR_NOMEMORY;
+    return Cpcre2::pcre2_substring_copy_bynumber_8(
+        match_data, number, (char *@nozeroterm)buffer, bufflen);
+  }
+
+  int pcre2_substring_copy_byname(pcre2_match_data @match_data,
+                                  const char @name, char ?buffer,
+                                  PCRE2_SIZE @bufflen) {
+    if (*bufflen > numelts(buffer) || numelts(buffer) == 0)
+      return PCRE2_ERROR_NOMEMORY;
+    return Cpcre2::pcre2_substring_copy_byname_8(
+        match_data, name, (char *@nozeroterm)buffer, bufflen);
+  }
+
+  int pcre2_substring_get_bynumber(pcre2_match_data @match_data,
+                                   unsigned int number,
+                                   char ?`H @bufferptr, PCRE2_SIZE @bufflen) {
+    PCRE2_SIZE length = 0;
+    let rc = pcre2_substring_length_bynumber(match_data, number, &length);
+    if (rc < 0)
+      return rc;
+    char ?`H buffer = calloc(length + 1, sizeof(char));
+    if (!buffer)
+      return PCRE2_ERROR_NOMEMORY;
+    *bufflen = length + 1;
+    rc = pcre2_substring_copy_bynumber(match_data, number, buffer, bufflen);
+    if (rc < 0)
+      return rc;
+    *bufferptr = buffer;
+    return rc;
+  }
+
+  int pcre2_substring_get_byname(pcre2_match_data @match_data,
+                                 const char @name, char ?`H @bufferptr,
+                                 PCRE2_SIZE @bufflen) {
+    PCRE2_SIZE length = 0;
+    let rc = Cpcre2::pcre2_substring_length_byname_8(match_data, name,
+                                                     &length);
+    if (rc < 0)
+      return rc;
+    char ?`H buffer = calloc(length + 1, sizeof(char));
+    if (!buffer)
+      return PCRE2_ERROR_NOMEMORY;
+    *bufflen = length + 1;
+    rc = pcre2_substring_copy_byname(match_data, name, buffer, bufflen);
+    if (rc < 0)
+      return rc;
+    *bufferptr = buffer;
+    return rc;
+  }
+}
+hstub {
+#include "cyclone/library/std/buffer.h"
+#include "cyclone/library/std/list.h"
+  /* For code ported from Perl (see `perl2cyclone.pl`). A bad pattern is a
+     bug in the program: these print it and exit. */
+  pcre2_code @pcre2_compile_or_exit(const char ?p, unsigned int options);
+  pcre2_match_data @pcre2_match_data_or_exit(const pcre2_code @re);
+  /* Adds `r` to `buf`, with `$&`, `$1` etc. replaced as in Perl. */
+  void pcre2_add_replacement(Buffer::T buf, const char ?s,
+                             PCRE2_SIZE ?ovector, const char ?r);
+  char ?pcre2_s_g(const char ?s, const char ?p, const char ?r,
+                  unsigned int options);
+  char ?pcre2_s(const char ?s, const char ?p, const char ?r,
+                unsigned int options);
+  int pcre2_m(const char ?s, const char ?p, unsigned int options);
+  int pcre2_chomp(char ?s);
+  int pcre2_chop(char ?s);
+  List::list_t<char ?@> pcre2_split(const char ?p, unsigned int options,
+                                    const char ?s);
+}
+hstub {
+  /* Like Perl's s/p/r/eg: r is an expression that adds the replacement to
+     _buf, e.g. REPLACE("$1"), STRING(x) or one using DOLLAR(n). */
+#define PCRE2_S_EG(s,p,r,options) ({                                    \
+      let _s = s;                                                       \
+      let _re = pcre2_compile_or_exit(p, options);                      \
+      let _md = pcre2_match_data_or_exit(_re);                          \
+      let _ovector = pcre2_get_ovector(_md);                            \
+      let _buf = Buffer::create(10);                                    \
+      let _slen = strlen(_s);                                           \
+      PCRE2_SIZE _startoffset = 0;                                      \
+                                                                        \
+      while (_startoffset <= _slen && /* <= to match the empty string at the end */ \
+             pcre2_match(_re,_s,_slen,_startoffset,0,_md,NULL) >= 0) {  \
+        let _start = _ovector[0];                                       \
+        let _after = _ovector[1];                                       \
+        Buffer::add_substring(_buf,_s,(int)_startoffset,(int)(_start-_startoffset)); \
+        r;                                                              \
+        _startoffset = _after;                                          \
+        if (_startoffset == _start) {                                   \
+          /* Skip a character after an empty match. Otherwise it matches again. */ \
+          if (_startoffset == _slen)                                    \
+            break;                                                      \
+          Buffer::add_char(_buf,_s[_startoffset]);                      \
+          _startoffset++;                                               \
+        }                                                               \
+      }                                                                 \
+      Buffer::add_string(_buf,_s+_startoffset);                         \
+      pcre2_match_data_free(_md);                                       \
+      pcre2_code_free(_re);                                             \
+      Buffer::contents(_buf);                                           \
+    })
+#define REPLACE(x) pcre2_add_replacement(_buf,_s,_ovector,x)
+#define STRING(x) Buffer::add_string(_buf,x);
+#define DOLLAR(x) ({ let _start = _ovector[2*(x)]; let _after = _ovector[2*(x)+1]; \
+      (_start == PCRE2_UNSET || _after == PCRE2_UNSET) ? strdup("") : substring(_s,(int)_start,(int)(_after-_start)); })
+}
+cycstub {
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+  pcre2_code @pcre2_compile_or_exit(const char ?p, unsigned int options) {
+    int errorcode;
+    PCRE2_SIZE erroroffset;
+    let re = pcre2_compile(p, PCRE2_ZERO_TERMINATED, options, &errorcode,
+                           &erroroffset, NULL);
+    if (!re) {
+      fprintf(stderr, "Error at position %d:\n%s\n", (int)erroroffset, p);
+      exit(1);
+    }
+    return re;
+  }
+
+  pcre2_match_data @pcre2_match_data_or_exit(const pcre2_code @re) {
+    let md = pcre2_match_data_create_from_pattern(re, NULL);
+    if (!md) {
+      fprintf(stderr, "Out of memory\n");
+      exit(1);
+    }
+    return md;
+  }
+
+  /* Throws `Array_bounds` for a back reference to a group the pattern
+     doesn't have. */
+  void pcre2_add_replacement(Buffer::T buf, const char ?s,
+                             PCRE2_SIZE ?ovector, const char ?r) {
+    let len = strlen(r);
+    for (let i = 0; i < len; i++) {
+      let c = r[i];
+      if (c != '$') {
+        Buffer::add_char(buf, c);
+        continue;
+      }
+      i++;
+      if (i >= len) {
+        Buffer::add_char(buf, '$');
+        return;
+      }
+      c = r[i];
+      switch (c) {
+      case '`':
+        Buffer::add_substring(buf, s, 0, (int)ovector[0]);
+        break;
+      case '\'':
+        Buffer::add_string(buf, s + ovector[1]);
+        break;
+      case '&':
+        Buffer::add_substring(buf, s, (int)ovector[0],
+                              (int)(ovector[1] - ovector[0]));
+        break;
+      default:
+        if (!isdigit(c)) {
+          Buffer::add_char(buf, '$');
+          Buffer::add_char(buf, c);
+          break;
+        }
+        unsigned int backref = 0;
+        int backreflen = 0;
+        for (; r[i + backreflen]; backreflen++) {
+          let d = r[i + backreflen];
+          if (!isdigit(d))
+            break;
+          backref = backref * 10 + (d - '0');
+        }
+        let start = ovector[2 * backref];
+        let after = ovector[2 * backref + 1];
+        if (start != PCRE2_UNSET && after != PCRE2_UNSET)
+          Buffer::add_substring(buf, s, (int)start, (int)(after - start));
+        i += backreflen - 1; /* The loop adds 1. */
+        break;
+      }
+    }
+  }
+
+  char ?pcre2_s_g(const char ?s, const char ?p, const char ?r,
+                  unsigned int options) {
+    return PCRE2_S_EG(s, p, REPLACE(r), options);
+  }
+
+  char ?pcre2_s(const char ?s, const char ?p, const char ?r,
+                unsigned int options) {
+    let re = pcre2_compile_or_exit(p, options);
+    let md = pcre2_match_data_or_exit(re);
+    char ?res;
+    if (pcre2_match(re, s, PCRE2_ZERO_TERMINATED, 0, 0, md, NULL) >= 0) {
+      let ovector = pcre2_get_ovector(md);
+      let buf = Buffer::create(strlen(s));
+      Buffer::add_substring(buf, s, 0, (int)ovector[0]);
+      pcre2_add_replacement(buf, s, ovector, r);
+      Buffer::add_string(buf, s + ovector[1]);
+      res = Buffer::contents(buf);
+    } else {
+      res = strdup(s);
+    }
+    pcre2_match_data_free(md);
+    pcre2_code_free(re);
+    return res;
+  }
+
+  int pcre2_m(const char ?s, const char ?p, unsigned int options) {
+    int errorcode;
+    PCRE2_SIZE erroroffset;
+    let re = pcre2_compile(p, PCRE2_ZERO_TERMINATED, options, &errorcode,
+                           &erroroffset, NULL);
+    if (!re)
+      return 0;
+    let md = pcre2_match_data_create_from_pattern(re, NULL);
+    if (!md) {
+      pcre2_code_free(re);
+      return 0;
+    }
+    let matched = pcre2_match(re, s, PCRE2_ZERO_TERMINATED, 0, 0, md, NULL) >= 0;
+    pcre2_match_data_free(md);
+    pcre2_code_free(re);
+    return matched;
+  }
+
+  /* NB: we don't emulate Perl's "paragraph mode". */
+  int pcre2_chomp(char ?s) {
+    let len = strlen(s);
+    if (len > 0 && s[len - 1] == '\n') {
+      s[len - 1] = '\0';
+      return 1;
+    }
+    return 0;
+  }
+
+  int pcre2_chop(char ?s) {
+    let len = strlen(s);
+    if (!len)
+      return 0;
+    let old = s[len - 1];
+    s[len - 1] = '\0';
+    return old;
+  }
+
+  List::list_t<char ?@> pcre2_split(const char ?p, unsigned int options,
+                                    const char ?s) {
+    let re = pcre2_compile_or_exit(p, options);
+    let md = pcre2_match_data_or_exit(re);
+    let ovector = pcre2_get_ovector(md);
+    List::list_t<char ?`H@`H> res = NULL;
+    let slen = strlen(s);
+    PCRE2_SIZE startoffset = 0;
+    int was_empty_match = 0;
+
+    while (startoffset <= slen && /* <= to match the empty string at the end */
+           pcre2_match(re, s, slen, startoffset + was_empty_match, 0, md,
+                       NULL) >= 0) {
+      let start = ovector[0];
+      let after = ovector[1];
+      res = new List::List(new substring(s, (int)startoffset,
+                                         (int)(start - startoffset)), res);
+      startoffset = after;
+      /* Skip a character after an empty match. Otherwise it matches again. */
+      was_empty_match = startoffset == start;
+    }
+    if (startoffset < slen)
+      res = new List::List(new strdup(s + startoffset), res);
+    pcre2_match_data_free(md);
+    pcre2_code_free(re);
+    return List::imp_rev(res);
+  }
+}
+;

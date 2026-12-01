@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <string.h>
+
+#include "cyclone/library/pcre2/pcre2.h"
+#include "cyclone/library/std/core.h"
+#include "cyclone/library/std/list.h"
+
+static int failures = 0;
+
+static void expect(const char ?what, const char ?got, const char ?want) {
+  if (strcmp(got, want) != 0) {
+    printf("%s: got \"%s\", want \"%s\"\n", what, got, want);
+    failures++;
+  }
+}
+
+int main() {
+  expect("s", pcre2_s("hello world", "o", "0", 0), "hell0 world");
+  expect("s with $1", pcre2_s("key=value", "(\\w+)=(\\w+)", "$2=$1", 0),
+         "value=key");
+  expect("s_g", pcre2_s_g("hello world", "o", "0", 0), "hell0 w0rld");
+  expect("s_g with $&", pcre2_s_g("abc", "b", "[$&]", 0), "a[b]c");
+  /* Perl: "b" =~ s/a*\/x/g gives "xbx". */
+  let empty = pcre2_s_g("b", "a*", "x", 0);
+  expect("s_g empty matches", empty, "xbx");
+  /* Exactly the string and its final zero. */
+  if (numelts(empty) != strlen(empty) + 1) {
+    printf("s_g empty matches: %d elements for \"xbx\"\n", (int)numelts(empty));
+    failures++;
+  }
+  expect("s caseless", pcre2_s("Hello", "h", "j", PCRE2_CASELESS), "jello");
+
+  if (!pcre2_m("hello", "l+", 0) || pcre2_m("hello", "z", 0)) {
+    printf("m: wrong answer\n");
+    failures++;
+  }
+
+  let parts = pcre2_split(",", 0, "a,b,c");
+  let n = List::length(parts);
+  if (n != 3) {
+    printf("split: got %d parts, want 3\n", n);
+    failures++;
+  } else {
+    expect("split 0", *List::nth(parts, 0), "a");
+    expect("split 2", *List::nth(parts, 2), "c");
+  }
+
+  char ?line = strdup("text\n");
+  if (!pcre2_chomp(line))
+    failures++;
+  expect("chomp", line, "text");
+
+  return failures != 0;
+}
