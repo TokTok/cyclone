@@ -90,6 +90,11 @@ typedef struct GC_head {
   __attribute__((aligned)) size_t size;
 } GC_head;
 
+/* Without a GC, most of what GC_malloc returns is never freed. That's fine for
+   now, so we tell LeakSanitizer not to report it. */
+int __lsan_is_turned_off(void);
+int __lsan_is_turned_off(void) { return 1; }
+
 void GC_init(void) {
   /* 4MiB of spare memory in case of OOM. */
   GC_spare_memory = GC_malloc_atomic(4 * 1024 * 1024);

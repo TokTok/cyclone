@@ -1,0 +1,21 @@
+#include "cyclone/testsuite/cyctest.h"
+
+CT_SUITE_BEGIN(Comprehension)
+
+void begin() { }
+void end() { }
+
+void test_new_zeroterm_comprehension() {
+  char ?s = new {for i < 3 : 'a'};
+  CT_ASSERT(numelts(s) == 4);
+  CT_ASSERT(s[2] == 'a');
+  CT_ASSERT(s[3] == '\0');
+}
+
+CT_SUITE_INIT
+CT_ADD_TEST(test_new_zeroterm_comprehension)
+CT_SUITE_END
+
+CT_MAIN_BEGIN(print_level)
+CT_SUITE_REGISTER(Comprehension);
+CT_MAIN_END(print_level)

@@ -2478,10 +2478,13 @@ void exp_to_c(env_t nv, exp_t e) {
         // the bounds expression here (which could have effects.)  So we
         // change the bounds expression on the comprehension to be lenvar.
         switch (e1->r) {
-          case &Comprehension_e(_, *bd, _, _):
-            fallthru(bd);
-          case &ComprehensionNoinit_e(*bd, _, _):
+          case &Comprehension_e(_, *bd, _, zt):
+            fallthru(bd, zt);
+          case &ComprehensionNoinit_e(*bd, _, zt):
             *bd = deep_copy(lenexp);
+            // For a zero-terminated array, lenvar also counts the terminator.
+            if (zt)
+              *bd = set_type(prim2_exp(Minus, *bd, set_type(uint_exp(1, DL), uint_type), DL), uint_type);
             break;
           default:
             break;
