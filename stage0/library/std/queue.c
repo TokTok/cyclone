@@ -83,39 +83,39 @@ _TF->rear= y;goto _TL17;_TL16: _TL17: goto _TL10;_TL12:
 # 121
  y= x;_T10= x;x= _T10->tl;goto _TL11;_TL10:;}
 # 136
-void*Cyc_Queue_take_match(struct _RegionHandle*r,struct Cyc_Queue_Queue*q,long(*f)(void*,void*),void*env){long _T0;long _T1;long _T2;long _T3;void*_T4;long _T5;long _T6;struct _RegionHandle*_T7;struct Cyc_Queue_Queue*_T8;void*_T9;struct _RegionHandle _TA=_new_region(0U,"g");struct _RegionHandle*g=& _TA;_push_region(g);{
+void*Cyc_Queue_take_match(struct _RegionHandle*r,struct Cyc_Queue_Queue*q,const struct _CycFn*f,void*env){long _T0;long _T1;void(*_T2)(void);void*(*_T3)(const struct _CycFn*self,void*,void*);void*_T4;long _T5;long _T6;long _T7;void*_T8;long _T9;long _TA;struct _RegionHandle*_TB;struct Cyc_Queue_Queue*_TC;void*_TD;struct _RegionHandle _TE=_new_region(0U,"g");struct _RegionHandle*g=& _TE;_push_region(g);{
 # 138
 struct Cyc_Queue_Queue*saveq=Cyc_Queue_rcreate(g);
 void*x=0;
 long ok=0;_T0= 
 # 143
-Cyc_Queue_is_empty(q);if(!_T0)goto _TL18;{void*_TB=0;_npop_handler(0);return _TB;}_TL18:
+Cyc_Queue_is_empty(q);if(!_T0)goto _TL18;{void*_TF=0;_npop_handler(0);return _TF;}_TL18:
 # 147
- _TL1A: x= Cyc_Queue_ptr_take(q);_T1= 
-f(env,x);if(!_T1)goto _TL1C;
+ _TL1A: x= Cyc_Queue_ptr_take(q);{const struct _CycFn*_TF=f;_T2= _TF->call;_T3= (void*(*)(const struct _CycFn*self,void*,void*))_T2;_T4= _T3(_TF,env,x);_T5= (long)_T4;_T1= (long)_T5;}
+if(!_T1)goto _TL1C;
 ok= 1;goto _TL1D;_TL1C: _TL1D:
- Cyc_Queue_rpush(g,saveq,x);_T2= ok;
-if(!_T2)goto _TL1E;goto _TL1B;_TL1E: _T3= 
+ Cyc_Queue_rpush(g,saveq,x);_T6= ok;
+if(!_T6)goto _TL1E;goto _TL1B;_TL1E: _T7= 
 # 153
 Cyc_Queue_is_empty(q);
 # 146
-if(_T3)goto _TL1B;else{goto _TL1A;}_TL1B: _T5= ok;
+if(_T7)goto _TL1B;else{goto _TL1A;}_TL1B: _T9= ok;
 # 155
-if(!_T5)goto _TL20;_T4= Cyc_Queue_ptr_take(saveq);goto _TL21;_TL20: _T4= 0;_TL21: x= _T4;
+if(!_T9)goto _TL20;_T8= Cyc_Queue_ptr_take(saveq);goto _TL21;_TL20: _T8= 0;_TL21: x= _T8;
 # 158
-_TL22: _T6= Cyc_Queue_is_empty(saveq);if(_T6)goto _TL24;else{goto _TL23;}
-_TL23: _T7= r;_T8= q;_T9= Cyc_Queue_ptr_take(saveq);Cyc_Queue_rpush(_T7,_T8,_T9);goto _TL22;_TL24: {void*_TB=x;_npop_handler(0);return _TB;}}_pop_region();}
+_TL22: _TA= Cyc_Queue_is_empty(saveq);if(_TA)goto _TL24;else{goto _TL23;}
+_TL23: _TB= r;_TC= q;_TD= Cyc_Queue_ptr_take(saveq);Cyc_Queue_rpush(_TB,_TC,_TD);goto _TL22;_TL24: {void*_TF=x;_npop_handler(0);return _TF;}}_pop_region();}
 # 164
 int Cyc_Queue_length(struct Cyc_Queue_Queue*q){struct Cyc_Queue_Queue*_T0;unsigned _T1;int _T2;_T0= q;_T1= _T0->len;_T2= (int)_T1;return _T2;}
 # 167
-void Cyc_Queue_iter(void(*f)(void*),struct Cyc_Queue_Queue*q){struct Cyc_Queue_Queue*_T0;struct Cyc_List_List*_T1;void*_T2;struct Cyc_List_List*_T3;_T0= q;{
+void Cyc_Queue_iter(const struct _CycFn*f,struct Cyc_Queue_Queue*q){struct Cyc_Queue_Queue*_T0;void(*_T1)(void);void(*_T2)(const struct _CycFn*self,void*);struct Cyc_List_List*_T3;void*_T4;struct Cyc_List_List*_T5;_T0= q;{
 struct Cyc_List_List*x=_T0->front;_TL28: if(x!=0)goto _TL26;else{goto _TL27;}
-_TL26: _T1= x;_T2= _T1->hd;f(_T2);_T3= x;
+_TL26:{const struct _CycFn*_T6=f;_T1= _T6->call;_T2= (void(*)(const struct _CycFn*self,void*))_T1;_T3= x;_T4= _T3->hd;_T2(_T6,_T4);}_T5= x;
 # 168
-x= _T3->tl;goto _TL28;_TL27:;}}
+x= _T5->tl;goto _TL28;_TL27:;}}
 # 171
-void Cyc_Queue_app(void*(*f)(void*),struct Cyc_Queue_Queue*q){struct Cyc_Queue_Queue*_T0;struct Cyc_List_List*_T1;void*_T2;struct Cyc_List_List*_T3;_T0= q;{
+void Cyc_Queue_app(const struct _CycFn*f,struct Cyc_Queue_Queue*q){struct Cyc_Queue_Queue*_T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*);struct Cyc_List_List*_T3;void*_T4;struct Cyc_List_List*_T5;_T0= q;{
 struct Cyc_List_List*x=_T0->front;_TL2C: if(x!=0)goto _TL2A;else{goto _TL2B;}
-_TL2A: _T1= x;_T2= _T1->hd;f(_T2);_T3= x;
+_TL2A:{const struct _CycFn*_T6=f;_T1= _T6->call;_T2= (void*(*)(const struct _CycFn*self,void*))_T1;_T3= x;_T4= _T3->hd;_T2(_T6,_T4);}_T5= x;
 # 172
-x= _T3->tl;goto _TL2C;_TL2B:;}}
+x= _T5->tl;goto _TL2C;_TL2B:;}}

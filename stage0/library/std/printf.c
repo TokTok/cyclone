@@ -27,37 +27,37 @@ _tag_fat("unsigned long long *",sizeof(char),21U);return _TA;};}
 static void*Cyc_badarg(struct _fat_ptr s){struct Cyc_Core_Invalid_argument_exn_struct*_T0;void*_T1;void*_T2;void*_T3;{struct Cyc_Core_Invalid_argument_exn_struct*_T4=_cycalloc(sizeof(struct Cyc_Core_Invalid_argument_exn_struct));_T4->tag= Cyc_Core_Invalid_argument;
 _T4->f1= s;_T0= (struct Cyc_Core_Invalid_argument_exn_struct*)_T4;}_T1= (void*)_T0;_T2= _rethrow(_T1);_T3= (void*)_T2;return _T3;}
 # 106
-static int Cyc_va_arg_int(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;int _T6;int(*_T7)(struct _fat_ptr);struct _fat_ptr _T8;int _T9;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
-void*_TA=*_T2;unsigned long _TB;_T3= (int*)_TA;_T4= *_T3;if(_T4!=1)goto _TL1;{struct Cyc_Int_pa_PrintArg_struct*_TC=(struct Cyc_Int_pa_PrintArg_struct*)_TA;_TB= _TC->f1;}{unsigned long i=_TB;_T5= i;_T6= (int)_T5;
-return _T6;}_TL1:{
-int(*_TC)(struct _fat_ptr)=(int(*)(struct _fat_ptr))Cyc_badarg;_T7= _TC;}_T8= _tag_fat("printf expected int",sizeof(char),20U);_T9= _T7(_T8);return _T9;;}}
+static int Cyc_va_arg_int(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;int _T6;struct _fat_ptr _T7;void*_T8;long _T9;int _TA;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
+void*_TB=*_T2;unsigned long _TC;_T3= (int*)_TB;_T4= *_T3;if(_T4!=1)goto _TL1;{struct Cyc_Int_pa_PrintArg_struct*_TD=(struct Cyc_Int_pa_PrintArg_struct*)_TB;_TC= _TD->f1;}{unsigned long i=_TC;_T5= i;_T6= (int)_T5;
+return _T6;}_TL1: _T7= 
+_tag_fat("printf expected int",sizeof(char),20U);_T8= Cyc_badarg(_T7);_T9= (long)_T8;_TA= (int)_T9;return _TA;;}}
 # 113
-static long Cyc_va_arg_long(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;long _T6;long(*_T7)(struct _fat_ptr);struct _fat_ptr _T8;long _T9;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
-void*_TA=*_T2;unsigned long _TB;_T3= (int*)_TA;_T4= *_T3;if(_T4!=1)goto _TL3;{struct Cyc_Int_pa_PrintArg_struct*_TC=(struct Cyc_Int_pa_PrintArg_struct*)_TA;_TB= _TC->f1;}{unsigned long i=_TB;_T5= i;_T6= (long)_T5;
-return _T6;}_TL3:{
-long(*_TC)(struct _fat_ptr)=(long(*)(struct _fat_ptr))Cyc_badarg;_T7= _TC;}_T8= _tag_fat("printf expected int",sizeof(char),20U);_T9= _T7(_T8);return _T9;;}}
+static long Cyc_va_arg_long(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;long _T6;struct _fat_ptr _T7;void*_T8;long _T9;long _TA;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
+void*_TB=*_T2;unsigned long _TC;_T3= (int*)_TB;_T4= *_T3;if(_T4!=1)goto _TL3;{struct Cyc_Int_pa_PrintArg_struct*_TD=(struct Cyc_Int_pa_PrintArg_struct*)_TB;_TC= _TD->f1;}{unsigned long i=_TC;_T5= i;_T6= (long)_T5;
+return _T6;}_TL3: _T7= 
+_tag_fat("printf expected int",sizeof(char),20U);_T8= Cyc_badarg(_T7);_T9= (long)_T8;_TA= (long)_T9;return _TA;;}}
 # 120
-static long long Cyc_va_arg_longlong(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long long _T5;long long _T6;int(*_T7)(struct _fat_ptr);struct _fat_ptr _T8;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
-void*_T9=*_T2;unsigned long long _TA;_T3= (int*)_T9;_T4= *_T3;if(_T4!=2)goto _TL5;{struct Cyc_LongLong_pa_PrintArg_struct*_TB=(struct Cyc_LongLong_pa_PrintArg_struct*)_T9;_TA= _TB->f1;}{unsigned long long i=_TA;_T5= i;_T6= (long long)_T5;
-return _T6;}_TL5:{
+static long long Cyc_va_arg_longlong(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long long _T5;long long _T6;struct _fat_ptr _T7;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
+void*_T8=*_T2;unsigned long long _T9;_T3= (int*)_T8;_T4= *_T3;if(_T4!=2)goto _TL5;{struct Cyc_LongLong_pa_PrintArg_struct*_TA=(struct Cyc_LongLong_pa_PrintArg_struct*)_T8;_T9= _TA->f1;}{unsigned long long i=_T9;_T5= i;_T6= (long long)_T5;
+return _T6;}_TL5: _T7= 
 # 124
-int(*_TB)(struct _fat_ptr)=(int(*)(struct _fat_ptr))Cyc_badarg;_T7= _TB;}_T8= _tag_fat("printf expected int",sizeof(char),20U);_T7(_T8);
+_tag_fat("printf expected int",sizeof(char),20U);Cyc_badarg(_T7);
 return 0;;}}
 # 130
-static unsigned long Cyc_va_arg_uint(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;unsigned long(*_T6)(struct _fat_ptr);struct _fat_ptr _T7;unsigned long _T8;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
-void*_T9=*_T2;unsigned long _TA;_T3= (int*)_T9;_T4= *_T3;if(_T4!=1)goto _TL7;{struct Cyc_Int_pa_PrintArg_struct*_TB=(struct Cyc_Int_pa_PrintArg_struct*)_T9;_TA= _TB->f1;}{unsigned long i=_TA;_T5= i;
-return _T5;}_TL7:{
-unsigned long(*_TB)(struct _fat_ptr)=(unsigned long(*)(struct _fat_ptr))Cyc_badarg;_T6= _TB;}_T7= _tag_fat("printf expected int",sizeof(char),20U);_T8= _T6(_T7);return _T8;;}}
+static unsigned long Cyc_va_arg_uint(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;struct _fat_ptr _T6;void*_T7;long _T8;unsigned long _T9;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
+void*_TA=*_T2;unsigned long _TB;_T3= (int*)_TA;_T4= *_T3;if(_T4!=1)goto _TL7;{struct Cyc_Int_pa_PrintArg_struct*_TC=(struct Cyc_Int_pa_PrintArg_struct*)_TA;_TB= _TC->f1;}{unsigned long i=_TB;_T5= i;
+return _T5;}_TL7: _T6= 
+_tag_fat("printf expected int",sizeof(char),20U);_T7= Cyc_badarg(_T6);_T8= (long)_T7;_T9= (unsigned long)_T8;return _T9;;}}
 # 137
-static unsigned long Cyc_va_arg_ulong(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;unsigned long(*_T6)(struct _fat_ptr);struct _fat_ptr _T7;unsigned long _T8;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
-void*_T9=*_T2;unsigned long _TA;_T3= (int*)_T9;_T4= *_T3;if(_T4!=1)goto _TL9;{struct Cyc_Int_pa_PrintArg_struct*_TB=(struct Cyc_Int_pa_PrintArg_struct*)_T9;_TA= _TB->f1;}{unsigned long i=_TA;_T5= i;
-return _T5;}_TL9:{
-unsigned long(*_TB)(struct _fat_ptr)=(unsigned long(*)(struct _fat_ptr))Cyc_badarg;_T6= _TB;}_T7= _tag_fat("printf expected int",sizeof(char),20U);_T8= _T6(_T7);return _T8;;}}
+static unsigned long Cyc_va_arg_ulong(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long _T5;struct _fat_ptr _T6;void*_T7;long _T8;unsigned long _T9;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
+void*_TA=*_T2;unsigned long _TB;_T3= (int*)_TA;_T4= *_T3;if(_T4!=1)goto _TL9;{struct Cyc_Int_pa_PrintArg_struct*_TC=(struct Cyc_Int_pa_PrintArg_struct*)_TA;_TB= _TC->f1;}{unsigned long i=_TB;_T5= i;
+return _T5;}_TL9: _T6= 
+_tag_fat("printf expected int",sizeof(char),20U);_T7= Cyc_badarg(_T6);_T8= (long)_T7;_T9= (unsigned long)_T8;return _T9;;}}
 # 144
-static unsigned long long Cyc_va_arg_ulonglong(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long long _T5;int(*_T6)(struct _fat_ptr);struct _fat_ptr _T7;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
-void*_T8=*_T2;unsigned long long _T9;_T3= (int*)_T8;_T4= *_T3;if(_T4!=2)goto _TLB;{struct Cyc_LongLong_pa_PrintArg_struct*_TA=(struct Cyc_LongLong_pa_PrintArg_struct*)_T8;_T9= _TA->f1;}{unsigned long long i=_T9;_T5= i;
-return _T5;}_TLB:{
-int(*_TA)(struct _fat_ptr)=(int(*)(struct _fat_ptr))Cyc_badarg;_T6= _TA;}_T7= _tag_fat("printf expected int",sizeof(char),20U);_T6(_T7);return 0U;;}}
+static unsigned long long Cyc_va_arg_ulonglong(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;int _T4;unsigned long long _T5;struct _fat_ptr _T6;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
+void*_T7=*_T2;unsigned long long _T8;_T3= (int*)_T7;_T4= *_T3;if(_T4!=2)goto _TLB;{struct Cyc_LongLong_pa_PrintArg_struct*_T9=(struct Cyc_LongLong_pa_PrintArg_struct*)_T7;_T8= _T9->f1;}{unsigned long long i=_T8;_T5= i;
+return _T5;}_TLB: _T6= 
+_tag_fat("printf expected int",sizeof(char),20U);Cyc_badarg(_T6);return 0U;;}}
 # 152
 static double Cyc_va_arg_double(struct _fat_ptr ap){struct _fat_ptr _T0;unsigned char*_T1;void**_T2;int*_T3;unsigned _T4;double _T5;long double _T6;double _T7;struct _fat_ptr _T8;struct Cyc_String_pa_PrintArg_struct _T9;struct _fat_ptr _TA;unsigned char*_TB;void**_TC;void*_TD;struct _fat_ptr _TE;struct _fat_ptr _TF;void*_T10;_T0= ap;_T1= _check_fat_subscript(_T0,sizeof(void*),0U);_T2= (void**)_T1;{
 void*_T11=*_T2;long double _T12;double _T13;_T3= (int*)_T11;_T4= *_T3;switch(_T4){case 3:{struct Cyc_Double_pa_PrintArg_struct*_T14=(struct Cyc_Double_pa_PrintArg_struct*)_T11;_T13= _T14->f1;}{double d=_T13;_T5= d;
@@ -92,35 +92,35 @@ int Cyc___cvt_double(double,int,int,int*,int,struct _fat_ptr,struct _fat_ptr);
 # 233 "cyclone/library/std/printf.cyc"
 enum Cyc_BASE{Cyc_OCT =0U,Cyc_DEC =1U,Cyc_HEX =2U};
 # 239
-inline static int Cyc__IO_sputn(int(*ioputc)(int,void*),void*ioputc_env,struct _fat_ptr s,int howmany){struct _fat_ptr _T0;unsigned char*_T1;const char*_T2;char _T3;int _T4;void*_T5;int _T6;int _T7;int _T8;struct _fat_ptr*_T9;int _TA;
+inline static int Cyc__IO_sputn(const struct _CycFn*ioputc,void*ioputc_env,struct _fat_ptr s,int howmany){int _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);struct _fat_ptr _T3;unsigned char*_T4;const char*_T5;char _T6;int _T7;long _T8;void*_T9;void*_TA;void*_TB;long _TC;int _TD;int _TE;struct _fat_ptr*_TF;int _T10;
 # 241
 int i=0;
 _TL16: if(i < howmany)goto _TL17;else{goto _TL18;}
-_TL17: _T0= s;_T1= _check_fat_subscript(_T0,sizeof(char),0U);_T2= (const char*)_T1;_T3= *_T2;_T4= (int)_T3;_T5= ioputc_env;_T6= ioputc(_T4,_T5);_T7= - 1;if(_T6!=_T7)goto _TL19;_T8= i;return _T8;_TL19: _T9= & s;
-_fat_ptr_inplace_plus(_T9,sizeof(char),1);
-i= i + 1;goto _TL16;_TL18: _TA= i;
+_TL17:{const struct _CycFn*_T11=ioputc;_T1= _T11->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= s;_T4= _check_fat_subscript(_T3,sizeof(char),0U);_T5= (const char*)_T4;_T6= *_T5;_T7= (int)_T6;_T8= (long)_T7;_T9= (void*)_T8;_TA= ioputc_env;_TB= _T2(_T11,_T9,_TA);_TC= (long)_TB;_T0= (int)_TC;}_TD= - 1;if(_T0!=_TD)goto _TL19;_TE= i;return _TE;_TL19: _TF= & s;
+_fat_ptr_inplace_plus(_TF,sizeof(char),1);
+i= i + 1;goto _TL16;_TL18: _T10= i;
 # 247
-return _TA;}
+return _T10;}
 # 250
-static int Cyc__IO_nzsputn(int(*ioputc)(int,void*),void*ioputc_env,struct _fat_ptr s,int howmany){struct _fat_ptr _T0;unsigned char*_T1;const char*_T2;char _T3;int _T4;char _T5;int _T6;void*_T7;int _T8;int _T9;int _TA;struct _fat_ptr*_TB;int _TC;
+static int Cyc__IO_nzsputn(const struct _CycFn*ioputc,void*ioputc_env,struct _fat_ptr s,int howmany){struct _fat_ptr _T0;unsigned char*_T1;const char*_T2;char _T3;int _T4;int _T5;void(*_T6)(void);void*(*_T7)(const struct _CycFn*self,void*,void*);char _T8;int _T9;long _TA;void*_TB;void*_TC;void*_TD;long _TE;int _TF;int _T10;struct _fat_ptr*_T11;int _T12;
 # 252
 int i=0;
 _TL1B: if(i < howmany)goto _TL1C;else{goto _TL1D;}
 _TL1C:{char c;_T0= s;_T1= _check_fat_subscript(_T0,sizeof(char),0U);_T2= (const char*)_T1;
-c= *_T2;_T3= c;_T4= (int)_T3;if(_T4==0)goto _TL20;else{goto _TL21;}_TL21: _T5= c;_T6= (int)_T5;_T7= ioputc_env;_T8= ioputc(_T6,_T7);_T9= - 1;if(_T8==_T9)goto _TL20;else{goto _TL1E;}_TL20: _TA= i;return _TA;_TL1E: _TB= & s;
-_fat_ptr_inplace_plus(_TB,sizeof(char),1);
-i= i + 1;}goto _TL1B;_TL1D: _TC= i;
+c= *_T2;_T3= c;_T4= (int)_T3;if(_T4==0)goto _TL20;else{goto _TL21;}_TL21:{const struct _CycFn*_T13=ioputc;_T6= _T13->call;_T7= (void*(*)(const struct _CycFn*self,void*,void*))_T6;_T8= c;_T9= (int)_T8;_TA= (long)_T9;_TB= (void*)_TA;_TC= ioputc_env;_TD= _T7(_T13,_TB,_TC);_TE= (long)_TD;_T5= (int)_TE;}_TF= - 1;if(_T5==_TF)goto _TL20;else{goto _TL1E;}_TL20: _T10= i;return _T10;_TL1E: _T11= & s;
+_fat_ptr_inplace_plus(_T11,sizeof(char),1);
+i= i + 1;}goto _TL1B;_TL1D: _T12= i;
 # 259
-return _TC;}
+return _T12;}
 # 265
-static int Cyc__IO_padn(int(*ioputc)(int,void*),void*ioputc_env,char c,int howmany){char _T0;int _T1;void*_T2;int _T3;int _T4;int _T5;int _T6;
+static int Cyc__IO_padn(const struct _CycFn*ioputc,void*ioputc_env,char c,int howmany){int _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);char _T3;int _T4;long _T5;void*_T6;void*_T7;void*_T8;long _T9;int _TA;int _TB;int _TC;
 # 267
 int i=0;
 _TL22: if(i < howmany)goto _TL23;else{goto _TL24;}
-_TL23: _T0= c;_T1= (int)_T0;_T2= ioputc_env;_T3= ioputc(_T1,_T2);_T4= - 1;if(_T3!=_T4)goto _TL25;_T5= i;return _T5;_TL25:
- i= i + 1;goto _TL22;_TL24: _T6= i;
+_TL23:{const struct _CycFn*_TD=ioputc;_T1= _TD->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= c;_T4= (int)_T3;_T5= (long)_T4;_T6= (void*)_T5;_T7= ioputc_env;_T8= _T2(_TD,_T6,_T7);_T9= (long)_T8;_T0= (int)_T9;}_TA= - 1;if(_T0!=_TA)goto _TL25;_TB= i;return _TB;_TL25:
+ i= i + 1;goto _TL22;_TL24: _TC= i;
 # 272
-return _T6;}
+return _TC;}
 # 276
 static struct _fat_ptr Cyc_my_memchr(struct _fat_ptr s,char c,int n){struct _fat_ptr _T0;unsigned _T1;int _T2;struct _fat_ptr _T3;unsigned char*_T4;const char*_T5;char _T6;int _T7;char _T8;int _T9;struct _fat_ptr _TA;struct _fat_ptr*_TB;struct _fat_ptr _TC;_T0= s;_T1= 
 _get_fat_size(_T0,sizeof(char));{int sz=(int)_T1;
@@ -148,7 +148,7 @@ unsigned i=0U;
 _TL37: if(i < sz)goto _TL3A;else{goto _TL39;}_TL3A: _T1= s;_T2= _T1.curr;_T3= (const char*)_T2;_T4= _check_null(_T3);_T5= i;_T6= (int)_T5;_T7= _T4[_T6];_T8= (int)_T7;if(_T8!=0)goto _TL38;else{goto _TL39;}_TL38: i= i + 1;goto _TL37;_TL39: _T9= i;
 return _T9;}}
 # 305
-int Cyc__IO_vfprintf(int(*ioputc)(int,void*),void*ioputc_env,struct _fat_ptr fmt0,struct _fat_ptr ap){char*_T0;char*_T1;char*_T2;unsigned _T3;char*_T4;char*_T5;char*_T6;struct _fat_ptr _T7;int _T8;unsigned _T9;unsigned _TA;struct _fat_ptr _TB;unsigned char*_TC;const char*_TD;const char*_TE;int _TF;char _T10;int _T11;struct _fat_ptr _T12;int _T13;struct _fat_ptr _T14;unsigned char*_T15;struct _fat_ptr _T16;unsigned char*_T17;int _T18;int _T19;int(*_T1A)(int,void*);void*_T1B;struct _fat_ptr _T1C;struct _fat_ptr _T1D;int _T1E;int _T1F;int _T20;int _T21;struct _fat_ptr*_T22;struct _fat_ptr*_T23;struct _fat_ptr _T24;unsigned char*_T25;const char*_T26;char _T27;int _T28;int _T29;char _T2A;int _T2B;struct _fat_ptr*_T2C;int _T2D;struct _fat_ptr*_T2E;struct _fat_ptr _T2F;unsigned char*_T30;const char*_T31;char _T32;int _T33;struct _fat_ptr*_T34;int _T35;int _T36;unsigned _T37;int _T38;int _T39;struct _fat_ptr*_T3A;struct _fat_ptr _T3B;unsigned char*_T3C;const char*_T3D;char _T3E;int _T3F;int _T40;int _T41;struct _fat_ptr*_T42;struct _fat_ptr _T43;unsigned char*_T44;const char*_T45;char _T46;int _T47;unsigned _T48;int _T49;char*_T4A;unsigned char*_T4B;char*_T4C;int _T4D;unsigned _T4E;unsigned char*_T4F;char*_T50;struct _fat_ptr*_T51;long long _T52;long _T53;long _T54;int _T55;short _T56;struct _fat_ptr*_T57;unsigned long long _T58;long long _T59;struct _fat_ptr*_T5A;int _T5B;int _T5C;char*_T5D;unsigned char*_T5E;char*_T5F;unsigned _T60;unsigned char*_T61;char*_T62;double _T63;int _T64;int _T65;int*_T66;int _T67;struct _fat_ptr _T68;char*_T69;struct _fat_ptr _T6A;unsigned _T6B;unsigned _T6C;int _T6D;struct _fat_ptr _T6E;int _T6F;struct _fat_ptr _T70;unsigned char*_T71;char*_T72;char _T73;int _T74;struct _fat_ptr*_T75;unsigned long long*_T76;int _T77;unsigned long*_T78;int _T79;short*_T7A;int _T7B;unsigned long*_T7C;int _T7D;struct _fat_ptr*_T7E;unsigned long long _T7F;unsigned long _T80;unsigned long _T81;int _T82;unsigned short _T83;struct _fat_ptr*_T84;long _T85;struct _fat_ptr*_T86;struct _fat_ptr*_T87;struct _fat_ptr _T88;unsigned char*_T89;char*_T8A;struct _fat_ptr _T8B;unsigned char*_T8C;struct _fat_ptr _T8D;unsigned char*_T8E;int _T8F;unsigned long _T90;unsigned long long _T91;unsigned long _T92;unsigned long _T93;int _T94;unsigned short _T95;struct _fat_ptr*_T96;unsigned long long _T97;unsigned long _T98;unsigned long _T99;int _T9A;unsigned short _T9B;struct _fat_ptr*_T9C;int _T9D;int _T9E;char*_T9F;struct _fat_ptr _TA0;int _TA1;int _TA2;enum Cyc_BASE _TA3;int _TA4;struct _fat_ptr*_TA5;unsigned char*_TA6;char*_TA7;unsigned long long _TA8;unsigned long long _TA9;unsigned _TAA;unsigned char*_TAB;char*_TAC;unsigned long long _TAD;int _TAE;struct _fat_ptr _TAF;unsigned char*_TB0;char*_TB1;char _TB2;int _TB3;struct _fat_ptr*_TB4;unsigned char*_TB5;char*_TB6;unsigned _TB7;unsigned char*_TB8;char*_TB9;struct _fat_ptr*_TBA;unsigned char*_TBB;char*_TBC;unsigned long long _TBD;unsigned long long _TBE;unsigned _TBF;unsigned char*_TC0;char*_TC1;struct _fat_ptr*_TC2;unsigned char*_TC3;char*_TC4;unsigned long long _TC5;unsigned _TC6;unsigned char*_TC7;char*_TC8;struct _fat_ptr*_TC9;unsigned char*_TCA;char*_TCB;struct _fat_ptr _TCC;unsigned long long _TCD;int _TCE;unsigned char*_TCF;const char*_TD0;unsigned _TD1;unsigned char*_TD2;char*_TD3;unsigned long long _TD4;int _TD5;struct _fat_ptr _TD6;char*_TD7;struct _fat_ptr _TD8;int _TD9;int _TDA;struct _fat_ptr _TDB;unsigned char*_TDC;struct _fat_ptr _TDD;unsigned char*_TDE;int _TDF;char*_TE0;unsigned char*_TE1;char*_TE2;int _TE3;unsigned _TE4;unsigned char*_TE5;char*_TE6;char _TE7;int _TE8;int _TE9;int _TEA;int _TEB;int _TEC;int(*_TED)(int,void*);void*_TEE;int _TEF;int _TF0;int _TF1;char _TF2;int _TF3;char*_TF4;struct _fat_ptr _TF5;unsigned char*_TF6;char*_TF7;unsigned _TF8;unsigned char*_TF9;char*_TFA;int(*_TFB)(int,void*);void*_TFC;char*_TFD;struct _fat_ptr _TFE;struct _fat_ptr _TFF;int _T100;char*_T101;char*_T102;int _T103;int(*_T104)(int,void*);void*_T105;char*_T106;struct _fat_ptr _T107;int _T108;int _T109;int _T10A;int _T10B;int(*_T10C)(int,void*);void*_T10D;int _T10E;int _T10F;int _T110;int(*_T111)(int,void*);void*_T112;int _T113;int _T114;int _T115;int(*_T116)(int,void*);void*_T117;struct _fat_ptr _T118;struct _fat_ptr _T119;int _T11A;int _T11B;int _T11C;int(*_T11D)(int,void*);void*_T11E;struct _fat_ptr _T11F;struct _fat_ptr _T120;int _T121;int _T122;int _T123;int(*_T124)(int,void*);void*_T125;struct _fat_ptr _T126;struct _fat_ptr _T127;int _T128;int _T129;int _T12A;int(*_T12B)(int,void*);void*_T12C;int _T12D;int _T12E;int _T12F;int(*_T130)(int,void*);void*_T131;int _T132;int _T133;int _T134;int _T135;int _T136;int _T137;
+int Cyc__IO_vfprintf(const struct _CycFn*ioputc,void*ioputc_env,struct _fat_ptr fmt0,struct _fat_ptr ap){char*_T0;char*_T1;char*_T2;unsigned _T3;char*_T4;char*_T5;char*_T6;struct _fat_ptr _T7;int _T8;unsigned _T9;unsigned _TA;struct _fat_ptr _TB;unsigned char*_TC;const char*_TD;const char*_TE;int _TF;char _T10;int _T11;struct _fat_ptr _T12;int _T13;struct _fat_ptr _T14;unsigned char*_T15;struct _fat_ptr _T16;unsigned char*_T17;int _T18;int _T19;const struct _CycFn*_T1A;void*_T1B;struct _fat_ptr _T1C;struct _fat_ptr _T1D;int _T1E;int _T1F;int _T20;int _T21;struct _fat_ptr*_T22;struct _fat_ptr*_T23;struct _fat_ptr _T24;unsigned char*_T25;const char*_T26;char _T27;int _T28;int _T29;char _T2A;int _T2B;struct _fat_ptr*_T2C;int _T2D;struct _fat_ptr*_T2E;struct _fat_ptr _T2F;unsigned char*_T30;const char*_T31;char _T32;int _T33;struct _fat_ptr*_T34;int _T35;int _T36;unsigned _T37;int _T38;int _T39;struct _fat_ptr*_T3A;struct _fat_ptr _T3B;unsigned char*_T3C;const char*_T3D;char _T3E;int _T3F;int _T40;int _T41;struct _fat_ptr*_T42;struct _fat_ptr _T43;unsigned char*_T44;const char*_T45;char _T46;int _T47;unsigned _T48;int _T49;char*_T4A;unsigned char*_T4B;char*_T4C;int _T4D;unsigned _T4E;unsigned char*_T4F;char*_T50;struct _fat_ptr*_T51;long long _T52;long _T53;long _T54;int _T55;short _T56;struct _fat_ptr*_T57;unsigned long long _T58;long long _T59;struct _fat_ptr*_T5A;int _T5B;int _T5C;char*_T5D;unsigned char*_T5E;char*_T5F;unsigned _T60;unsigned char*_T61;char*_T62;double _T63;int _T64;int _T65;int*_T66;int _T67;struct _fat_ptr _T68;char*_T69;struct _fat_ptr _T6A;unsigned _T6B;unsigned _T6C;int _T6D;struct _fat_ptr _T6E;int _T6F;struct _fat_ptr _T70;unsigned char*_T71;char*_T72;char _T73;int _T74;struct _fat_ptr*_T75;unsigned long long*_T76;int _T77;unsigned long*_T78;int _T79;short*_T7A;int _T7B;unsigned long*_T7C;int _T7D;struct _fat_ptr*_T7E;unsigned long long _T7F;unsigned long _T80;unsigned long _T81;int _T82;unsigned short _T83;struct _fat_ptr*_T84;long _T85;struct _fat_ptr*_T86;struct _fat_ptr*_T87;struct _fat_ptr _T88;unsigned char*_T89;char*_T8A;struct _fat_ptr _T8B;unsigned char*_T8C;struct _fat_ptr _T8D;unsigned char*_T8E;int _T8F;unsigned long _T90;unsigned long long _T91;unsigned long _T92;unsigned long _T93;int _T94;unsigned short _T95;struct _fat_ptr*_T96;unsigned long long _T97;unsigned long _T98;unsigned long _T99;int _T9A;unsigned short _T9B;struct _fat_ptr*_T9C;int _T9D;int _T9E;char*_T9F;struct _fat_ptr _TA0;int _TA1;int _TA2;enum Cyc_BASE _TA3;int _TA4;struct _fat_ptr*_TA5;unsigned char*_TA6;char*_TA7;unsigned long long _TA8;unsigned long long _TA9;unsigned _TAA;unsigned char*_TAB;char*_TAC;unsigned long long _TAD;int _TAE;struct _fat_ptr _TAF;unsigned char*_TB0;char*_TB1;char _TB2;int _TB3;struct _fat_ptr*_TB4;unsigned char*_TB5;char*_TB6;unsigned _TB7;unsigned char*_TB8;char*_TB9;struct _fat_ptr*_TBA;unsigned char*_TBB;char*_TBC;unsigned long long _TBD;unsigned long long _TBE;unsigned _TBF;unsigned char*_TC0;char*_TC1;struct _fat_ptr*_TC2;unsigned char*_TC3;char*_TC4;unsigned long long _TC5;unsigned _TC6;unsigned char*_TC7;char*_TC8;struct _fat_ptr*_TC9;unsigned char*_TCA;char*_TCB;struct _fat_ptr _TCC;unsigned long long _TCD;int _TCE;unsigned char*_TCF;const char*_TD0;unsigned _TD1;unsigned char*_TD2;char*_TD3;unsigned long long _TD4;int _TD5;struct _fat_ptr _TD6;char*_TD7;struct _fat_ptr _TD8;int _TD9;int _TDA;struct _fat_ptr _TDB;unsigned char*_TDC;struct _fat_ptr _TDD;unsigned char*_TDE;int _TDF;char*_TE0;unsigned char*_TE1;char*_TE2;int _TE3;unsigned _TE4;unsigned char*_TE5;char*_TE6;char _TE7;int _TE8;int _TE9;int _TEA;int _TEB;int _TEC;const struct _CycFn*_TED;void*_TEE;int _TEF;int _TF0;int _TF1;char _TF2;int _TF3;char*_TF4;struct _fat_ptr _TF5;unsigned char*_TF6;char*_TF7;unsigned _TF8;unsigned char*_TF9;char*_TFA;const struct _CycFn*_TFB;void*_TFC;char*_TFD;struct _fat_ptr _TFE;struct _fat_ptr _TFF;int _T100;char*_T101;char*_T102;int _T103;const struct _CycFn*_T104;void*_T105;char*_T106;struct _fat_ptr _T107;int _T108;int _T109;int _T10A;int _T10B;const struct _CycFn*_T10C;void*_T10D;int _T10E;int _T10F;int _T110;const struct _CycFn*_T111;void*_T112;int _T113;int _T114;int _T115;const struct _CycFn*_T116;void*_T117;struct _fat_ptr _T118;struct _fat_ptr _T119;int _T11A;int _T11B;int _T11C;const struct _CycFn*_T11D;void*_T11E;struct _fat_ptr _T11F;struct _fat_ptr _T120;int _T121;int _T122;int _T123;const struct _CycFn*_T124;void*_T125;struct _fat_ptr _T126;struct _fat_ptr _T127;int _T128;int _T129;int _T12A;const struct _CycFn*_T12B;void*_T12C;int _T12D;int _T12E;int _T12F;const struct _CycFn*_T130;void*_T131;int _T132;int _T133;int _T134;int _T135;int _T136;int _T137;
 # 307
 struct _fat_ptr fmt;
 register int ch;
@@ -460,7 +460,7 @@ _fat_ptr_inplace_plus_post(_T3F,sizeof(char),1);_T40= _T47.curr;_T41= (char*)_T4
 # 761
 return _T46;}}
 # 764
-static struct _fat_ptr Cyc_sround(double fract,int*exp,struct _fat_ptr start,struct _fat_ptr end,char ch,int*signp){double _T0;double _T1;double _T2;double*_T3;char _T4;int _T5;int _T6;double _T7;double _T8;struct _fat_ptr _T9;unsigned char*_TA;char*_TB;char _TC;int _TD;struct _fat_ptr*_TE;char _TF;unsigned char*_T10;char*_T11;unsigned _T12;unsigned char*_T13;char*_T14;int _T15;unsigned char*_T16;char*_T17;unsigned _T18;unsigned char*_T19;char*_T1A;struct _fat_ptr _T1B;unsigned char*_T1C;char*_T1D;struct _fat_ptr _T1E;unsigned char*_T1F;char*_T20;int*_T21;unsigned _T22;unsigned char*_T23;char*_T24;unsigned _T25;unsigned char*_T26;char*_T27;int*_T28;struct _fat_ptr*_T29;unsigned char*_T2A;char*_T2B;unsigned _T2C;unsigned char*_T2D;char*_T2E;struct _fat_ptr*_T2F;struct _fat_ptr*_T30;int*_T31;int _T32;struct _fat_ptr _T33;unsigned char*_T34;char*_T35;char _T36;int _T37;struct _fat_ptr*_T38;struct _fat_ptr _T39;unsigned char*_T3A;char*_T3B;char _T3C;int _T3D;struct _fat_ptr _T3E;unsigned char*_T3F;char*_T40;struct _fat_ptr _T41;unsigned char*_T42;char*_T43;int*_T44;struct _fat_ptr*_T45;struct _fat_ptr _T46;
+static struct _fat_ptr Cyc_sround(double fract,int*exp,struct _fat_ptr start,struct _fat_ptr end,char ch,int*signp){double _T0;double _T1;double _T2;double*_T3;char _T4;int _T5;int _T6;double _T7;double _T8;struct _fat_ptr _T9;unsigned char*_TA;char*_TB;char _TC;int _TD;struct _fat_ptr*_TE;char _TF;unsigned char*_T10;char*_T11;unsigned _T12;unsigned char*_T13;char*_T14;int _T15;unsigned char*_T16;char*_T17;unsigned _T18;unsigned char*_T19;char*_T1A;struct _fat_ptr _T1B;unsigned char*_T1C;char*_T1D;struct _fat_ptr _T1E;unsigned char*_T1F;char*_T20;int*_T21;unsigned long long _T22;unsigned char*_T23;char*_T24;unsigned _T25;unsigned char*_T26;char*_T27;int*_T28;struct _fat_ptr*_T29;unsigned char*_T2A;char*_T2B;unsigned _T2C;unsigned char*_T2D;char*_T2E;struct _fat_ptr*_T2F;struct _fat_ptr*_T30;int*_T31;int _T32;struct _fat_ptr _T33;unsigned char*_T34;char*_T35;char _T36;int _T37;struct _fat_ptr*_T38;struct _fat_ptr _T39;unsigned char*_T3A;char*_T3B;char _T3C;int _T3D;struct _fat_ptr _T3E;unsigned char*_T3F;char*_T40;struct _fat_ptr _T41;unsigned char*_T42;char*_T43;int*_T44;struct _fat_ptr*_T45;struct _fat_ptr _T46;
 # 768
 double tmp=0.0;
 # 770
@@ -474,7 +474,7 @@ _TL11B: _T9= end;_TA= _check_fat_subscript(_T9,sizeof(char),0U);_TB= (char*)_TA;
 _fat_ptr_inplace_plus(_TE,sizeof(char),-1);goto _TL11F;_TL11E: _TL11F:{struct _fat_ptr _T47=end;_T10= _check_fat_subscript(_T47,sizeof(char),0U);_T11= (char*)_T10;{char _T48=*_T11;char _T49=_T48 + 1;_T12= _get_fat_size(_T47,sizeof(char));if(_T12!=1U)goto _TL122;if(_T48!=0)goto _TL122;if(_T49==0)goto _TL122;_throw_arraybounds();goto _TL123;_TL122: _TL123: _T13= _T47.curr;_T14= (char*)_T13;*_T14= _T49;_TF= *_T14;}}_T15= (int)_TF;
 if(_T15 > 57)goto _TL120;goto _TL11C;_TL120:{struct _fat_ptr _T47=end;_T16= _T47.curr;_T17= (char*)_T16;{char _T48=*_T17;char _T49='0';_T18= _get_fat_size(_T47,sizeof(char));if(_T18!=1U)goto _TL124;if(_T48!=0)goto _TL124;if(_T49==0)goto _TL124;_throw_arraybounds();goto _TL125;_TL124: _TL125: _T19= _T47.curr;_T1A= (char*)_T19;*_T1A= _T49;}}_T1B= end;_T1C= _T1B.curr;_T1D= (char*)_T1C;_T1E= start;_T1F= _T1E.curr;_T20= (char*)_T1F;
 # 781
-if(_T1D!=_T20)goto _TL126;_T21= exp;_T22= (unsigned)_T21;
+if(_T1D!=_T20)goto _TL126;_T21= exp;_T22= (unsigned long long)_T21;
 if(!_T22)goto _TL128;{struct _fat_ptr _T47=end;_T23= _T47.curr;_T24= (char*)_T23;{char _T48=*_T24;char _T49='1';_T25= _get_fat_size(_T47,sizeof(char));if(_T25!=1U)goto _TL12A;if(_T48!=0)goto _TL12A;if(_T49==0)goto _TL12A;_throw_arraybounds();goto _TL12B;_TL12A: _TL12B: _T26= _T47.curr;_T27= (char*)_T26;*_T27= _T49;}}_T28= exp;
 # 784
 *_T28= *_T28 + 1;goto _TL129;
@@ -653,22 +653,22 @@ _fat_ptr_inplace_plus(_T141,sizeof(char),1);goto _TL1E4;_TL1E3: _TL1E4: goto _TL
 # 989
 ({__typeof__(_tag_fat("__cvt_double",sizeof(char),13U))_T14B=_tag_fat("__cvt_double",sizeof(char),13U);_T14A->f1= _T14B;});_T142= (struct Cyc_Core_Impossible_exn_struct*)_T14A;}_T143= (void*)_T142;_rethrow(_T143);}_LL0: _T144= t;_T145= _T144.curr;_T146= startp;_T147= _T146.curr;_T148= _T145 - _T147;_T149= _T148 / sizeof(char);
 # 991
-return _T149;}
+return _T149;}extern int Cyc_putc(int,struct Cyc___cycFILE*);void* __attribute__((weak )) Cyc_putc__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_putc((int)((long)a0),(struct Cyc___cycFILE*)a1));}const struct _CycFn Cyc_putc__fn  __attribute__((weak )) ={(void(*)(void))Cyc_putc__entry,(void(*)(void))Cyc_putc};
 # 995
-int Cyc_vfprintf(struct Cyc___cycFILE*f,struct _fat_ptr fmt,struct _fat_ptr ap){int(*_T0)(int(*)(int,struct Cyc___cycFILE*),struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr);int(*_T1)(int,struct Cyc___cycFILE*);struct Cyc___cycFILE*_T2;struct _fat_ptr _T3;struct _fat_ptr _T4;int _T5;
+int Cyc_vfprintf(struct Cyc___cycFILE*f,struct _fat_ptr fmt,struct _fat_ptr ap){const struct _CycFn*_T0;struct Cyc___cycFILE*_T1;void*_T2;struct _fat_ptr _T3;struct _fat_ptr _T4;int _T5;
 # 998
-int ans;{
-int(*_T6)(int(*)(int,struct Cyc___cycFILE*),struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr)=(int(*)(int(*)(int,struct Cyc___cycFILE*),struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr))Cyc__IO_vfprintf;_T0= _T6;}_T1= Cyc_putc;_T2= f;_T3= fmt;_T4= ap;ans= _T0(_T1,_T2,_T3,_T4);_T5= ans;
+int ans;_T0= & Cyc_putc__fn;_T1= f;_T2= (void*)_T1;_T3= fmt;_T4= ap;
+ans= Cyc__IO_vfprintf(_T0,_T2,_T3,_T4);_T5= ans;
 return _T5;}
 # 1003
 int Cyc_fprintf(struct Cyc___cycFILE*f,struct _fat_ptr fmt,struct _fat_ptr ap){int _T0;_T0= 
 # 1007
 Cyc_vfprintf(f,fmt,ap);return _T0;}
 # 1010
-int Cyc_vprintf(struct _fat_ptr fmt,struct _fat_ptr ap){int(*_T0)(int(*)(int,struct Cyc___cycFILE*),struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr);int(*_T1)(int,struct Cyc___cycFILE*);struct Cyc___cycFILE*_T2;struct _fat_ptr _T3;struct _fat_ptr _T4;int _T5;
+int Cyc_vprintf(struct _fat_ptr fmt,struct _fat_ptr ap){const struct _CycFn*_T0;struct Cyc___cycFILE*_T1;void*_T2;struct _fat_ptr _T3;struct _fat_ptr _T4;int _T5;
 # 1013
-int ans;{
-int(*_T6)(int(*)(int,struct Cyc___cycFILE*),struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr)=(int(*)(int(*)(int,struct Cyc___cycFILE*),struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr))Cyc__IO_vfprintf;_T0= _T6;}_T1= Cyc_putc;_T2= Cyc_stdout;_T3= fmt;_T4= ap;ans= _T0(_T1,_T2,_T3,_T4);_T5= ans;
+int ans;_T0= & Cyc_putc__fn;_T1= Cyc_stdout;_T2= (void*)_T1;_T3= fmt;_T4= ap;
+ans= Cyc__IO_vfprintf(_T0,_T2,_T3,_T4);_T5= ans;
 return _T5;}
 # 1018
 int Cyc_printf(struct _fat_ptr fmt,struct _fat_ptr ap){int _T0;
@@ -685,18 +685,18 @@ if(n!=0U)goto _TL1E5;_T3= - 1;return _T3;_TL1E5: _T4= s;_T5= _check_fat_subscrip
 *_T6= (char)_T7;_T8= sptr;
 _fat_ptr_inplace_plus(_T8,sizeof(char),1);_T9= nptr;
 *_T9= n - 1U;
-return 1;}}}}
+return 1;}}}}static int Cyc_putc_string(int,struct _tuple0*);static void*Cyc_putc_string__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_putc_string((int)((long)a0),(struct _tuple0*)a1));}static const struct _CycFn Cyc_putc_string__fn={(void(*)(void))Cyc_putc_string__entry,(void(*)(void))Cyc_putc_string};
 # 1037
-int Cyc_vsnprintf(struct _fat_ptr s,unsigned long n,struct _fat_ptr fmt,struct _fat_ptr ap){struct _tuple0 _T0;struct _fat_ptr*_T1;int(*_T2)(int(*)(int,struct _tuple0*),struct _tuple0*,struct _fat_ptr,struct _fat_ptr);struct _tuple0*_T3;struct _fat_ptr _T4;struct _fat_ptr _T5;struct _fat_ptr _T6;int _T7;unsigned char*_T8;char*_T9;int _TA;
+int Cyc_vsnprintf(struct _fat_ptr s,unsigned long n,struct _fat_ptr fmt,struct _fat_ptr ap){struct _tuple0 _T0;struct _fat_ptr*_T1;const struct _CycFn*_T2;struct _tuple0*_T3;void*_T4;struct _fat_ptr _T5;struct _fat_ptr _T6;struct _fat_ptr _T7;int _T8;unsigned char*_T9;char*_TA;int _TB;
 # 1040
 int ans;
 struct _fat_ptr sptr=s;
-unsigned long nptr=n;{struct _tuple0 _TB;_T1= & sptr;
-_TB.f0= (struct _fat_ptr*)_T1;_TB.f1= & nptr;_T0= _TB;}{struct _tuple0 sptr_n=_T0;{
-int(*_TB)(int(*)(int,struct _tuple0*),struct _tuple0*,struct _fat_ptr,struct _fat_ptr)=(int(*)(int(*)(int,struct _tuple0*),struct _tuple0*,struct _fat_ptr,struct _fat_ptr))Cyc__IO_vfprintf;_T2= _TB;}_T3= & sptr_n;_T4= fmt;_T5= ap;ans= _T2(Cyc_putc_string,_T3,_T4,_T5);
-if(0 > ans)goto _TL1E7;_T6= s;_T7= ans;_T8= _check_fat_subscript(_T6,sizeof(char),_T7);_T9= (char*)_T8;
-*_T9= '\000';goto _TL1E8;_TL1E7: _TL1E8: _TA= ans;
-return _TA;}}
+unsigned long nptr=n;{struct _tuple0 _TC;_T1= & sptr;
+_TC.f0= (struct _fat_ptr*)_T1;_TC.f1= & nptr;_T0= _TC;}{struct _tuple0 sptr_n=_T0;_T2= & Cyc_putc_string__fn;_T3= & sptr_n;_T4= (void*)_T3;_T5= fmt;_T6= ap;
+ans= Cyc__IO_vfprintf(_T2,_T4,_T5,_T6);
+if(0 > ans)goto _TL1E7;_T7= s;_T8= ans;_T9= _check_fat_subscript(_T7,sizeof(char),_T8);_TA= (char*)_T9;
+*_TA= '\000';goto _TL1E8;_TL1E7: _TL1E8: _TB= ans;
+return _TB;}}
 # 1050
 int Cyc_snprintf(struct _fat_ptr s,unsigned long n,struct _fat_ptr fmt,struct _fat_ptr ap){int _T0;_T0= 
 # 1053
@@ -711,14 +711,14 @@ int Cyc_sprintf(struct _fat_ptr s,struct _fat_ptr fmt,struct _fat_ptr ap){struct
 _get_fat_size(_T1,sizeof(char));_T3= fmt;_T4= ap;_T5= Cyc_vsnprintf(_T0,_T2,_T3,_T4);return _T5;}
 # 1068
 static int Cyc_putc_void(int c,int dummy){
-return 1;}
+return 1;}static int Cyc_putc_void(int,int);static void*Cyc_putc_void__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_putc_void((int)((long)a0),(int)((long)a1)));}static const struct _CycFn Cyc_putc_void__fn={(void(*)(void))Cyc_putc_void__entry,(void(*)(void))Cyc_putc_void};
 # 1072
-struct _fat_ptr Cyc_vrprintf(struct _RegionHandle*r1,struct _fat_ptr fmt,struct _fat_ptr ap){int(*_T0)(int(*)(int,int),int,struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T1;struct _fat_ptr _T2;int _T3;struct _fat_ptr _T4;struct _RegionHandle*_T5;void*_T6;struct _fat_ptr _T7;struct _fat_ptr _T8;struct _fat_ptr _T9;struct _fat_ptr _TA;struct _fat_ptr _TB;{
+struct _fat_ptr Cyc_vrprintf(struct _RegionHandle*r1,struct _fat_ptr fmt,struct _fat_ptr ap){const struct _CycFn*_T0;long _T1;void*_T2;struct _fat_ptr _T3;struct _fat_ptr _T4;int _T5;struct _fat_ptr _T6;struct _RegionHandle*_T7;void*_T8;struct _fat_ptr _T9;struct _fat_ptr _TA;struct _fat_ptr _TB;struct _fat_ptr _TC;struct _fat_ptr _TD;_T0= & Cyc_putc_void__fn;_T1= (long)0;_T2= (void*)_T1;_T3= fmt;_T4= ap;_T5= 
 # 1076
-int(*_TC)(int(*)(int,int),int,struct _fat_ptr,struct _fat_ptr)=(int(*)(int(*)(int,int),int,struct _fat_ptr,struct _fat_ptr))Cyc__IO_vfprintf;_T0= _TC;}_T1= fmt;_T2= ap;_T3= _T0(Cyc_putc_void,0,_T1,_T2);{int size=_T3 + 1;{unsigned _TC=size + 1;_T5= r1;_T6= _region_calloc(_T5,0U,sizeof(char),_TC);_T4= _tag_fat(_T6,sizeof(char),_TC);}{
-struct _fat_ptr s=_T4;_T7= s;_T8= 
-_fat_ptr_decrease_size(_T7,sizeof(char),1U);_T9= fmt;_TA= ap;Cyc_vsprintf(_T8,_T9,_TA);_TB= s;
-return _TB;}}}
+Cyc__IO_vfprintf(_T0,_T2,_T3,_T4);{int size=_T5 + 1;{unsigned _TE=size + 1;_T7= r1;_T8= _region_calloc(_T7,0U,sizeof(char),_TE);_T6= _tag_fat(_T8,sizeof(char),_TE);}{
+struct _fat_ptr s=_T6;_T9= s;_TA= 
+_fat_ptr_decrease_size(_T9,sizeof(char),1U);_TB= fmt;_TC= ap;Cyc_vsprintf(_TA,_TB,_TC);_TD= s;
+return _TD;}}}
 # 1082
 struct _fat_ptr Cyc_rprintf(struct _RegionHandle*r1,struct _fat_ptr fmt,struct _fat_ptr ap){struct _fat_ptr _T0;_T0= 
 # 1085

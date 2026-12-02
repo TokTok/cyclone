@@ -9,8 +9,8 @@ union Cyc_Absyn_Nmspace Cyc_Absyn_Loc_n (void);
 # 1353
 struct _tuple0*Cyc_Absyn_binding2qvar(void*);
 # 1359
-void Cyc_Absyn_visit_stmt(long(*)(void*,struct Cyc_Absyn_Exp*),long(*)(void*,struct Cyc_Absyn_Stmt*),void*,struct Cyc_Absyn_Stmt*);
-void Cyc_Absyn_visit_exp(long(*)(void*,struct Cyc_Absyn_Exp*),long(*)(void*,struct Cyc_Absyn_Stmt*),void*,struct Cyc_Absyn_Exp*);struct Cyc___cycFILE;
+void Cyc_Absyn_visit_stmt(const struct _CycFn*,const struct _CycFn*,void*,struct Cyc_Absyn_Stmt*);
+void Cyc_Absyn_visit_exp(const struct _CycFn*,const struct _CycFn*,void*,struct Cyc_Absyn_Exp*);struct Cyc___cycFILE;
 # 53 "./cyclone/library/std/cycboot.h"
 extern struct Cyc___cycFILE*Cyc_stderr;struct Cyc_String_pa_PrintArg_struct{int tag;struct _fat_ptr f1;};struct Cyc_Int_pa_PrintArg_struct{int tag;unsigned long f1;};
 # 75
@@ -18,9 +18,9 @@ extern struct _fat_ptr Cyc_aprintf(struct _fat_ptr,struct _fat_ptr);
 # 100
 extern int Cyc_fprintf(struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr);
 # 69 "cyclone/library/compiler/absynpp.h"
-struct _fat_ptr Cyc_Absynpp_exp2string(struct Cyc_Absyn_Exp*);struct Cyc_Dict_T;struct Cyc_Dict_Dict{int(*rel)(void*,void*);struct _RegionHandle*r;const struct Cyc_Dict_T*t;};
+struct _fat_ptr Cyc_Absynpp_exp2string(struct Cyc_Absyn_Exp*);struct Cyc_Dict_T;struct Cyc_Dict_Dict{const struct _CycFn*rel;struct _RegionHandle*r;const struct Cyc_Dict_T*t;};
 # 62 "./cyclone/library/std/dict.h"
-extern struct Cyc_Dict_Dict Cyc_Dict_empty(int(*)(void*,void*));
+extern struct Cyc_Dict_Dict Cyc_Dict_empty(const struct _CycFn*);
 # 87
 extern struct Cyc_Dict_Dict Cyc_Dict_insert(struct Cyc_Dict_Dict,void*,void*);
 # 108
@@ -52,57 +52,57 @@ _check_null(_T11);return _T12;_TL2:{struct Cyc_Absyn_Unresolved_b_Absyn_Binding_
 # 53
 static void Cyc_RenameTemps_rename_exp(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*);
 static void Cyc_RenameTemps_rename_stmt(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*);
-static long Cyc_RenameTemps_rename_visit_f1(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;int*_T1;int _T2;struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T3;void**_T4;void**_T5;void*_T6;long _T7;struct _handler_cons*_T8;int _T9;void**_TA;void*(*_TB)(struct Cyc_Dict_Dict,struct _tuple0*);void*(*_TC)(struct Cyc_Dict_Dict,void*);struct Cyc_RenameTemps_Env*_TD;struct Cyc_Dict_Dict _TE;struct _tuple0*_TF;void*_T10;struct Cyc_String_pa_PrintArg_struct _T11;struct Cyc___cycFILE*_T12;struct _fat_ptr _T13;struct _fat_ptr _T14;_T0= e;{
-void*_T15=_T0->r;void*_T16;_T1= (int*)_T15;_T2= *_T1;if(_T2!=1)goto _TL6;{struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T17=(struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T15;_T3= (struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T15;_T4= & _T3->f1;_T16= (void**)_T4;}{void**b=(void**)_T16;_T5= b;_T6= *_T5;{
+static long Cyc_RenameTemps_rename_visit_f1(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;int*_T1;int _T2;struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T3;void**_T4;void**_T5;void*_T6;long _T7;struct _handler_cons*_T8;int _T9;void**_TA;struct Cyc_RenameTemps_Env*_TB;struct Cyc_Dict_Dict _TC;struct _tuple0*_TD;void*_TE;void*_TF;struct Cyc_String_pa_PrintArg_struct _T10;struct Cyc___cycFILE*_T11;struct _fat_ptr _T12;struct _fat_ptr _T13;_T0= e;{
+void*_T14=_T0->r;void*_T15;_T1= (int*)_T14;_T2= *_T1;if(_T2!=1)goto _TL6;{struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T16=(struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T14;_T3= (struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T14;_T4= & _T3->f1;_T15= (void**)_T4;}{void**b=(void**)_T15;_T5= b;_T6= *_T5;{
 # 58
 struct _tuple0*qv=Cyc_Absyn_binding2qvar(_T6);_T7= 
-Cyc_RenameTemps_is_temp_var(qv);if(!_T7)goto _TL8;{struct _handler_cons _T17;_T8= & _T17;_push_handler(_T8);{int _T18=0;_T9= setjmp(_T17.handler);if(!_T9)goto _TLA;_T18= 1;goto _TLB;_TLA: _TLB: if(_T18)goto _TLC;else{goto _TLE;}_TLE: _TA= b;_TC= Cyc_Dict_lookup;{
+Cyc_RenameTemps_is_temp_var(qv);if(!_T7)goto _TL8;{struct _handler_cons _T16;_T8= & _T16;_push_handler(_T8);{int _T17=0;_T9= setjmp(_T16.handler);if(!_T9)goto _TLA;_T17= 1;goto _TLB;_TLA: _TLB: if(_T17)goto _TLC;else{goto _TLE;}_TLE: _TA= b;_TB= env;_TC= _TB->d;_TD= qv;_TE= (void*)_TD;
 # 61
-void*(*_T19)(struct Cyc_Dict_Dict,struct _tuple0*)=(void*(*)(struct Cyc_Dict_Dict,struct _tuple0*))_TC;_TB= _T19;}_TD= env;_TE= _TD->d;_TF= qv;({__typeof__(_TB(_TE,_TF))_T19=_TB(_TE,_TF);*_TA= _T19;});_pop_handler();goto _TLD;_TLC: _T10= Cyc_Core_get_exn_thrown();{void*_T19=(void*)_T10;{struct Cyc_String_pa_PrintArg_struct _T1A;_T1A.tag= 0;
+({__typeof__(Cyc_Dict_lookup(_TC,_TE))_T18=Cyc_Dict_lookup(_TC,_TE);*_TA= _T18;});_pop_handler();goto _TLD;_TLC: _TF= Cyc_Core_get_exn_thrown();{void*_T18=(void*)_TF;{struct Cyc_String_pa_PrintArg_struct _T19;_T19.tag= 0;
 # 64
-({__typeof__(Cyc_Absynpp_exp2string(e))_T1B=Cyc_Absynpp_exp2string(e);_T1A.f1= _T1B;});_T11= _T1A;}{struct Cyc_String_pa_PrintArg_struct _T1A=_T11;void*_T1B[1];_T1B[0]= & _T1A;_T12= Cyc_stderr;_T13= _tag_fat("can't find var %s!!!\n",sizeof(char),22U);_T14= _tag_fat(_T1B,sizeof(void*),1);Cyc_fprintf(_T12,_T13,_T14);}goto _LL5;_LL5:;}_TLD:;}}goto _TL9;_TL8: _TL9:
+({__typeof__(Cyc_Absynpp_exp2string(e))_T1A=Cyc_Absynpp_exp2string(e);_T19.f1= _T1A;});_T10= _T19;}{struct Cyc_String_pa_PrintArg_struct _T19=_T10;void*_T1A[1];_T1A[0]= & _T19;_T11= Cyc_stderr;_T12= _tag_fat("can't find var %s!!!\n",sizeof(char),22U);_T13= _tag_fat(_T1A,sizeof(void*),1);Cyc_fprintf(_T11,_T12,_T13);}goto _LL5;_LL5:;}_TLD:;}}goto _TL9;_TL8: _TL9:
 # 68
  return 0;}}_TL6:
 # 70
- return 1;;}}
+ return 1;;}}static long Cyc_RenameTemps_rename_visit_f1(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*);static void*Cyc_RenameTemps_rename_visit_f1__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_RenameTemps_rename_visit_f1((struct Cyc_RenameTemps_Env*)a0,(struct Cyc_Absyn_Exp*)a1));}static const struct _CycFn Cyc_RenameTemps_rename_visit_f1__fn={(void(*)(void))Cyc_RenameTemps_rename_visit_f1__entry,(void(*)(void))Cyc_RenameTemps_rename_visit_f1};static long Cyc_RenameTemps_rename_visit_f2(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*);static void*Cyc_RenameTemps_rename_visit_f2__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_RenameTemps_rename_visit_f2((struct Cyc_RenameTemps_Env*)a0,(struct Cyc_Absyn_Stmt*)a1));}static const struct _CycFn Cyc_RenameTemps_rename_visit_f2__fn={(void(*)(void))Cyc_RenameTemps_rename_visit_f2__entry,(void(*)(void))Cyc_RenameTemps_rename_visit_f2};
 # 77
-static long Cyc_RenameTemps_rename_visit_f2(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Stmt*s){struct Cyc_Absyn_Stmt*_T0;int*_T1;unsigned _T2;struct Cyc_RenameTemps_Env*_T3;struct Cyc_Absyn_Decl*_T4;int*_T5;unsigned _T6;struct Cyc_Absyn_Vardecl*_T7;struct _tuple0*_T8;long _T9;struct Cyc_RenameTemps_Env*_TA;int _TB;int _TC;struct Cyc_RenameTemps_Env*_TD;struct Cyc_Dict_Dict(*_TE)(struct Cyc_Dict_Dict,struct _tuple0*,void*);struct Cyc_Dict_Dict(*_TF)(struct Cyc_Dict_Dict,void*,void*);struct Cyc_RenameTemps_Env*_T10;struct Cyc_Dict_Dict _T11;struct Cyc_Absyn_Vardecl*_T12;struct _tuple0*_T13;void*_T14;struct Cyc_Absyn_Vardecl*_T15;struct Cyc_Absyn_Decl*_T16;struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T17;struct Cyc_Absyn_Vardecl*_T18;struct Cyc_Absyn_Vardecl*_T19;struct Cyc_Absyn_Exp*_T1A;unsigned _T1B;struct Cyc_RenameTemps_Env*_T1C;struct Cyc_Absyn_Vardecl*_T1D;struct Cyc_Absyn_Exp*_T1E;struct Cyc_RenameTemps_Env*_T1F;struct Cyc_Absyn_Fndecl*_T20;struct Cyc_Absyn_Stmt*_T21;struct Cyc_Warn_String_Warn_Warg_struct _T22;int(*_T23)(struct _fat_ptr);void*(*_T24)(struct _fat_ptr);struct _fat_ptr _T25;struct Cyc_Absyn_Stmt*_T26;int*_T27;int _T28;void(*_T29)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*);void(*_T2A)(long(*)(void*,struct Cyc_Absyn_Exp*),long(*)(void*,struct Cyc_Absyn_Stmt*),void*,struct Cyc_Absyn_Stmt*);struct Cyc_RenameTemps_Env*_T2B;struct Cyc_Absyn_Stmt*_T2C;struct Cyc_RenameTemps_Env*_T2D;struct Cyc_Absyn_Stmt*_T2E;int*_T2F;unsigned _T30;_T0= s;{
-void*_T31=_T0->r;struct Cyc_Absyn_Stmt*_T32;struct Cyc_Absyn_Stmt*_T33;struct Cyc_Absyn_Decl*_T34;_T1= (int*)_T31;_T2= *_T1;switch(_T2){case 12:{struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*_T35=(struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*)_T31;_T34= _T35->f1;_T33= _T35->f2;}{struct Cyc_Absyn_Decl*d=_T34;struct Cyc_Absyn_Stmt*s1=_T33;_T3= env;{
+static long Cyc_RenameTemps_rename_visit_f2(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Stmt*s){struct Cyc_Absyn_Stmt*_T0;int*_T1;unsigned _T2;struct Cyc_RenameTemps_Env*_T3;struct Cyc_Absyn_Decl*_T4;int*_T5;unsigned _T6;struct Cyc_Absyn_Vardecl*_T7;struct _tuple0*_T8;long _T9;struct Cyc_RenameTemps_Env*_TA;int _TB;int _TC;struct Cyc_RenameTemps_Env*_TD;struct Cyc_RenameTemps_Env*_TE;struct Cyc_Dict_Dict _TF;struct Cyc_Absyn_Vardecl*_T10;struct _tuple0*_T11;void*_T12;void*_T13;struct Cyc_Absyn_Vardecl*_T14;struct Cyc_Absyn_Decl*_T15;struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T16;struct Cyc_Absyn_Vardecl*_T17;struct Cyc_Absyn_Vardecl*_T18;struct Cyc_Absyn_Exp*_T19;unsigned long long _T1A;struct Cyc_RenameTemps_Env*_T1B;struct Cyc_Absyn_Vardecl*_T1C;struct Cyc_Absyn_Exp*_T1D;struct Cyc_RenameTemps_Env*_T1E;struct Cyc_Absyn_Fndecl*_T1F;struct Cyc_Absyn_Stmt*_T20;struct Cyc_Warn_String_Warn_Warg_struct _T21;struct _fat_ptr _T22;struct Cyc_Absyn_Stmt*_T23;int*_T24;int _T25;const struct _CycFn*_T26;const struct _CycFn*_T27;struct Cyc_RenameTemps_Env*_T28;void*_T29;struct Cyc_Absyn_Stmt*_T2A;struct Cyc_RenameTemps_Env*_T2B;struct Cyc_Absyn_Stmt*_T2C;int*_T2D;unsigned _T2E;_T0= s;{
+void*_T2F=_T0->r;struct Cyc_Absyn_Stmt*_T30;struct Cyc_Absyn_Stmt*_T31;struct Cyc_Absyn_Decl*_T32;_T1= (int*)_T2F;_T2= *_T1;switch(_T2){case 12:{struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*_T33=(struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*)_T2F;_T32= _T33->f1;_T31= _T33->f2;}{struct Cyc_Absyn_Decl*d=_T32;struct Cyc_Absyn_Stmt*s1=_T31;_T3= env;{
 # 80
 struct Cyc_RenameTemps_Env old_env=*_T3;
 _TL10: if(1)goto _TL11;else{goto _TL12;}
-_TL11: _T4= d;{void*_T35=_T4->r;struct Cyc_Absyn_Fndecl*_T36;struct Cyc_Absyn_Vardecl*_T37;_T5= (int*)_T35;_T6= *_T5;switch(_T6){case 0:{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T38=(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T35;_T37= _T38->f1;}{struct Cyc_Absyn_Vardecl*vd=_T37;_T7= vd;_T8= _T7->name;_T9= 
+_TL11: _T4= d;{void*_T33=_T4->r;struct Cyc_Absyn_Fndecl*_T34;struct Cyc_Absyn_Vardecl*_T35;_T5= (int*)_T33;_T6= *_T5;switch(_T6){case 0:{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T36=(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T33;_T35= _T36->f1;}{struct Cyc_Absyn_Vardecl*vd=_T35;_T7= vd;_T8= _T7->name;_T9= 
 # 84
 Cyc_RenameTemps_is_temp_var(_T8);if(!_T9)goto _TL14;_TA= env;_TB= _TA->next_num;
-_TA->next_num= _TB + 1;_TC= _TB;{void*v=Cyc_RenameTemps_local_temp_var(_TC);_TD= env;_TF= Cyc_Dict_insert;{
-struct Cyc_Dict_Dict(*_T38)(struct Cyc_Dict_Dict,struct _tuple0*,void*)=(struct Cyc_Dict_Dict(*)(struct Cyc_Dict_Dict,struct _tuple0*,void*))_TF;_TE= _T38;}_T10= env;_T11= _T10->d;_T12= vd;_T13= _T12->name;_T14= v;({__typeof__(_TE(_T11,_T13,_T14))_T38=_TE(_T11,_T13,_T14);_TD->d= _T38;});_T15= vd;{
-struct Cyc_Absyn_Vardecl vd2=*_T15;
-({__typeof__(Cyc_Absyn_binding2qvar(v))_T38=Cyc_Absyn_binding2qvar(v);vd2.name= _T38;});_T16= d;{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T38=_cycalloc(sizeof(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct));_T38->tag= 0;{struct Cyc_Absyn_Vardecl*_T39=_cycalloc(sizeof(struct Cyc_Absyn_Vardecl));
-*_T39= vd2;_T18= (struct Cyc_Absyn_Vardecl*)_T39;}_T38->f1= _T18;_T17= (struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T38;}_T16->r= (void*)_T17;}}goto _TL15;_TL14: _TL15: _T19= vd;_T1A= _T19->initializer;_T1B= (unsigned)_T1A;
+_TA->next_num= _TB + 1;_TC= _TB;{void*v=Cyc_RenameTemps_local_temp_var(_TC);_TD= env;_TE= env;_TF= _TE->d;_T10= vd;_T11= _T10->name;_T12= (void*)_T11;_T13= v;
+({__typeof__(Cyc_Dict_insert(_TF,_T12,_T13))_T36=Cyc_Dict_insert(_TF,_T12,_T13);_TD->d= _T36;});_T14= vd;{
+struct Cyc_Absyn_Vardecl vd2=*_T14;
+({__typeof__(Cyc_Absyn_binding2qvar(v))_T36=Cyc_Absyn_binding2qvar(v);vd2.name= _T36;});_T15= d;{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T36=_cycalloc(sizeof(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct));_T36->tag= 0;{struct Cyc_Absyn_Vardecl*_T37=_cycalloc(sizeof(struct Cyc_Absyn_Vardecl));
+*_T37= vd2;_T17= (struct Cyc_Absyn_Vardecl*)_T37;}_T36->f1= _T17;_T16= (struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T36;}_T15->r= (void*)_T16;}}goto _TL15;_TL14: _TL15: _T18= vd;_T19= _T18->initializer;_T1A= (unsigned long long)_T19;
 # 92
-if(!_T1B)goto _TL16;_T1C= env;_T1D= vd;_T1E= _T1D->initializer;
-Cyc_RenameTemps_rename_exp(_T1C,_T1E);goto _TL17;_TL16: _TL17: goto _LL7;}case 1:{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T38=(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_T35;_T36= _T38->f1;}{struct Cyc_Absyn_Fndecl*fd=_T36;_T1F= env;_T20= fd;_T21= _T20->body;
+if(!_T1A)goto _TL16;_T1B= env;_T1C= vd;_T1D= _T1C->initializer;
+Cyc_RenameTemps_rename_exp(_T1B,_T1D);goto _TL17;_TL16: _TL17: goto _LL7;}case 1:{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T36=(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_T33;_T34= _T36->f1;}{struct Cyc_Absyn_Fndecl*fd=_T34;_T1E= env;_T1F= fd;_T20= _T1F->body;
 # 97
-Cyc_RenameTemps_rename_stmt(_T1F,_T21);goto _LL7;}default:{struct Cyc_Warn_String_Warn_Warg_struct _T38;_T38.tag= 0;
+Cyc_RenameTemps_rename_stmt(_T1E,_T20);goto _LL7;}default:{struct Cyc_Warn_String_Warn_Warg_struct _T36;_T36.tag= 0;
 # 100
-({__typeof__(_tag_fat("RenameTemps: local decl not a var or function",sizeof(char),46U))_T39=_tag_fat("RenameTemps: local decl not a var or function",sizeof(char),46U);_T38.f1= _T39;});_T22= _T38;}{struct Cyc_Warn_String_Warn_Warg_struct _T38=_T22;void*_T39[1];_T39[0]= & _T38;_T24= Cyc_Warn_impos2;{int(*_T3A)(struct _fat_ptr)=(int(*)(struct _fat_ptr))_T24;_T23= _T3A;}_T25= _tag_fat(_T39,sizeof(void*),1);_T23(_T25);}}_LL7:;}_T26= s1;{
+({__typeof__(_tag_fat("RenameTemps: local decl not a var or function",sizeof(char),46U))_T37=_tag_fat("RenameTemps: local decl not a var or function",sizeof(char),46U);_T36.f1= _T37;});_T21= _T36;}{struct Cyc_Warn_String_Warn_Warg_struct _T36=_T21;void*_T37[1];_T37[0]= & _T36;_T22= _tag_fat(_T37,sizeof(void*),1);Cyc_Warn_impos2(_T22);}}_LL7:;}_T23= s1;{
 # 102
-void*_T35=_T26->r;struct Cyc_Absyn_Stmt*_T36;struct Cyc_Absyn_Decl*_T37;_T27= (int*)_T35;_T28= *_T27;if(_T28!=12)goto _TL18;{struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*_T38=(struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*)_T35;_T37= _T38->f1;_T36= _T38->f2;}{struct Cyc_Absyn_Decl*d2=_T37;struct Cyc_Absyn_Stmt*s2=_T36;
+void*_T33=_T23->r;struct Cyc_Absyn_Stmt*_T34;struct Cyc_Absyn_Decl*_T35;_T24= (int*)_T33;_T25= *_T24;if(_T25!=12)goto _TL18;{struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*_T36=(struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*)_T33;_T35= _T36->f1;_T34= _T36->f2;}{struct Cyc_Absyn_Decl*d2=_T35;struct Cyc_Absyn_Stmt*s2=_T34;
 # 104
 d= d2;
-s1= s2;goto _TL10;}_TL18: _T2A= Cyc_Absyn_visit_stmt;{
+s1= s2;goto _TL10;}_TL18: _T26= & Cyc_RenameTemps_rename_visit_f1__fn;_T27= & Cyc_RenameTemps_rename_visit_f2__fn;_T28= env;_T29= (void*)_T28;_T2A= s1;
 # 108
-void(*_T38)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*)=(void(*)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*))_T2A;_T29= _T38;}_T2B= env;_T2C= s1;_T29(Cyc_RenameTemps_rename_visit_f1,Cyc_RenameTemps_rename_visit_f2,_T2B,_T2C);_T2D= env;
-*_T2D= old_env;
-return 0;;}goto _TL10;_TL12:;}}case 2:{struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*_T35=(struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*)_T31;_T33= _T35->f1;_T32= _T35->f2;}{struct Cyc_Absyn_Stmt*s1=_T33;struct Cyc_Absyn_Stmt*s2=_T32;
+Cyc_Absyn_visit_stmt(_T26,_T27,_T29,_T2A);_T2B= env;
+*_T2B= old_env;
+return 0;;}goto _TL10;_TL12:;}}case 2:{struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*_T33=(struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*)_T2F;_T31= _T33->f1;_T30= _T33->f2;}{struct Cyc_Absyn_Stmt*s1=_T31;struct Cyc_Absyn_Stmt*s2=_T30;
 # 114
 _TL1A: if(1)goto _TL1B;else{goto _TL1C;}
 _TL1B: Cyc_RenameTemps_rename_stmt(env,s1);
-LOOP2: _T2E= s2;{
-void*_T35=_T2E->r;struct Cyc_Absyn_Stmt*_T36;struct Cyc_Absyn_Stmt*_T37;_T2F= (int*)_T35;_T30= *_T2F;switch(_T30){case 2:{struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*_T38=(struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*)_T35;_T37= _T38->f1;_T36= _T38->f2;}{struct Cyc_Absyn_Stmt*s3=_T37;struct Cyc_Absyn_Stmt*s4=_T36;
+LOOP2: _T2C= s2;{
+void*_T33=_T2C->r;struct Cyc_Absyn_Stmt*_T34;struct Cyc_Absyn_Stmt*_T35;_T2D= (int*)_T33;_T2E= *_T2D;switch(_T2E){case 2:{struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*_T36=(struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*)_T33;_T35= _T36->f1;_T34= _T36->f2;}{struct Cyc_Absyn_Stmt*s3=_T35;struct Cyc_Absyn_Stmt*s4=_T34;
 # 119
 s1= s3;
-s2= s4;goto _TL1A;}case 13:{struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*_T38=(struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*)_T35;_T37= _T38->f2;}{struct Cyc_Absyn_Stmt*s3=_T37;
+s2= s4;goto _TL1A;}case 13:{struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*_T36=(struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*)_T33;_T35= _T36->f2;}{struct Cyc_Absyn_Stmt*s3=_T35;
 # 123
 s2= s3;goto LOOP2;}default:
 # 126
@@ -111,30 +111,30 @@ return 0;};}goto _TL1A;_TL1C:;}default:
 # 131
  return 1;};}}
 # 134
-static void Cyc_RenameTemps_rename_exp(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Exp*e){void(*_T0)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*);void(*_T1)(long(*)(void*,struct Cyc_Absyn_Exp*),long(*)(void*,struct Cyc_Absyn_Stmt*),void*,struct Cyc_Absyn_Exp*);struct Cyc_RenameTemps_Env*_T2;struct Cyc_Absyn_Exp*_T3;_T1= Cyc_Absyn_visit_exp;{void(*_T4)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*)=(void(*)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*))_T1;_T0= _T4;}_T2= env;_T3= e;_T0(Cyc_RenameTemps_rename_visit_f1,Cyc_RenameTemps_rename_visit_f2,_T2,_T3);}
-static void Cyc_RenameTemps_rename_stmt(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Stmt*s){void(*_T0)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*);void(*_T1)(long(*)(void*,struct Cyc_Absyn_Exp*),long(*)(void*,struct Cyc_Absyn_Stmt*),void*,struct Cyc_Absyn_Stmt*);struct Cyc_RenameTemps_Env*_T2;struct Cyc_Absyn_Stmt*_T3;_T1= Cyc_Absyn_visit_stmt;{
-void(*_T4)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*)=(void(*)(long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Exp*),long(*)(struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*),struct Cyc_RenameTemps_Env*,struct Cyc_Absyn_Stmt*))_T1;_T0= _T4;}_T2= env;_T3= s;_T0(Cyc_RenameTemps_rename_visit_f1,Cyc_RenameTemps_rename_visit_f2,_T2,_T3);}
+static void Cyc_RenameTemps_rename_exp(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Exp*e){const struct _CycFn*_T0;const struct _CycFn*_T1;struct Cyc_RenameTemps_Env*_T2;void*_T3;struct Cyc_Absyn_Exp*_T4;_T0= & Cyc_RenameTemps_rename_visit_f1__fn;_T1= & Cyc_RenameTemps_rename_visit_f2__fn;_T2= env;_T3= (void*)_T2;_T4= e;Cyc_Absyn_visit_exp(_T0,_T1,_T3,_T4);}
+static void Cyc_RenameTemps_rename_stmt(struct Cyc_RenameTemps_Env*env,struct Cyc_Absyn_Stmt*s){const struct _CycFn*_T0;const struct _CycFn*_T1;struct Cyc_RenameTemps_Env*_T2;void*_T3;struct Cyc_Absyn_Stmt*_T4;_T0= & Cyc_RenameTemps_rename_visit_f1__fn;_T1= & Cyc_RenameTemps_rename_visit_f2__fn;_T2= env;_T3= (void*)_T2;_T4= s;
+Cyc_Absyn_visit_stmt(_T0,_T1,_T3,_T4);}extern int Cyc_Absyn_qvar_cmp(struct _tuple0*,struct _tuple0*);void* __attribute__((weak )) Cyc_Absyn_qvar_cmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Absyn_qvar_cmp((struct _tuple0*)a0,(struct _tuple0*)a1));}const struct _CycFn Cyc_Absyn_qvar_cmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Absyn_qvar_cmp__entry,(void(*)(void))Cyc_Absyn_qvar_cmp};
 # 139
-struct Cyc_List_List*Cyc_RenameTemps_rename(struct Cyc_List_List*tds){struct Cyc_RenameTemps_Env _T0;struct Cyc_Dict_Dict(*_T1)(int(*)(struct _tuple0*,struct _tuple0*));struct Cyc_Dict_Dict(*_T2)(int(*)(void*,void*));int(*_T3)(struct _tuple0*,struct _tuple0*);struct Cyc_List_List*_T4;void*_T5;struct Cyc_Absyn_Decl*_T6;int*_T7;unsigned _T8;struct Cyc_Absyn_Vardecl*_T9;struct _tuple0*_TA;long _TB;int _TC;int _TD;struct Cyc_Dict_Dict(*_TE)(struct Cyc_Dict_Dict,struct _tuple0*,void*);struct Cyc_Dict_Dict(*_TF)(struct Cyc_Dict_Dict,void*,void*);struct Cyc_RenameTemps_Env _T10;struct Cyc_Dict_Dict _T11;struct Cyc_Absyn_Vardecl*_T12;struct _tuple0*_T13;void*_T14;struct Cyc_Absyn_Vardecl*_T15;struct Cyc_List_List*_T16;void*_T17;struct Cyc_Absyn_Decl*_T18;struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T19;struct Cyc_Absyn_Vardecl*_T1A;struct Cyc_Absyn_Vardecl*_T1B;struct Cyc_Absyn_Exp*_T1C;unsigned _T1D;struct Cyc_RenameTemps_Env*_T1E;struct Cyc_RenameTemps_Env*_T1F;struct Cyc_Absyn_Vardecl*_T20;struct Cyc_Absyn_Exp*_T21;struct Cyc_RenameTemps_Env*_T22;struct Cyc_RenameTemps_Env*_T23;struct Cyc_Absyn_Fndecl*_T24;struct Cyc_Absyn_Stmt*_T25;struct Cyc_List_List*_T26;struct Cyc_List_List*_T27;{struct Cyc_RenameTemps_Env _T28;_T2= Cyc_Dict_empty;{
-struct Cyc_Dict_Dict(*_T29)(int(*)(struct _tuple0*,struct _tuple0*))=(struct Cyc_Dict_Dict(*)(int(*)(struct _tuple0*,struct _tuple0*)))_T2;_T1= _T29;}_T3= Cyc_Absyn_qvar_cmp;({__typeof__(_T1(_T3))_T29=_T1(_T3);_T28.d= _T29;});_T28.next_num= 0;_T0= _T28;}{struct Cyc_RenameTemps_Env env=_T0;{
+struct Cyc_List_List*Cyc_RenameTemps_rename(struct Cyc_List_List*tds){struct Cyc_RenameTemps_Env _T0;const struct _CycFn*_T1;struct Cyc_List_List*_T2;void*_T3;struct Cyc_Absyn_Decl*_T4;int*_T5;unsigned _T6;struct Cyc_Absyn_Vardecl*_T7;struct _tuple0*_T8;long _T9;int _TA;int _TB;struct Cyc_RenameTemps_Env _TC;struct Cyc_Dict_Dict _TD;struct Cyc_Absyn_Vardecl*_TE;struct _tuple0*_TF;void*_T10;void*_T11;struct Cyc_Absyn_Vardecl*_T12;struct Cyc_List_List*_T13;void*_T14;struct Cyc_Absyn_Decl*_T15;struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T16;struct Cyc_Absyn_Vardecl*_T17;struct Cyc_Absyn_Vardecl*_T18;struct Cyc_Absyn_Exp*_T19;unsigned long long _T1A;struct Cyc_RenameTemps_Env*_T1B;struct Cyc_RenameTemps_Env*_T1C;struct Cyc_Absyn_Vardecl*_T1D;struct Cyc_Absyn_Exp*_T1E;struct Cyc_RenameTemps_Env*_T1F;struct Cyc_RenameTemps_Env*_T20;struct Cyc_Absyn_Fndecl*_T21;struct Cyc_Absyn_Stmt*_T22;struct Cyc_List_List*_T23;struct Cyc_List_List*_T24;{struct Cyc_RenameTemps_Env _T25;_T1= & Cyc_Absyn_qvar_cmp__fn;
+({__typeof__(Cyc_Dict_empty(_T1))_T26=Cyc_Dict_empty(_T1);_T25.d= _T26;});_T25.next_num= 0;_T0= _T25;}{struct Cyc_RenameTemps_Env env=_T0;{
 struct Cyc_List_List*tds2=tds;_TL21: if(tds2!=0)goto _TL1F;else{goto _TL20;}
-_TL1F: _T4= tds2;_T5= _T4->hd;_T6= (struct Cyc_Absyn_Decl*)_T5;{void*_T28=_T6->r;struct Cyc_Absyn_Fndecl*_T29;struct Cyc_Absyn_Vardecl*_T2A;_T7= (int*)_T28;_T8= *_T7;switch(_T8){case 0:{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T2B=(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T28;_T2A= _T2B->f1;}{struct Cyc_Absyn_Vardecl*vd=_T2A;_T9= vd;_TA= _T9->name;_TB= 
+_TL1F: _T2= tds2;_T3= _T2->hd;_T4= (struct Cyc_Absyn_Decl*)_T3;{void*_T25=_T4->r;struct Cyc_Absyn_Fndecl*_T26;struct Cyc_Absyn_Vardecl*_T27;_T5= (int*)_T25;_T6= *_T5;switch(_T6){case 0:{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T28=(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T25;_T27= _T28->f1;}{struct Cyc_Absyn_Vardecl*vd=_T27;_T7= vd;_T8= _T7->name;_T9= 
 # 144
-Cyc_RenameTemps_is_temp_var(_TA);if(!_TB)goto _TL23;_TC= env.next_num;
-env.next_num= _TC + 1;_TD= _TC;{void*v=Cyc_RenameTemps_toplevel_temp_var(_TD);_TF= Cyc_Dict_insert;{
-struct Cyc_Dict_Dict(*_T2B)(struct Cyc_Dict_Dict,struct _tuple0*,void*)=(struct Cyc_Dict_Dict(*)(struct Cyc_Dict_Dict,struct _tuple0*,void*))_TF;_TE= _T2B;}_T10= env;_T11= _T10.d;_T12= vd;_T13= _T12->name;_T14= v;({__typeof__(_TE(_T11,_T13,_T14))_T2B=_TE(_T11,_T13,_T14);env.d= _T2B;});_T15= vd;{
-struct Cyc_Absyn_Vardecl vd2=*_T15;
-({__typeof__(Cyc_Absyn_binding2qvar(v))_T2B=Cyc_Absyn_binding2qvar(v);vd2.name= _T2B;});_T16= tds2;_T17= _T16->hd;_T18= (struct Cyc_Absyn_Decl*)_T17;{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T2B=_cycalloc(sizeof(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct));_T2B->tag= 0;{struct Cyc_Absyn_Vardecl*_T2C=_cycalloc(sizeof(struct Cyc_Absyn_Vardecl));
-*_T2C= vd2;_T1A= (struct Cyc_Absyn_Vardecl*)_T2C;}_T2B->f1= _T1A;_T19= (struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T2B;}_T18->r= (void*)_T19;}}goto _TL24;_TL23: _TL24: _T1B= vd;_T1C= _T1B->initializer;_T1D= (unsigned)_T1C;
+Cyc_RenameTemps_is_temp_var(_T8);if(!_T9)goto _TL23;_TA= env.next_num;
+env.next_num= _TA + 1;_TB= _TA;{void*v=Cyc_RenameTemps_toplevel_temp_var(_TB);_TC= env;_TD= _TC.d;_TE= vd;_TF= _TE->name;_T10= (void*)_TF;_T11= v;
+({__typeof__(Cyc_Dict_insert(_TD,_T10,_T11))_T28=Cyc_Dict_insert(_TD,_T10,_T11);env.d= _T28;});_T12= vd;{
+struct Cyc_Absyn_Vardecl vd2=*_T12;
+({__typeof__(Cyc_Absyn_binding2qvar(v))_T28=Cyc_Absyn_binding2qvar(v);vd2.name= _T28;});_T13= tds2;_T14= _T13->hd;_T15= (struct Cyc_Absyn_Decl*)_T14;{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T28=_cycalloc(sizeof(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct));_T28->tag= 0;{struct Cyc_Absyn_Vardecl*_T29=_cycalloc(sizeof(struct Cyc_Absyn_Vardecl));
+*_T29= vd2;_T17= (struct Cyc_Absyn_Vardecl*)_T29;}_T28->f1= _T17;_T16= (struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T28;}_T15->r= (void*)_T16;}}goto _TL24;_TL23: _TL24: _T18= vd;_T19= _T18->initializer;_T1A= (unsigned long long)_T19;
 # 152
-if(!_T1D)goto _TL25;_T1E= & env;_T1F= (struct Cyc_RenameTemps_Env*)_T1E;_T20= vd;_T21= _T20->initializer;
-Cyc_RenameTemps_rename_exp(_T1F,_T21);goto _TL26;_TL25: _TL26: goto _LL0;}case 1:{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T2B=(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_T28;_T29= _T2B->f1;}{struct Cyc_Absyn_Fndecl*fd=_T29;
+if(!_T1A)goto _TL25;_T1B= & env;_T1C= (struct Cyc_RenameTemps_Env*)_T1B;_T1D= vd;_T1E= _T1D->initializer;
+Cyc_RenameTemps_rename_exp(_T1C,_T1E);goto _TL26;_TL25: _TL26: goto _LL0;}case 1:{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T28=(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_T25;_T26= _T28->f1;}{struct Cyc_Absyn_Fndecl*fd=_T26;
 # 157
 struct Cyc_RenameTemps_Env env2=env;
-env.next_num= 0;_T22= & env;_T23= (struct Cyc_RenameTemps_Env*)_T22;_T24= fd;_T25= _T24->body;
-Cyc_RenameTemps_rename_stmt(_T23,_T25);
-env= env2;goto _LL0;}default: goto _LL0;}_LL0:;}_T26= tds2;
+env.next_num= 0;_T1F= & env;_T20= (struct Cyc_RenameTemps_Env*)_T1F;_T21= fd;_T22= _T21->body;
+Cyc_RenameTemps_rename_stmt(_T20,_T22);
+env= env2;goto _LL0;}default: goto _LL0;}_LL0:;}_T23= tds2;
 # 141
-tds2= _T26->tl;goto _TL21;_TL20:;}_T27= tds;
+tds2= _T23->tl;goto _TL21;_TL20:;}_T24= tds;
 # 165
-return _T27;}}
+return _T24;}}

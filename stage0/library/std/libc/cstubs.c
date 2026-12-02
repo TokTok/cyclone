@@ -66,7 +66,7 @@ extern void*Cyc_Core_get_exn_thrown(void);
 extern const char *Cyc_Core_get_exn_filename(void);
 extern int Cyc_Core_get_exn_lineno();
 struct __pair {
-  void * (*cycf)(void *);
+  const struct _CycFn *cycf;
   void *arg;
 };
 void *pthread_cycfun_wrap(struct __pair *arg) {
@@ -74,13 +74,13 @@ void *pthread_cycfun_wrap(struct __pair *arg) {
   void *res = 0;
   int status = 0;
   char *exn_name = NULL;
-  void *(*cycf)(void *) = arg->cycf;
+  const struct _CycFn *cycf = arg->cycf;
   void *cycarg = arg->arg;
   GC_free(arg);
   _push_handler(&h);
   if (setjmp(h.handler)) status = 1;
   if (!status) {
-     res = cycf (cycarg);
+     res = ((void *(*)(const struct _CycFn *, void *))cycf->call)(cycf, cycarg);
      _pop_handler();
    } else {
      void*exn_thrown = Cyc_Core_get_exn_thrown();
@@ -94,7 +94,9 @@ void *pthread_cycfun_wrap(struct __pair *arg) {
 }
 
   #include <signal.h>
-  typedef void *Cyc_sigarg_t;
+  #include <stdlib.h>
+  // A Cyclone function value (doc/function-values.md).
+  typedef const struct _CycFn *Cyc_sigarg_t;
   void Cyc_SIG_DFL(int ignore) { return; }
   void Cyc_SIG_ERR(int ignore) { return; }
   void Cyc_SIG_IGN(int ignore) { return; }
@@ -102,47 +104,94 @@ void *pthread_cycfun_wrap(struct __pair *arg) {
   void Cyc_SIG_HOLD(int ignore) { return; }
   #endif
 
+  // The entry point of the descriptors made here.
+  static void Cyc_sigarg_call(const struct _CycFn *self, void *sig) {
+    ((void (*)(int))self->code)((int)(long)sig);
+  }
+  // The descriptors of the `Cyc_SIG_` functions. Cyclone code that uses them
+  // as values makes the same weak ones.
+  __attribute__((weak)) const struct _CycFn Cyc_SIG_DFL__fn = {
+      (void (*)(void))Cyc_sigarg_call, (void (*)(void))Cyc_SIG_DFL};
+  __attribute__((weak)) const struct _CycFn Cyc_SIG_ERR__fn = {
+      (void (*)(void))Cyc_sigarg_call, (void (*)(void))Cyc_SIG_ERR};
+  __attribute__((weak)) const struct _CycFn Cyc_SIG_IGN__fn = {
+      (void (*)(void))Cyc_sigarg_call, (void (*)(void))Cyc_SIG_IGN};
+  #ifdef SIG_HOLD
+  __attribute__((weak)) const struct _CycFn Cyc_SIG_HOLD__fn = {
+      (void (*)(void))Cyc_sigarg_call, (void (*)(void))Cyc_SIG_HOLD};
+  #endif
+
+  // Handlers that went to C as code. When C returns the code, it becomes the
+  // same function value again.
+  struct Cyc_sigarg_node {
+    Cyc_sigarg_t fn;
+    struct Cyc_sigarg_node *next;
+  };
+  static struct Cyc_sigarg_node *Cyc_sigargs = NULL;
+  static void Cyc_sigarg_remember(Cyc_sigarg_t f) {
+    for (struct Cyc_sigarg_node *n = Cyc_sigargs; n != NULL; n = n->next)
+      if (n->fn == f) return;
+    struct Cyc_sigarg_node *n = malloc(sizeof *n);
+    if (n == NULL) return;
+    n->fn = f;
+    n->next = Cyc_sigargs;
+    Cyc_sigargs = n;
+  }
+
   // This takes a C sighandler_t and turns it into a Cyclone sigarg_t
   Cyc_sigarg_t sigarg_wrap(void (*f)(int)) {
-    if (f == SIG_DFL)  return Cyc_SIG_DFL;
-    if (f == SIG_ERR)  return Cyc_SIG_ERR;
-    if (f == SIG_IGN)  return Cyc_SIG_IGN;
+    if (f == SIG_DFL)  return &Cyc_SIG_DFL__fn;
+    if (f == SIG_ERR)  return &Cyc_SIG_ERR__fn;
+    if (f == SIG_IGN)  return &Cyc_SIG_IGN__fn;
   #ifdef SIG_HOLD
-    if (f == SIG_HOLD) return Cyc_SIG_HOLD;
+    if (f == SIG_HOLD) return &Cyc_SIG_HOLD__fn;
   #endif
-    return f;
+    for (struct Cyc_sigarg_node *n = Cyc_sigargs; n != NULL; n = n->next)
+      if (n->fn->code == (void (*)(void))f) return n->fn;
+    // A handler that C code installed.
+    struct _CycFn *fn = malloc(sizeof *fn);
+    if (fn == NULL) return &Cyc_SIG_ERR__fn;
+    fn->call = (void (*)(void))Cyc_sigarg_call;
+    fn->code = (void (*)(void))f;
+    Cyc_sigarg_remember(fn);
+    return fn;
   }
 
   // This takes a Cyclone sigarg_t and turns it into a C sighandler_t
   void (*sigarg_unwrap(Cyc_sigarg_t f))(int) {
-    if (f == Cyc_SIG_DFL)  return SIG_DFL;
-    if (f == Cyc_SIG_ERR)  return SIG_ERR;
-    if (f == Cyc_SIG_IGN)  return SIG_IGN;
+    if (f == &Cyc_SIG_DFL__fn)  return SIG_DFL;
+    if (f == &Cyc_SIG_ERR__fn)  return SIG_ERR;
+    if (f == &Cyc_SIG_IGN__fn)  return SIG_IGN;
   #ifdef SIG_HOLD
-    if (f == Cyc_SIG_HOLD) return SIG_HOLD;
+    if (f == &Cyc_SIG_HOLD__fn) return SIG_HOLD;
   #endif
-    return f;
+    Cyc_sigarg_remember(f);
+    return (void (*)(int))f->code;
   }
 
-  Cyc_sigarg_t signal_SIG_DFL(int a) { return sigarg_wrap(signal(a,SIG_DFL)); }
-  Cyc_sigarg_t signal_SIG_ERR(int a) { return sigarg_wrap(signal(a,SIG_ERR)); }
-  Cyc_sigarg_t signal_SIG_IGN(int a) { return sigarg_wrap(signal(a,SIG_IGN)); }
+  Cyc_sigarg_t Cyc_Csignal_signal_SIG_DFL(int a) { return sigarg_wrap(signal(a,SIG_DFL)); }
+  Cyc_sigarg_t Cyc_Csignal_signal_SIG_ERR(int a) { return sigarg_wrap(signal(a,SIG_ERR)); }
+  Cyc_sigarg_t Cyc_Csignal_signal_SIG_IGN(int a) { return sigarg_wrap(signal(a,SIG_IGN)); }
   #ifdef SIG_HOLD
-  Cyc_sigarg_t signal_SIG_HOLD(int a) { return sigarg_wrap(signal(a,SIG_HOLD)); }
+  Cyc_sigarg_t Cyc_Csignal_signal_SIG_HOLD(int a) { return sigarg_wrap(signal(a,SIG_HOLD)); }
   #endif
-  Cyc_sigarg_t signal_SIG_HANDLER(int a, void (*f)(int)) {
-    return sigarg_wrap(signal(a,f));
+  Cyc_sigarg_t Cyc_Csignal_signal_SIG_HANDLER(int a, Cyc_sigarg_t f) {
+    return sigarg_wrap(signal(a,sigarg_unwrap(f)));
   }
 
   #include <string.h>
   #include <stdio.h>
 
+  // On the Cyclone side, `sa_handler` holds a function value.
   struct sigaction *sigaction_wrap(struct sigaction *f) {
-    f->sa_handler = sigarg_wrap(f->sa_handler);
+    Cyc_sigarg_t fn = sigarg_wrap(f->sa_handler);
+    memcpy(&f->sa_handler, &fn, sizeof fn);
     return f;
   }
   struct sigaction *sigaction_unwrap(struct sigaction *f) {
-    f->sa_handler = sigarg_unwrap(f->sa_handler);
+    Cyc_sigarg_t fn;
+    memcpy(&fn, &f->sa_handler, sizeof fn);
+    f->sa_handler = sigarg_unwrap(fn);
     return f;
   }
   // hack to allow a user to initialize a sigaction

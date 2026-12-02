@@ -9,8 +9,8 @@ struct _fat_ptr Cyc_Core_autorelease_handle(struct _RegionHandle*,struct _fat_pt
 # 31 "cyclone/library/std/core.cyc"
 struct Cyc_Core_Not_found_exn_struct Cyc_Core_Not_found_val={Cyc_Core_Not_found};char Cyc_Core_Unreachable[12U]="Unreachable";
 # 36
-struct Cyc_Core_Opt*Cyc_Core_opt_map(void*(*f)(void*),struct Cyc_Core_Opt*o){struct Cyc_Core_Opt*_T0;struct Cyc_Core_Opt*_T1;unsigned _T2;struct Cyc_Core_Opt*_T3;void*_T4;
-if(o!=0)goto _TL0;_T0= 0;goto _TL1;_TL0: _T2= Cyc_Core_unique_qual;{struct Cyc_Core_Opt*_T5=_aqual_malloc(_T2,sizeof(struct Cyc_Core_Opt));_T3= o;_T4= _T3->v;({__typeof__(f(_T4))_T6=f(_T4);_T5->v= _T6;});_T1= (struct Cyc_Core_Opt*)_T5;}_T0= _T1;_TL1: return _T0;}
+struct Cyc_Core_Opt*Cyc_Core_opt_map(const struct _CycFn*f,struct Cyc_Core_Opt*o){struct Cyc_Core_Opt*_T0;struct Cyc_Core_Opt*_T1;unsigned _T2;void*_T3;void(*_T4)(void);void*(*_T5)(const struct _CycFn*self,void*);struct Cyc_Core_Opt*_T6;void*_T7;
+if(o!=0)goto _TL0;_T0= 0;goto _TL1;_TL0: _T2= Cyc_Core_unique_qual;{struct Cyc_Core_Opt*_T8=_aqual_malloc(_T2,sizeof(struct Cyc_Core_Opt));{const struct _CycFn*_T9=f;_T4= _T9->call;_T5= (void*(*)(const struct _CycFn*self,void*))_T4;_T6= o;_T7= _T6->v;_T3= _T5(_T9,_T7);}_T8->v= _T3;_T1= (struct Cyc_Core_Opt*)_T8;}_T0= _T1;_TL1: return _T0;}
 # 40
 struct _fat_ptr Cyc_Core_new_string(unsigned i){struct _fat_ptr _T0;void*_T1;{unsigned _T2=i;_T1= _cyccalloc_atomic(sizeof(char),_T2);_T0= _tag_fat(_T1,sizeof(char),_T2);}
 return _T0;}

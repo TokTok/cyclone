@@ -5,7 +5,7 @@ extern int Cyc_printf(struct _fat_ptr,struct _fat_ptr);
 # 29 "cyclone/library/std/assert.h"
 extern void*Cyc___assert_fail(struct _fat_ptr,struct _fat_ptr,unsigned);
 # 157 "cyclone/library/std/cycboot.h"
-extern int Cyc_printf(struct _fat_ptr,struct _fat_ptr);struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};struct Cyc_Dict_T;struct Cyc_Dict_Dict{int(*rel)(void*,void*);struct _RegionHandle*r;const struct Cyc_Dict_T*t;};
+extern int Cyc_printf(struct _fat_ptr,struct _fat_ptr);struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};struct Cyc_Dict_T;struct Cyc_Dict_Dict{const struct _CycFn*rel;struct _RegionHandle*r;const struct Cyc_Dict_T*t;};
 # 108 "cyclone/library/std/dict.h"
 extern void*Cyc_Dict_lookup(struct Cyc_Dict_Dict,void*);
 # 41 "cyclone/library/std/bitvec.cyc"
@@ -33,35 +33,35 @@ if(_T6)goto _TL0;else{goto _TL2;}
 _TL2: _T7= bvec;_T8= _T7.curr;_T9= (int*)_T8;_TA= word;_TB= slot;_TC= (unsigned)_TB;_TD= 1U << offset;_TE= _TC | _TD;_T9[_TA]= (int)_TE;goto _TL1;_TL0: _TL1: _TF= ans;
 return _TF;}}}
 # 69
-void Cyc_Bitvec_union_two(struct _fat_ptr dest,struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;unsigned _T6;int(*_T7)(struct _fat_ptr,struct _fat_ptr,unsigned);void*(*_T8)(struct _fat_ptr,struct _fat_ptr,unsigned);struct _fat_ptr _T9;struct _fat_ptr _TA;int _TB;unsigned _TC;unsigned _TD;struct _fat_ptr _TE;unsigned char*_TF;int*_T10;int*_T11;int _T12;struct _fat_ptr _T13;unsigned char*_T14;int*_T15;int*_T16;int _T17;int _T18;struct _fat_ptr _T19;unsigned char*_T1A;int*_T1B;int*_T1C;int _T1D;int _T1E;_T0= dest;{
+void Cyc_Bitvec_union_two(struct _fat_ptr dest,struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;unsigned _T6;struct _fat_ptr _T7;struct _fat_ptr _T8;int _T9;unsigned _TA;unsigned _TB;struct _fat_ptr _TC;unsigned char*_TD;int*_TE;int*_TF;int _T10;struct _fat_ptr _T11;unsigned char*_T12;int*_T13;int*_T14;int _T15;int _T16;struct _fat_ptr _T17;unsigned char*_T18;int*_T19;int*_T1A;int _T1B;int _T1C;_T0= dest;{
 unsigned len=_get_fat_size(_T0,sizeof(int));_T1= len;_T2= src1;_T3= 
-_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TL3;_T4= len;_T5= src2;_T6= _get_fat_size(_T5,sizeof(int));if(_T4 > _T6)goto _TL3;goto _TL4;_TL3: _T8= Cyc___assert_fail;{int(*_T1F)(struct _fat_ptr,struct _fat_ptr,unsigned)=(int(*)(struct _fat_ptr,struct _fat_ptr,unsigned))_T8;_T7= _T1F;}_T9= _tag_fat("len <= numelts(src1) && len <= numelts(src2)",sizeof(char),45U);_TA= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);_T7(_T9,_TA,71U);_TL4: {
-int i=0;_TL8: _TB= i;_TC= (unsigned)_TB;_TD= len;if(_TC < _TD)goto _TL6;else{goto _TL7;}
-_TL6: _TE= dest;_TF= _TE.curr;_T10= (int*)_TF;_T11= _check_null(_T10);_T12= i;_T13= src1;_T14= _T13.curr;_T15= (int*)_T14;_T16= _check_null(_T15);_T17= i;_T18= _T16[_T17];_T19= src2;_T1A= _T19.curr;_T1B= (int*)_T1A;_T1C= _check_null(_T1B);_T1D= i;_T1E= _T1C[_T1D];_T11[_T12]= _T18 | _T1E;
+_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TL3;_T4= len;_T5= src2;_T6= _get_fat_size(_T5,sizeof(int));if(_T4 > _T6)goto _TL3;goto _TL4;_TL3: _T7= _tag_fat("len <= numelts(src1) && len <= numelts(src2)",sizeof(char),45U);_T8= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);Cyc___assert_fail(_T7,_T8,71U);_TL4: {
+int i=0;_TL8: _T9= i;_TA= (unsigned)_T9;_TB= len;if(_TA < _TB)goto _TL6;else{goto _TL7;}
+_TL6: _TC= dest;_TD= _TC.curr;_TE= (int*)_TD;_TF= _check_null(_TE);_T10= i;_T11= src1;_T12= _T11.curr;_T13= (int*)_T12;_T14= _check_null(_T13);_T15= i;_T16= _T14[_T15];_T17= src2;_T18= _T17.curr;_T19= (int*)_T18;_T1A= _check_null(_T19);_T1B= i;_T1C= _T1A[_T1B];_TF[_T10]= _T16 | _T1C;
 # 72
 i= i + 1;goto _TL8;_TL7:;}}}
 # 76
-void Cyc_Bitvec_intersect_two(struct _fat_ptr dest,struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;unsigned _T6;int(*_T7)(struct _fat_ptr,struct _fat_ptr,unsigned);void*(*_T8)(struct _fat_ptr,struct _fat_ptr,unsigned);struct _fat_ptr _T9;struct _fat_ptr _TA;int _TB;unsigned _TC;unsigned _TD;struct _fat_ptr _TE;unsigned char*_TF;int*_T10;int*_T11;int _T12;struct _fat_ptr _T13;unsigned char*_T14;int*_T15;int*_T16;int _T17;int _T18;struct _fat_ptr _T19;unsigned char*_T1A;int*_T1B;int*_T1C;int _T1D;int _T1E;_T0= dest;{
+void Cyc_Bitvec_intersect_two(struct _fat_ptr dest,struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;unsigned _T6;struct _fat_ptr _T7;struct _fat_ptr _T8;int _T9;unsigned _TA;unsigned _TB;struct _fat_ptr _TC;unsigned char*_TD;int*_TE;int*_TF;int _T10;struct _fat_ptr _T11;unsigned char*_T12;int*_T13;int*_T14;int _T15;int _T16;struct _fat_ptr _T17;unsigned char*_T18;int*_T19;int*_T1A;int _T1B;int _T1C;_T0= dest;{
 unsigned len=_get_fat_size(_T0,sizeof(int));_T1= len;_T2= src1;_T3= 
-_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TL9;_T4= len;_T5= src2;_T6= _get_fat_size(_T5,sizeof(int));if(_T4 > _T6)goto _TL9;goto _TLA;_TL9: _T8= Cyc___assert_fail;{int(*_T1F)(struct _fat_ptr,struct _fat_ptr,unsigned)=(int(*)(struct _fat_ptr,struct _fat_ptr,unsigned))_T8;_T7= _T1F;}_T9= _tag_fat("len <= numelts(src1) && len <= numelts(src2)",sizeof(char),45U);_TA= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);_T7(_T9,_TA,78U);_TLA: {
-int i=0;_TLE: _TB= i;_TC= (unsigned)_TB;_TD= len;if(_TC < _TD)goto _TLC;else{goto _TLD;}
-_TLC: _TE= dest;_TF= _TE.curr;_T10= (int*)_TF;_T11= _check_null(_T10);_T12= i;_T13= src1;_T14= _T13.curr;_T15= (int*)_T14;_T16= _check_null(_T15);_T17= i;_T18= _T16[_T17];_T19= src2;_T1A= _T19.curr;_T1B= (int*)_T1A;_T1C= _check_null(_T1B);_T1D= i;_T1E= _T1C[_T1D];_T11[_T12]= _T18 & _T1E;
+_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TL9;_T4= len;_T5= src2;_T6= _get_fat_size(_T5,sizeof(int));if(_T4 > _T6)goto _TL9;goto _TLA;_TL9: _T7= _tag_fat("len <= numelts(src1) && len <= numelts(src2)",sizeof(char),45U);_T8= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);Cyc___assert_fail(_T7,_T8,78U);_TLA: {
+int i=0;_TLE: _T9= i;_TA= (unsigned)_T9;_TB= len;if(_TA < _TB)goto _TLC;else{goto _TLD;}
+_TLC: _TC= dest;_TD= _TC.curr;_TE= (int*)_TD;_TF= _check_null(_TE);_T10= i;_T11= src1;_T12= _T11.curr;_T13= (int*)_T12;_T14= _check_null(_T13);_T15= i;_T16= _T14[_T15];_T17= src2;_T18= _T17.curr;_T19= (int*)_T18;_T1A= _check_null(_T19);_T1B= i;_T1C= _T1A[_T1B];_TF[_T10]= _T16 & _T1C;
 # 79
 i= i + 1;goto _TLE;_TLD:;}}}
 # 83
-void Cyc_Bitvec_diff_two(struct _fat_ptr dest,struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;unsigned _T6;int(*_T7)(struct _fat_ptr,struct _fat_ptr,unsigned);void*(*_T8)(struct _fat_ptr,struct _fat_ptr,unsigned);struct _fat_ptr _T9;struct _fat_ptr _TA;int _TB;unsigned _TC;unsigned _TD;struct _fat_ptr _TE;unsigned char*_TF;int*_T10;int*_T11;int _T12;struct _fat_ptr _T13;unsigned char*_T14;int*_T15;int*_T16;int _T17;int _T18;struct _fat_ptr _T19;unsigned char*_T1A;int*_T1B;int*_T1C;int _T1D;int _T1E;int _T1F;_T0= dest;{
+void Cyc_Bitvec_diff_two(struct _fat_ptr dest,struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;unsigned _T6;struct _fat_ptr _T7;struct _fat_ptr _T8;int _T9;unsigned _TA;unsigned _TB;struct _fat_ptr _TC;unsigned char*_TD;int*_TE;int*_TF;int _T10;struct _fat_ptr _T11;unsigned char*_T12;int*_T13;int*_T14;int _T15;int _T16;struct _fat_ptr _T17;unsigned char*_T18;int*_T19;int*_T1A;int _T1B;int _T1C;int _T1D;_T0= dest;{
 unsigned len=_get_fat_size(_T0,sizeof(int));_T1= len;_T2= src1;_T3= 
-_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TLF;_T4= len;_T5= src2;_T6= _get_fat_size(_T5,sizeof(int));if(_T4 > _T6)goto _TLF;goto _TL10;_TLF: _T8= Cyc___assert_fail;{int(*_T20)(struct _fat_ptr,struct _fat_ptr,unsigned)=(int(*)(struct _fat_ptr,struct _fat_ptr,unsigned))_T8;_T7= _T20;}_T9= _tag_fat("len <= numelts(src1) && len <= numelts(src2)",sizeof(char),45U);_TA= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);_T7(_T9,_TA,85U);_TL10: {
-int i=0;_TL14: _TB= i;_TC= (unsigned)_TB;_TD= len;if(_TC < _TD)goto _TL12;else{goto _TL13;}
-_TL12: _TE= dest;_TF= _TE.curr;_T10= (int*)_TF;_T11= _check_null(_T10);_T12= i;_T13= src1;_T14= _T13.curr;_T15= (int*)_T14;_T16= _check_null(_T15);_T17= i;_T18= _T16[_T17];_T19= src2;_T1A= _T19.curr;_T1B= (int*)_T1A;_T1C= _check_null(_T1B);_T1D= i;_T1E= _T1C[_T1D];_T1F= ~ _T1E;_T11[_T12]= _T18 & _T1F;
+_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TLF;_T4= len;_T5= src2;_T6= _get_fat_size(_T5,sizeof(int));if(_T4 > _T6)goto _TLF;goto _TL10;_TLF: _T7= _tag_fat("len <= numelts(src1) && len <= numelts(src2)",sizeof(char),45U);_T8= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);Cyc___assert_fail(_T7,_T8,85U);_TL10: {
+int i=0;_TL14: _T9= i;_TA= (unsigned)_T9;_TB= len;if(_TA < _TB)goto _TL12;else{goto _TL13;}
+_TL12: _TC= dest;_TD= _TC.curr;_TE= (int*)_TD;_TF= _check_null(_TE);_T10= i;_T11= src1;_T12= _T11.curr;_T13= (int*)_T12;_T14= _check_null(_T13);_T15= i;_T16= _T14[_T15];_T17= src2;_T18= _T17.curr;_T19= (int*)_T18;_T1A= _check_null(_T19);_T1B= i;_T1C= _T1A[_T1B];_T1D= ~ _T1C;_TF[_T10]= _T16 & _T1D;
 # 86
 i= i + 1;goto _TL14;_TL13:;}}}
 # 90
-long Cyc_Bitvec_compare_two(struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;int(*_T4)(struct _fat_ptr,struct _fat_ptr,unsigned);void*(*_T5)(struct _fat_ptr,struct _fat_ptr,unsigned);struct _fat_ptr _T6;struct _fat_ptr _T7;int _T8;unsigned _T9;unsigned _TA;struct _fat_ptr _TB;unsigned char*_TC;int*_TD;int*_TE;int _TF;int _T10;struct _fat_ptr _T11;unsigned char*_T12;int*_T13;int*_T14;int _T15;int _T16;_T0= src1;{
+long Cyc_Bitvec_compare_two(struct _fat_ptr src1,struct _fat_ptr src2){struct _fat_ptr _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;struct _fat_ptr _T4;struct _fat_ptr _T5;int _T6;unsigned _T7;unsigned _T8;struct _fat_ptr _T9;unsigned char*_TA;int*_TB;int*_TC;int _TD;int _TE;struct _fat_ptr _TF;unsigned char*_T10;int*_T11;int*_T12;int _T13;int _T14;_T0= src1;{
 unsigned len=_get_fat_size(_T0,sizeof(int));_T1= len;_T2= src2;_T3= 
-_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TL15;goto _TL16;_TL15: _T5= Cyc___assert_fail;{int(*_T17)(struct _fat_ptr,struct _fat_ptr,unsigned)=(int(*)(struct _fat_ptr,struct _fat_ptr,unsigned))_T5;_T4= _T17;}_T6= _tag_fat("len <= numelts(src2)",sizeof(char),21U);_T7= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);_T4(_T6,_T7,92U);_TL16:{
-int i=0;_TL1A: _T8= i;_T9= (unsigned)_T8;_TA= len;if(_T9 < _TA)goto _TL18;else{goto _TL19;}
-_TL18: _TB= src1;_TC= _TB.curr;_TD= (int*)_TC;_TE= _check_null(_TD);_TF= i;_T10= _TE[_TF];_T11= src2;_T12= _T11.curr;_T13= (int*)_T12;_T14= _check_null(_T13);_T15= i;_T16= _T14[_T15];if(_T10==_T16)goto _TL1B;
+_get_fat_size(_T2,sizeof(int));if(_T1 > _T3)goto _TL15;goto _TL16;_TL15: _T4= _tag_fat("len <= numelts(src2)",sizeof(char),21U);_T5= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);Cyc___assert_fail(_T4,_T5,92U);_TL16:{
+int i=0;_TL1A: _T6= i;_T7= (unsigned)_T6;_T8= len;if(_T7 < _T8)goto _TL18;else{goto _TL19;}
+_TL18: _T9= src1;_TA= _T9.curr;_TB= (int*)_TA;_TC= _check_null(_TB);_TD= i;_TE= _TC[_TD];_TF= src2;_T10= _TF.curr;_T11= (int*)_T10;_T12= _check_null(_T11);_T13= i;_T14= _T12[_T13];if(_TE==_T14)goto _TL1B;
 return 0;_TL1B:
 # 93
  i= i + 1;goto _TL1A;_TL19:;}
@@ -81,14 +81,14 @@ _get_fat_size(_T0,sizeof(int));_T2= (int)_T1;{struct _fat_ptr copy=Cyc_Bitvec_ne
 Cyc_Bitvec_union_two(copy,copy,old);_T3= copy;
 return _T3;}}
 # 115
-struct _fat_ptr Cyc_Bitvec_from_list(struct Cyc_Dict_Dict d,int(*f)(void*),int sz,struct Cyc_List_List*l){struct _fat_ptr _T0;int _T1;int _T2;int*_T3;unsigned _T4;unsigned _T5;struct _fat_ptr _T6;struct Cyc_Dict_Dict _T7;struct Cyc_List_List*_T8;void*_T9;void*_TA;int _TB;struct Cyc_List_List*_TC;struct _fat_ptr _TD;_T1= sz % 32;_T2= _T1 + 1;{unsigned _TE=(unsigned)_T2;_T4= _check_times(_TE,sizeof(int));{int*_TF=_cycalloc_atomic(_T4);{unsigned _T10=_TE;unsigned i;i= 0;_TL28: if(i < _T10)goto _TL26;else{goto _TL27;}_TL26: _T5= i;
-_TF[_T5]= 0;i= i + 1;goto _TL28;_TL27:;}_T3= (int*)_TF;}_T0= _tag_fat(_T3,sizeof(int),_TE);}{struct _fat_ptr ans=_T0;
+struct _fat_ptr Cyc_Bitvec_from_list(struct Cyc_Dict_Dict d,const struct _CycFn*f,int sz,struct Cyc_List_List*l){struct _fat_ptr _T0;int _T1;int _T2;int*_T3;unsigned _T4;unsigned _T5;struct _fat_ptr _T6;int _T7;void(*_T8)(void);void*(*_T9)(const struct _CycFn*self,void*);struct Cyc_Dict_Dict _TA;struct Cyc_List_List*_TB;void*_TC;void*_TD;void*_TE;long _TF;struct Cyc_List_List*_T10;struct _fat_ptr _T11;_T1= sz % 32;_T2= _T1 + 1;{unsigned _T12=(unsigned)_T2;_T4= _check_times(_T12,sizeof(int));{int*_T13=_cycalloc_atomic(_T4);{unsigned _T14=_T12;unsigned i;i= 0;_TL28: if(i < _T14)goto _TL26;else{goto _TL27;}_TL26: _T5= i;
+_T13[_T5]= 0;i= i + 1;goto _TL28;_TL27:;}_T3= (int*)_T13;}_T0= _tag_fat(_T3,sizeof(int),_T12);}{struct _fat_ptr ans=_T0;
 _TL2C: if(l!=0)goto _TL2A;else{goto _TL2B;}
-_TL2A: _T6= ans;_T7= d;_T8= l;_T9= _T8->hd;_TA= Cyc_Dict_lookup(_T7,_T9);_TB= f(_TA);Cyc_Bitvec_set(_T6,_TB);_TC= l;
+_TL2A: _T6= ans;{const struct _CycFn*_T12=f;_T8= _T12->call;_T9= (void*(*)(const struct _CycFn*self,void*))_T8;_TA= d;_TB= l;_TC= _TB->hd;_TD= Cyc_Dict_lookup(_TA,_TC);_TE= _T9(_T12,_TD);_TF= (long)_TE;_T7= (int)_TF;}Cyc_Bitvec_set(_T6,_T7);_T10= l;
 # 117
-l= _TC->tl;goto _TL2C;_TL2B: _TD= ans;
+l= _T10->tl;goto _TL2C;_TL2B: _T11= ans;
 # 119
-return _TD;}}
+return _T11;}}
 # 122
 struct Cyc_List_List*Cyc_Bitvec_to_sorted_list(struct _fat_ptr bvec,int sz){struct _fat_ptr _T0;int _T1;unsigned char*_T2;int*_T3;int _T4;int _T5;struct Cyc_List_List*_T6;struct Cyc_List_List*_T7;unsigned _T8;int _T9;struct Cyc_List_List*_TA;
 struct Cyc_List_List*ans=0;{
@@ -117,17 +117,17 @@ _TL3C: _T4= bvec;_T5= _T4.curr;_T6= (int*)_T5;_T7= _check_null(_T6);_T8= i;_T7[_
 # 142
 i= i + 1;goto _TL3E;_TL3D:;}}
 # 146
-long Cyc_Bitvec_all_set(struct _fat_ptr bvec,int sz){int _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;int(*_T4)(struct _fat_ptr,struct _fat_ptr,unsigned);void*(*_T5)(struct _fat_ptr,struct _fat_ptr,unsigned);struct _fat_ptr _T6;struct _fat_ptr _T7;struct _fat_ptr _T8;unsigned char*_T9;int*_TA;int*_TB;int _TC;int _TD;long _TE;
+long Cyc_Bitvec_all_set(struct _fat_ptr bvec,int sz){int _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;struct _fat_ptr _T4;struct _fat_ptr _T5;struct _fat_ptr _T6;unsigned char*_T7;int*_T8;int*_T9;int _TA;int _TB;long _TC;
 int words=sz >> 5;_T0= words;_T1= (unsigned)_T0;_T2= bvec;_T3= 
-_get_fat_size(_T2,sizeof(int));if(_T1 >= _T3)goto _TL3F;goto _TL40;_TL3F: _T5= Cyc___assert_fail;{int(*_TF)(struct _fat_ptr,struct _fat_ptr,unsigned)=(int(*)(struct _fat_ptr,struct _fat_ptr,unsigned))_T5;_T4= _TF;}_T6= _tag_fat("words < numelts(bvec)",sizeof(char),22U);_T7= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);_T4(_T6,_T7,148U);_TL40:{
+_get_fat_size(_T2,sizeof(int));if(_T1 >= _T3)goto _TL3F;goto _TL40;_TL3F: _T4= _tag_fat("words < numelts(bvec)",sizeof(char),22U);_T5= _tag_fat("cyclone/library/std/bitvec.cyc",sizeof(char),31U);Cyc___assert_fail(_T4,_T5,148U);_TL40:{
 int i=0;_TL44: if(i < words)goto _TL42;else{goto _TL43;}
-_TL42: _T8= bvec;_T9= _T8.curr;_TA= (int*)_T9;_TB= _check_null(_TA);_TC= i;_TD= _TB[_TC];if(_TD==-1)goto _TL45;
+_TL42: _T6= bvec;_T7= _T6.curr;_T8= (int*)_T7;_T9= _check_null(_T8);_TA= i;_TB= _T9[_TA];if(_TB==-1)goto _TL45;
 return 0;_TL45:
 # 149
  i= i + 1;goto _TL44;_TL43:;}{
 # 152
 int i=words * 32;_TL4A: if(i < sz)goto _TL48;else{goto _TL49;}
-_TL48: _TE= Cyc_Bitvec_get(bvec,i);if(_TE)goto _TL4B;else{goto _TL4D;}
+_TL48: _TC= Cyc_Bitvec_get(bvec,i);if(_TC)goto _TL4B;else{goto _TL4D;}
 _TL4D: return 0;_TL4B:
 # 152
  i= i + 1;goto _TL4A;_TL49:;}

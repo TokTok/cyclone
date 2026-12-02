@@ -5,35 +5,33 @@
 # 114
 int Cyc_Core_intcmp(int,int);extern char Cyc_Core_Not_found[10U];struct Cyc_Core_Not_found_exn_struct{char*tag;};struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};struct Cyc_Hashtable_Table;
 # 42 "./cyclone/library/std/hashtable.h"
-extern struct Cyc_Hashtable_Table*Cyc_Hashtable_create(int,int(*)(void*,void*),int(*)(void*));
+extern struct Cyc_Hashtable_Table*Cyc_Hashtable_create(int,const struct _CycFn*,const struct _CycFn*);
 # 53
 extern void Cyc_Hashtable_insert(struct Cyc_Hashtable_Table*,void*,void*);
 # 55
-extern void*Cyc_Hashtable_lookup(struct Cyc_Hashtable_Table*,void*);struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct{int tag;int f1;};struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct{int tag;int f1;};struct Cyc_Lexgen_Perform_Lexgen_Automata_struct{int tag;int f1;};struct Cyc_Lexgen_Shift_Lexgen_Automata_struct{int tag;void*f1;struct _fat_ptr f2;};struct Cyc_Compact_Lex_tables{struct _fat_ptr base;struct _fat_ptr backtrk;struct _fat_ptr defaultX;struct _fat_ptr trans;struct _fat_ptr check;};
+extern void*Cyc_Hashtable_lookup(struct Cyc_Hashtable_Table*,void*);struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct{int tag;int f1;};struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct{int tag;int f1;};struct Cyc_Lexgen_Perform_Lexgen_Automata_struct{int tag;int f1;};struct Cyc_Lexgen_Shift_Lexgen_Automata_struct{int tag;void*f1;struct _fat_ptr f2;};struct Cyc_Compact_Lex_tables{struct _fat_ptr base;struct _fat_ptr backtrk;struct _fat_ptr defaultX;struct _fat_ptr trans;struct _fat_ptr check;};extern int Cyc_Core_intcmp(int,int);void* __attribute__((weak )) Cyc_Core_intcmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Core_intcmp((int)((long)a0),(int)((long)a1)));}const struct _CycFn Cyc_Core_intcmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Core_intcmp__entry,(void(*)(void))Cyc_Core_intcmp};extern void*Cyc_Core_identity(void*);void* __attribute__((weak )) Cyc_Core_identity__entry(const struct _CycFn*self,void*a0){return Cyc_Core_identity(a0);}const struct _CycFn Cyc_Core_identity__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Core_identity__entry,(void(*)(void))Cyc_Core_identity};
 # 24 "cyclone/tools/cyclex/compact.cyc"
-static int Cyc_Compact_most_frequent_elt(struct _fat_ptr v){struct Cyc_Hashtable_Table*(*_T0)(int,int(*)(int,int),int(*)(int));struct Cyc_Hashtable_Table*(*_T1)(int,int(*)(void*,void*),int(*)(void*));int(*_T2)(int,int);int(*_T3)(int);void*(*_T4)(void*);int _T5;unsigned _T6;struct _fat_ptr _T7;unsigned _T8;struct _fat_ptr _T9;unsigned char*_TA;int*_TB;int*_TC;int _TD;struct _handler_cons*_TE;int _TF;int*(*_T10)(struct Cyc_Hashtable_Table*,int);void*(*_T11)(struct Cyc_Hashtable_Table*,void*);void*_T12;struct Cyc_Core_Not_found_exn_struct*_T13;char*_T14;char*_T15;int*_T16;struct _RegionHandle*_T17;void(*_T18)(struct Cyc_Hashtable_Table*,int,int*);void(*_T19)(struct Cyc_Hashtable_Table*,void*,void*);int*_T1A;int _T1B;int*_T1C;struct _RegionHandle _T1D=_new_region(0U,"rgn");struct _RegionHandle*rgn=& _T1D;_push_region(rgn);_T1= Cyc_Hashtable_create;{
-# 27
-struct Cyc_Hashtable_Table*(*_T1E)(int,int(*)(int,int),int(*)(int))=(struct Cyc_Hashtable_Table*(*)(int,int(*)(int,int),int(*)(int)))_T1;_T0= _T1E;}_T2= Cyc_Core_intcmp;_T4= Cyc_Core_identity;{int(*_T1E)(int)=(int(*)(int))_T4;_T3= _T1E;}{
+static int Cyc_Compact_most_frequent_elt(struct _fat_ptr v){const struct _CycFn*_T0;const struct _CycFn*_T1;int _T2;unsigned _T3;struct _fat_ptr _T4;unsigned _T5;struct _fat_ptr _T6;unsigned char*_T7;int*_T8;int*_T9;int _TA;struct _handler_cons*_TB;int _TC;struct Cyc_Hashtable_Table*_TD;int _TE;long _TF;void*_T10;void*_T11;void*_T12;struct Cyc_Core_Not_found_exn_struct*_T13;char*_T14;char*_T15;int*_T16;struct _RegionHandle*_T17;struct Cyc_Hashtable_Table*_T18;int _T19;long _T1A;void*_T1B;int*_T1C;void*_T1D;int*_T1E;int _T1F;int*_T20;struct _RegionHandle _T21=_new_region(0U,"rgn");struct _RegionHandle*rgn=& _T21;_push_region(rgn);_T0= & Cyc_Core_intcmp__fn;_T1= & Cyc_Core_identity__fn;{
 # 26
 struct Cyc_Hashtable_Table*frequencies=
-_T0(17,_T2,_T3);
+Cyc_Hashtable_create(17,_T0,_T1);
 int max_freq=0;
 int most_freq=0;{
-int i=0;_TL3: _T5= i;_T6= (unsigned)_T5;_T7= v;_T8= _get_fat_size(_T7,sizeof(int));if(_T6 < _T8)goto _TL1;else{goto _TL2;}
-_TL1: _T9= v;_TA= _T9.curr;_TB= (int*)_TA;_TC= _check_null(_TB);_TD= i;{int e=_TC[_TD];
-int*r;{struct _handler_cons _T1E;_TE= & _T1E;_push_handler(_TE);{int _T1F=0;_TF= setjmp(_T1E.handler);if(!_TF)goto _TL4;_T1F= 1;goto _TL5;_TL4: _TL5: if(_T1F)goto _TL6;else{goto _TL8;}_TL8: _T11= Cyc_Hashtable_lookup;{
-int*(*_T20)(struct Cyc_Hashtable_Table*,int)=(int*(*)(struct Cyc_Hashtable_Table*,int))_T11;_T10= _T20;}r= _T10(frequencies,e);_pop_handler();goto _TL7;_TL6: _T12= Cyc_Core_get_exn_thrown();{void*_T20=(void*)_T12;void*_T21;_T13= (struct Cyc_Core_Not_found_exn_struct*)_T20;_T14= _T13->tag;_T15= Cyc_Core_Not_found;if(_T14!=_T15)goto _TL9;_T17= rgn;{int*_T22=_region_malloc(_T17,0U,sizeof(int));
+int i=0;_TL3: _T2= i;_T3= (unsigned)_T2;_T4= v;_T5= _get_fat_size(_T4,sizeof(int));if(_T3 < _T5)goto _TL1;else{goto _TL2;}
+_TL1: _T6= v;_T7= _T6.curr;_T8= (int*)_T7;_T9= _check_null(_T8);_TA= i;{int e=_T9[_TA];
+int*r;{struct _handler_cons _T22;_TB= & _T22;_push_handler(_TB);{int _T23=0;_TC= setjmp(_T22.handler);if(!_TC)goto _TL4;_T23= 1;goto _TL5;_TL4: _TL5: if(_T23)goto _TL6;else{goto _TL8;}_TL8: _TD= frequencies;_TE= e;_TF= (long)_TE;_T10= (void*)_TF;_T11= Cyc_Hashtable_lookup(_TD,_T10);
+r= (int*)_T11;_pop_handler();goto _TL7;_TL6: _T12= Cyc_Core_get_exn_thrown();{void*_T24=(void*)_T12;void*_T25;_T13= (struct Cyc_Core_Not_found_exn_struct*)_T24;_T14= _T13->tag;_T15= Cyc_Core_Not_found;if(_T14!=_T15)goto _TL9;_T17= rgn;{int*_T26=_region_malloc(_T17,0U,sizeof(int));
 # 36
-*_T22= 0;_T16= (int*)_T22;}r= _T16;_T19= Cyc_Hashtable_insert;{
-void(*_T22)(struct Cyc_Hashtable_Table*,int,int*)=(void(*)(struct Cyc_Hashtable_Table*,int,int*))_T19;_T18= _T22;}_T18(frequencies,e,r);goto _LL0;_TL9: _T21= _T20;{void*exn=_T21;_rethrow(exn);}_LL0:;}_TL7:;}}_T1A= r;_T1B= *_T1A;{
+*_T26= 0;_T16= (int*)_T26;}r= _T16;_T18= frequencies;_T19= e;_T1A= (long)_T19;_T1B= (void*)_T1A;_T1C= r;_T1D= (void*)_T1C;
+Cyc_Hashtable_insert(_T18,_T1B,_T1D);goto _LL0;_TL9: _T25= _T24;{void*exn=_T25;_rethrow(exn);}_LL0:;}_TL7:;}}_T1E= r;_T1F= *_T1E;{
 # 40
-int f=_T1B + 1;_T1C= r;
-*_T1C= f;
+int f=_T1F + 1;_T20= r;
+*_T20= f;
 if(f <= max_freq)goto _TLB;
 max_freq= f;
 most_freq= e;goto _TLC;_TLB: _TLC:;}}
 # 30
-i= i + 1;goto _TL3;_TL2:;}{int _T1E=most_freq;_npop_handler(0);return _T1E;}}_pop_region();}struct _tuple3{int f0;int f1;};
+i= i + 1;goto _TL3;_TL2:;}{int _T22=most_freq;_npop_handler(0);return _T22;}}_pop_region();}struct _tuple3{int f0;int f1;};
 # 53
 static struct Cyc_List_List*Cyc_Compact_non_default_elements(int def,struct _fat_ptr v){struct _fat_ptr _T0;unsigned _T1;unsigned _T2;struct _fat_ptr _T3;unsigned char*_T4;int*_T5;int*_T6;int _T7;struct Cyc_List_List*_T8;struct _tuple3*_T9;struct Cyc_List_List*_TA;
 struct Cyc_List_List*ans=0;_T0= v;_T1= 

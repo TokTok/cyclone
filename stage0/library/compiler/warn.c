@@ -164,7 +164,7 @@ void*Cyc_Warn_impos_loc(unsigned loc,struct _fat_ptr fmt,struct _fat_ptr ap){
 # 154
 Cyc_Warn_vimpos_loc(loc,fmt,ap);}
 # 157
-static struct _fat_ptr Cyc_Warn_args2string(struct _fat_ptr args){int _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;struct _fat_ptr _T4;unsigned char*_T5;void**_T6;void**_T7;int _T8;int*_T9;unsigned _TA;void*_TB;void*_TC;unsigned _TD;void*_TE;struct _fat_ptr _TF;struct Cyc_Absyn_Aggrdecl*_T10;enum Cyc_Absyn_AggrKind _T11;int _T12;struct Cyc_Absyn_Aggrdecl*_T13;struct _tuple0*_T14;struct _fat_ptr _T15;struct Cyc_Absyn_Tvar*_T16;struct _fat_ptr*_T17;void*_T18;void*_T19;struct Cyc_Absyn_Vardecl*_T1A;struct _tuple0*_T1B;struct _fat_ptr _T1C;struct Cyc_Int_pa_PrintArg_struct _T1D;int _T1E;struct _fat_ptr _T1F;struct _fat_ptr _T20;unsigned long _T21;struct Cyc_List_List*_T22;struct _fat_ptr*_T23;struct _fat_ptr*_T24;struct _fat_ptr*_T25;struct _fat_ptr _T26;struct Cyc_List_List*_T27;int _T28;struct Cyc_List_List*_T29;struct _fat_ptr*_T2A;struct _fat_ptr*_T2B;struct _fat_ptr _T2C;struct Cyc_List_List*_T2D;struct Cyc_List_List*_T2E;struct _fat_ptr*_T2F;int _T30;struct Cyc_List_List*_T31;struct _fat_ptr _T32;
+static struct _fat_ptr Cyc_Warn_args2string(struct _fat_ptr args){int _T0;unsigned _T1;struct _fat_ptr _T2;unsigned _T3;struct _fat_ptr _T4;unsigned char*_T5;void**_T6;void**_T7;int _T8;int*_T9;unsigned _TA;void*_TB;void*_TC;unsigned long long _TD;void*_TE;struct _fat_ptr _TF;struct Cyc_Absyn_Aggrdecl*_T10;enum Cyc_Absyn_AggrKind _T11;int _T12;struct Cyc_Absyn_Aggrdecl*_T13;struct _tuple0*_T14;struct _fat_ptr _T15;struct Cyc_Absyn_Tvar*_T16;struct _fat_ptr*_T17;void*_T18;void*_T19;struct Cyc_Absyn_Vardecl*_T1A;struct _tuple0*_T1B;struct _fat_ptr _T1C;struct Cyc_Int_pa_PrintArg_struct _T1D;int _T1E;struct _fat_ptr _T1F;struct _fat_ptr _T20;unsigned long _T21;struct Cyc_List_List*_T22;struct _fat_ptr*_T23;struct _fat_ptr*_T24;struct _fat_ptr*_T25;struct _fat_ptr _T26;struct Cyc_List_List*_T27;int _T28;struct Cyc_List_List*_T29;struct _fat_ptr*_T2A;struct _fat_ptr*_T2B;struct _fat_ptr _T2C;struct Cyc_List_List*_T2D;struct Cyc_List_List*_T2E;struct _fat_ptr*_T2F;int _T30;struct Cyc_List_List*_T31;struct _fat_ptr _T32;
 struct Cyc_List_List*lst=0;
 int curr_line_len=0;{
 int i=0;_TL19: _T0= i;_T1= (unsigned)_T0;_T2= args;_T3= _get_fat_size(_T2,sizeof(void*));if(_T1 < _T3)goto _TL17;else{goto _TL18;}
@@ -173,7 +173,7 @@ _check_null(_T6);_T8= i;{void*_T33=_T7[_T8];int _T34;struct Cyc_Absyn_Vardecl*_T
 # 164
 s= s2;goto _LL0;}case 4:{struct Cyc_Warn_Exp_Warn_Warg_struct*_T38=(struct Cyc_Warn_Exp_Warn_Warg_struct*)_T33;_T36= _T38->f1;}{struct Cyc_Absyn_Exp*e=_T36;
 # 167
-s= Cyc_Absynpp_exp2string(e);goto _LL0;}case 3:{struct Cyc_Warn_TypOpt_Warn_Warg_struct*_T38=(struct Cyc_Warn_TypOpt_Warn_Warg_struct*)_T33;_TB= _T38->f1;_T36= (void*)_TB;}{void*t=_T36;_TC= t;_TD= (unsigned)_TC;
+s= Cyc_Absynpp_exp2string(e);goto _LL0;}case 3:{struct Cyc_Warn_TypOpt_Warn_Warg_struct*_T38=(struct Cyc_Warn_TypOpt_Warn_Warg_struct*)_T33;_TB= _T38->f1;_T36= (void*)_TB;}{void*t=_T36;_TC= t;_TD= (unsigned long long)_TC;
 # 170
 if(!_TD)goto _TL1B;_T36= t;goto _LL8;
 # 173
@@ -200,11 +200,11 @@ s= Cyc_Absynpp_qvar2string(_T1B);goto _LL0;}default:{struct Cyc_Warn_Int_Warn_Wa
 _T38.f1= (unsigned long)_T1E;_T1D= _T38;}{struct Cyc_Int_pa_PrintArg_struct _T38=_T1D;void*_T39[1];_T39[0]= & _T38;_T1F= _tag_fat("%d",sizeof(char),3U);_T20= _tag_fat(_T39,sizeof(void*),1);_T1C= Cyc_aprintf(_T1F,_T20);}s= _T1C;goto _LL0;}}_LL0:;}_T21= 
 # 206
 Cyc_strlen(s);{int s_len=(int)_T21;
-if(s_len < 80)goto _TL1F;{struct _fat_ptr*_T33[3];{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));
-({__typeof__(_tag_fat("\n",sizeof(char),2U))_T35=_tag_fat("\n",sizeof(char),2U);*_T34= _T35;});_T23= (struct _fat_ptr*)_T34;}_T33[0]= _T23;{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));*_T34= s;_T24= (struct _fat_ptr*)_T34;}_T33[1]= _T24;{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));({__typeof__(_tag_fat("\n",sizeof(char),2U))_T35=_tag_fat("\n",sizeof(char),2U);*_T34= _T35;});_T25= (struct _fat_ptr*)_T34;}_T33[2]= _T25;_T26= _tag_fat(_T33,sizeof(struct _fat_ptr*),3);_T22= Cyc_List_list(_T26);}_T27= lst;lst= Cyc_List_append(_T22,_T27);
+if(s_len < 80)goto _TL1F;{void*_T33[3];{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));
+({__typeof__(_tag_fat("\n",sizeof(char),2U))_T35=_tag_fat("\n",sizeof(char),2U);*_T34= _T35;});_T23= (struct _fat_ptr*)_T34;}_T33[0]= (void*)_T23;{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));*_T34= s;_T24= (struct _fat_ptr*)_T34;}_T33[1]= (void*)_T24;{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));({__typeof__(_tag_fat("\n",sizeof(char),2U))_T35=_tag_fat("\n",sizeof(char),2U);*_T34= _T35;});_T25= (struct _fat_ptr*)_T34;}_T33[2]= (void*)_T25;_T26= _tag_fat(_T33,sizeof(void*),3);_T22= Cyc_List_list(_T26);}_T27= lst;lst= Cyc_List_append(_T22,_T27);
 curr_line_len= 0;goto _TL20;
-_TL1F: _T28= curr_line_len + s_len;if(_T28 < 80)goto _TL21;{struct _fat_ptr*_T33[2];{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));
-({__typeof__(_tag_fat("\n",sizeof(char),2U))_T35=_tag_fat("\n",sizeof(char),2U);*_T34= _T35;});_T2A= (struct _fat_ptr*)_T34;}_T33[0]= _T2A;{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));*_T34= s;_T2B= (struct _fat_ptr*)_T34;}_T33[1]= _T2B;_T2C= _tag_fat(_T33,sizeof(struct _fat_ptr*),2);_T29= Cyc_List_list(_T2C);}_T2D= lst;lst= Cyc_List_append(_T29,_T2D);
+_TL1F: _T28= curr_line_len + s_len;if(_T28 < 80)goto _TL21;{void*_T33[2];{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));
+({__typeof__(_tag_fat("\n",sizeof(char),2U))_T35=_tag_fat("\n",sizeof(char),2U);*_T34= _T35;});_T2A= (struct _fat_ptr*)_T34;}_T33[0]= (void*)_T2A;{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));*_T34= s;_T2B= (struct _fat_ptr*)_T34;}_T33[1]= (void*)_T2B;_T2C= _tag_fat(_T33,sizeof(void*),2);_T29= Cyc_List_list(_T2C);}_T2D= lst;lst= Cyc_List_append(_T29,_T2D);
 curr_line_len= s_len;goto _TL22;
 # 214
 _TL21:{struct Cyc_List_List*_T33=_cycalloc(sizeof(struct Cyc_List_List));{struct _fat_ptr*_T34=_cycalloc(sizeof(struct _fat_ptr));*_T34= s;_T2F= (struct _fat_ptr*)_T34;}_T33->hd= _T2F;_T33->tl= lst;_T2E= (struct Cyc_List_List*)_T33;}lst= _T2E;_T30= s_len;

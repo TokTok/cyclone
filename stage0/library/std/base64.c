@@ -34,7 +34,7 @@ k= k + -1;goto _TL19;_TL18:;}{int _T5E=0;_npop_handler(0);return _T5E;}}_pop_han
 # 70
 return 1;;}_TL5:;}}
 # 74
-static struct _fat_ptr Cyc_Base64_encode_n(struct _fat_ptr src,unsigned src_len){struct _fat_ptr _T0;unsigned char*_T1;unsigned _T2;struct _fat_ptr _T3;unsigned _T4;int _T5;struct _fat_ptr _T6;struct _fat_ptr _T7;void*_T8;int _T9;struct _fat_ptr _TA;struct _fat_ptr _TB;_T0= src;_T1= _T0.curr;_T2= (unsigned)_T1;
+static struct _fat_ptr Cyc_Base64_encode_n(struct _fat_ptr src,unsigned src_len){struct _fat_ptr _T0;unsigned char*_T1;unsigned long long _T2;struct _fat_ptr _T3;unsigned _T4;int _T5;struct _fat_ptr _T6;struct _fat_ptr _T7;void*_T8;int _T9;struct _fat_ptr _TA;struct _fat_ptr _TB;_T0= src;_T1= _T0.curr;_T2= (unsigned long long)_T1;
 if(_T2)goto _TL1C;else{goto _TL1E;}
 _TL1E: _T3= _tag_fat(0,0,0);return _T3;_TL1C: _T4= src_len;_T5= (int)_T4;
 if(_T5)goto _TL1F;else{goto _TL21;}
@@ -46,13 +46,13 @@ _tag_fat(0,0,0);return _TA;
 # 84
 _TL22: _TB= dest;return _TB;}}}
 # 87
-struct _fat_ptr Cyc_Base64_aencode(struct _fat_ptr src){struct _fat_ptr _T0;unsigned char*_T1;unsigned _T2;struct _fat_ptr _T3;struct _fat_ptr _T4;struct _fat_ptr _T5;_T0= src;_T1= _T0.curr;_T2= (unsigned)_T1;
+struct _fat_ptr Cyc_Base64_aencode(struct _fat_ptr src){struct _fat_ptr _T0;unsigned char*_T1;unsigned long long _T2;struct _fat_ptr _T3;struct _fat_ptr _T4;struct _fat_ptr _T5;_T0= src;_T1= _T0.curr;_T2= (unsigned long long)_T1;
 if(_T2)goto _TL24;else{goto _TL26;}
 _TL26: _T3= _tag_fat(0,0,0);return _T3;_TL24: _T4= src;{
 unsigned src_len=_get_fat_size(_T4,sizeof(char));_T5= 
 Cyc_Base64_encode_n(src,src_len);return _T5;}}
 # 94
-struct _fat_ptr Cyc_Base64_aencode_zeroterm(struct _fat_ptr src){struct _fat_ptr _T0;unsigned char*_T1;unsigned _T2;struct _fat_ptr _T3;struct _fat_ptr _T4;_T0= src;_T1= _T0.curr;_T2= (unsigned)_T1;
+struct _fat_ptr Cyc_Base64_aencode_zeroterm(struct _fat_ptr src){struct _fat_ptr _T0;unsigned char*_T1;unsigned long long _T2;struct _fat_ptr _T3;struct _fat_ptr _T4;_T0= src;_T1= _T0.curr;_T2= (unsigned long long)_T1;
 if(_T2)goto _TL27;else{goto _TL29;}
 _TL29: _T3= _tag_fat(0,0,0);return _T3;_TL27: {
 unsigned long src_len=Cyc_strlen(src);_T4= 

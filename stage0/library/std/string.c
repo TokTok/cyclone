@@ -511,8 +511,8 @@ return _TB;_TLEB:
 # 571
 _tag_fat(0,0,0);return _TD;}}
 # 576
-struct _fat_ptr Cyc_strstr(struct _fat_ptr haystack,struct _fat_ptr needle){struct _fat_ptr _T0;unsigned char*_T1;unsigned _T2;struct _fat_ptr _T3;unsigned char*_T4;unsigned _T5;struct Cyc_Core_Invalid_argument_exn_struct*_T6;void*_T7;struct _fat_ptr _T8;unsigned char*_T9;const char*_TA;char _TB;int _TC;struct _fat_ptr _TD;unsigned long _TE;struct _fat_ptr _TF;struct _fat_ptr _T10;unsigned char*_T11;const char*_T12;char _T13;struct _fat_ptr _T14;unsigned char*_T15;char*_T16;struct _fat_ptr _T17;struct _fat_ptr _T18;int _T19;unsigned long _T1A;int _T1B;struct _fat_ptr _T1C;struct _fat_ptr _T1D;struct _fat_ptr _T1E;struct _fat_ptr _T1F;unsigned char*_T20;const char*_T21;char _T22;struct _fat_ptr _T23;_T0= haystack;_T1= _T0.curr;_T2= (unsigned)_T1;
-if(_T2)goto _TLF0;else{goto _TLEF;}_TLF0: _T3= needle;_T4= _T3.curr;_T5= (unsigned)_T4;if(_T5)goto _TLED;else{goto _TLEF;}
+struct _fat_ptr Cyc_strstr(struct _fat_ptr haystack,struct _fat_ptr needle){struct _fat_ptr _T0;unsigned char*_T1;unsigned long long _T2;struct _fat_ptr _T3;unsigned char*_T4;unsigned long long _T5;struct Cyc_Core_Invalid_argument_exn_struct*_T6;void*_T7;struct _fat_ptr _T8;unsigned char*_T9;const char*_TA;char _TB;int _TC;struct _fat_ptr _TD;unsigned long _TE;struct _fat_ptr _TF;struct _fat_ptr _T10;unsigned char*_T11;const char*_T12;char _T13;struct _fat_ptr _T14;unsigned char*_T15;char*_T16;struct _fat_ptr _T17;struct _fat_ptr _T18;int _T19;unsigned long _T1A;int _T1B;struct _fat_ptr _T1C;struct _fat_ptr _T1D;struct _fat_ptr _T1E;struct _fat_ptr _T1F;unsigned char*_T20;const char*_T21;char _T22;struct _fat_ptr _T23;_T0= haystack;_T1= _T0.curr;_T2= (unsigned long long)_T1;
+if(_T2)goto _TLF0;else{goto _TLEF;}_TLF0: _T3= needle;_T4= _T3.curr;_T5= (unsigned long long)_T4;if(_T5)goto _TLED;else{goto _TLEF;}
 _TLEF:{struct Cyc_Core_Invalid_argument_exn_struct*_T24=_cycalloc(sizeof(struct Cyc_Core_Invalid_argument_exn_struct));_T24->tag= Cyc_Core_Invalid_argument;({__typeof__(_tag_fat("strstr",sizeof(char),7U))_T25=_tag_fat("strstr",sizeof(char),7U);_T24->f1= _T25;});_T6= (struct Cyc_Core_Invalid_argument_exn_struct*)_T24;}_T7= (void*)_T6;_rethrow(_T7);goto _TLEE;_TLED: _TLEE: _T8= needle;_T9= _check_fat_subscript(_T8,sizeof(char),0U);_TA= (const char*)_T9;_TB= *_TA;_TC= (int)_TB;
 if(_TC!=0)goto _TLF1;_TD= haystack;
 return _TD;_TLF1: _TE= 
@@ -527,8 +527,8 @@ _fat_ptr_plus(_T1D,sizeof(char),1);_T1F= needle;_T20= _T1F.curr;_T21= (const cha
 # 588
 _tag_fat(0,0,0);return _T23;}}
 # 591
-struct _fat_ptr Cyc_mstrstr(struct _fat_ptr haystack,struct _fat_ptr needle){struct _fat_ptr _T0;unsigned char*_T1;unsigned _T2;struct _fat_ptr _T3;unsigned char*_T4;unsigned _T5;struct Cyc_Core_Invalid_argument_exn_struct*_T6;void*_T7;struct _fat_ptr _T8;unsigned char*_T9;const char*_TA;char _TB;int _TC;struct _fat_ptr _TD;unsigned long _TE;struct _fat_ptr _TF;struct _fat_ptr _T10;unsigned char*_T11;const char*_T12;char _T13;struct _fat_ptr _T14;unsigned char*_T15;char*_T16;struct _fat_ptr _T17;struct _fat_ptr _T18;int _T19;unsigned long _T1A;int _T1B;struct _fat_ptr _T1C;struct _fat_ptr _T1D;struct _fat_ptr _T1E;struct _fat_ptr _T1F;unsigned char*_T20;const char*_T21;char _T22;struct _fat_ptr _T23;_T0= haystack;_T1= _T0.curr;_T2= (unsigned)_T1;
-if(_T2)goto _TLFC;else{goto _TLFB;}_TLFC: _T3= needle;_T4= _T3.curr;_T5= (unsigned)_T4;if(_T5)goto _TLF9;else{goto _TLFB;}
+struct _fat_ptr Cyc_mstrstr(struct _fat_ptr haystack,struct _fat_ptr needle){struct _fat_ptr _T0;unsigned char*_T1;unsigned long long _T2;struct _fat_ptr _T3;unsigned char*_T4;unsigned long long _T5;struct Cyc_Core_Invalid_argument_exn_struct*_T6;void*_T7;struct _fat_ptr _T8;unsigned char*_T9;const char*_TA;char _TB;int _TC;struct _fat_ptr _TD;unsigned long _TE;struct _fat_ptr _TF;struct _fat_ptr _T10;unsigned char*_T11;const char*_T12;char _T13;struct _fat_ptr _T14;unsigned char*_T15;char*_T16;struct _fat_ptr _T17;struct _fat_ptr _T18;int _T19;unsigned long _T1A;int _T1B;struct _fat_ptr _T1C;struct _fat_ptr _T1D;struct _fat_ptr _T1E;struct _fat_ptr _T1F;unsigned char*_T20;const char*_T21;char _T22;struct _fat_ptr _T23;_T0= haystack;_T1= _T0.curr;_T2= (unsigned long long)_T1;
+if(_T2)goto _TLFC;else{goto _TLFB;}_TLFC: _T3= needle;_T4= _T3.curr;_T5= (unsigned long long)_T4;if(_T5)goto _TLF9;else{goto _TLFB;}
 _TLFB:{struct Cyc_Core_Invalid_argument_exn_struct*_T24=_cycalloc(sizeof(struct Cyc_Core_Invalid_argument_exn_struct));_T24->tag= Cyc_Core_Invalid_argument;({__typeof__(_tag_fat("mstrstr",sizeof(char),8U))_T25=_tag_fat("mstrstr",sizeof(char),8U);_T24->f1= _T25;});_T6= (struct Cyc_Core_Invalid_argument_exn_struct*)_T24;}_T7= (void*)_T6;_rethrow(_T7);goto _TLFA;_TLF9: _TLFA: _T8= needle;_T9= _check_fat_subscript(_T8,sizeof(char),0U);_TA= (const char*)_T9;_TB= *_TA;_TC= (int)_TB;
 if(_TC!=0)goto _TLFD;_TD= haystack;
 return _TD;_TLFD: _TE= 
@@ -678,11 +678,11 @@ extern void bcopy(const void*,void*,unsigned long);
 extern void bzero(void*,unsigned long);
 extern char*GC_realloc_hint(char*,unsigned,unsigned);
 # 767
-struct _fat_ptr Cyc_realloc(struct _fat_ptr s,unsigned long n){struct _fat_ptr _T0;struct _fat_ptr _T1;unsigned char*_T2;char*_T3;unsigned _T4;unsigned _T5;struct _fat_ptr(*_T6)(char*,unsigned,unsigned);struct _fat_ptr(*_T7)(void*,unsigned,unsigned);char*_T8;unsigned _T9;struct _fat_ptr _TA;_T0= s;{
-unsigned _TB=_get_fat_size(_T0,sizeof(char));unsigned _TC;_TC= _TB;{unsigned oldsz=_TC;unsigned _TD;_TD= n;{unsigned l=_TD;_T1= s;_T2= _untag_fat_ptr_check_bound(_T1,sizeof(char),1U);_T3= (char*)_T2;_T4= oldsz;_T5= l;{
+struct _fat_ptr Cyc_realloc(struct _fat_ptr s,unsigned long n){struct _fat_ptr _T0;struct _fat_ptr _T1;unsigned char*_T2;char*_T3;unsigned _T4;unsigned _T5;char*_T6;void*_T7;unsigned _T8;struct _fat_ptr _T9;_T0= s;{
+unsigned _TA=_get_fat_size(_T0,sizeof(char));unsigned _TB;_TB= _TA;{unsigned oldsz=_TB;unsigned _TC;_TC= n;{unsigned l=_TC;_T1= s;_T2= _untag_fat_ptr_check_bound(_T1,sizeof(char),1U);_T3= (char*)_T2;_T4= oldsz;_T5= l;{
 # 770
-char*res=GC_realloc_hint(_T3,_T4,_T5);_T7= Cyc_Core_mkfat;{
-struct _fat_ptr(*_TE)(char*,unsigned,unsigned)=(struct _fat_ptr(*)(char*,unsigned,unsigned))_T7;_T6= _TE;}_T8= _check_null(res);_T9= l;_TA= _T6(_T8,sizeof(char),_T9);return _TA;}}}}}
+char*res=GC_realloc_hint(_T3,_T4,_T5);_T6= 
+_check_null(res);_T7= (void*)_T6;_T8= l;_T9= Cyc_Core_mkfat(_T7,sizeof(char),_T8);return _T9;}}}}}
 # 774
 struct _fat_ptr Cyc__memcpy(struct _fat_ptr d,struct _fat_ptr s,unsigned long n,unsigned sz){struct _fat_ptr _T0;unsigned char*_T1;void*_T2;struct _fat_ptr _T3;unsigned _T4;unsigned long _T5;struct _fat_ptr _T6;unsigned char*_T7;void*_T8;struct _fat_ptr _T9;unsigned _TA;unsigned long _TB;struct Cyc_Core_Invalid_argument_exn_struct*_TC;void*_TD;struct _fat_ptr _TE;unsigned char*_TF;void*_T10;struct _fat_ptr _T11;unsigned char*_T12;const void*_T13;unsigned long _T14;struct _fat_ptr _T15;_T0= d;_T1= _T0.curr;_T2= (void*)_T1;
 if(_T2==0)goto _TL145;else{goto _TL148;}_TL148: _T3= d;_T4= _get_fat_size(_T3,sizeof(void));_T5= n;if(_T4 < _T5)goto _TL145;else{goto _TL147;}_TL147: _T6= s;_T7= _T6.curr;_T8= (void*)_T7;if(_T8==0)goto _TL145;else{goto _TL146;}_TL146: _T9= s;_TA= _get_fat_size(_T9,sizeof(void));_TB= n;if(_TA < _TB)goto _TL145;else{goto _TL143;}
@@ -731,10 +731,10 @@ _TL163:{struct Cyc_Core_Invalid_argument_exn_struct*_T10=_cycalloc(sizeof(struct
 memset(_TB,_TD,_TE);_TF= s;
 return _TF;}
 # 827
-void Cyc_bzero(struct _fat_ptr s,unsigned long n){struct _fat_ptr _T0;unsigned char*_T1;char*_T2;struct _fat_ptr _T3;unsigned _T4;unsigned long _T5;struct Cyc_Core_Invalid_argument_exn_struct*_T6;void*_T7;void(*_T8)(char*,unsigned long);void(*_T9)(void*,unsigned long);struct _fat_ptr _TA;unsigned char*_TB;char*_TC;unsigned long _TD;_T0= s;_T1= _T0.curr;_T2= (char*)_T1;
+void Cyc_bzero(struct _fat_ptr s,unsigned long n){struct _fat_ptr _T0;unsigned char*_T1;char*_T2;struct _fat_ptr _T3;unsigned _T4;unsigned long _T5;struct Cyc_Core_Invalid_argument_exn_struct*_T6;void*_T7;struct _fat_ptr _T8;unsigned char*_T9;char*_TA;void*_TB;unsigned long _TC;_T0= s;_T1= _T0.curr;_T2= (char*)_T1;
 if(_T2==0)goto _TL167;else{goto _TL168;}_TL168: _T3= s;_T4= _get_fat_size(_T3,sizeof(char));_T5= n;if(_T4 < _T5)goto _TL167;else{goto _TL165;}
-_TL167:{struct Cyc_Core_Invalid_argument_exn_struct*_TE=_cycalloc(sizeof(struct Cyc_Core_Invalid_argument_exn_struct));_TE->tag= Cyc_Core_Invalid_argument;({__typeof__(_tag_fat("bzero",sizeof(char),6U))_TF=_tag_fat("bzero",sizeof(char),6U);_TE->f1= _TF;});_T6= (struct Cyc_Core_Invalid_argument_exn_struct*)_TE;}_T7= (void*)_T6;_rethrow(_T7);goto _TL166;_TL165: _TL166: _T9= bzero;{
-void(*_TE)(char*,unsigned long)=(void(*)(char*,unsigned long))_T9;_T8= _TE;}_TA= s;_TB= _untag_fat_ptr_check_bound(_TA,sizeof(char),1U);_TC= (char*)_TB;_TD= n;_T8(_TC,_TD);}
+_TL167:{struct Cyc_Core_Invalid_argument_exn_struct*_TD=_cycalloc(sizeof(struct Cyc_Core_Invalid_argument_exn_struct));_TD->tag= Cyc_Core_Invalid_argument;({__typeof__(_tag_fat("bzero",sizeof(char),6U))_TE=_tag_fat("bzero",sizeof(char),6U);_TD->f1= _TE;});_T6= (struct Cyc_Core_Invalid_argument_exn_struct*)_TD;}_T7= (void*)_T6;_rethrow(_T7);goto _TL166;_TL165: _TL166: _T8= s;_T9= _untag_fat_ptr_check_bound(_T8,sizeof(char),1U);_TA= (char*)_T9;_TB= (void*)_TA;_TC= n;
+bzero(_TB,_TC);}
 # 833
 void Cyc__bcopy(struct _fat_ptr src,struct _fat_ptr dst,unsigned long n,unsigned sz){struct _fat_ptr _T0;unsigned char*_T1;void*_T2;struct _fat_ptr _T3;unsigned _T4;unsigned long _T5;struct _fat_ptr _T6;unsigned char*_T7;void*_T8;struct _fat_ptr _T9;unsigned _TA;unsigned long _TB;struct Cyc_Core_Invalid_argument_exn_struct*_TC;void*_TD;struct _fat_ptr _TE;unsigned char*_TF;const void*_T10;struct _fat_ptr _T11;unsigned char*_T12;void*_T13;unsigned long _T14;_T0= src;_T1= _T0.curr;_T2= (void*)_T1;
 if(_T2==0)goto _TL16B;else{goto _TL16E;}_TL16E: _T3= src;_T4= _get_fat_size(_T3,sizeof(void));_T5= n;if(_T4 < _T5)goto _TL16B;else{goto _TL16D;}_TL16D: _T6= dst;_T7= _T6.curr;_T8= (void*)_T7;if(_T8==0)goto _TL16B;else{goto _TL16C;}_TL16C: _T9= dst;_TA= _get_fat_size(_T9,sizeof(void));_TB= n;if(_TA < _TB)goto _TL16B;else{goto _TL169;}

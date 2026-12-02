@@ -13,7 +13,7 @@ extern struct Cyc_List_List*Cyc_List_append(struct Cyc_List_List*,struct Cyc_Lis
 # 196
 extern struct Cyc_List_List*Cyc_List_imp_append(struct Cyc_List_List*,struct Cyc_List_List*);
 # 331
-extern void*Cyc_List_assoc_cmp(int(*)(void*,void*),struct Cyc_List_List*,void*);
+extern void*Cyc_List_assoc_cmp(const struct _CycFn*,struct Cyc_List_List*,void*);
 # 52 "./cyclone/library/std/string.h"
 extern int Cyc_strptrcmp(struct _fat_ptr*,struct _fat_ptr*);struct Cyc_AssnDef_ExistAssnFn;struct _union_Nmspace_Abs_n{int tag;struct Cyc_List_List*val;};struct _union_Nmspace_Rel_n{int tag;struct Cyc_List_List*val;};struct _union_Nmspace_C_n{int tag;struct Cyc_List_List*val;};struct _union_Nmspace_Loc_n{int tag;int val;};union Cyc_Absyn_Nmspace{struct _union_Nmspace_Abs_n Abs_n;struct _union_Nmspace_Rel_n Rel_n;struct _union_Nmspace_C_n C_n;struct _union_Nmspace_Loc_n Loc_n;};struct _tuple0{union Cyc_Absyn_Nmspace f0;struct _fat_ptr*f1;};
 # 148 "cyclone/library/compiler/absyn.h"
@@ -42,9 +42,9 @@ void*Cyc_Absyn_fatptr_type(void*,void*,void*,struct Cyc_Absyn_Tqual,void*,void*)
 # 63 "cyclone/library/compiler/absynpp.h"
 struct _fat_ptr Cyc_Absynpp_typ2string(void*);
 # 100
-struct _fat_ptr Cyc_Absynpp_effconstr2string(struct Cyc_List_List*);struct Cyc_Dict_T;struct Cyc_Dict_Dict{int(*rel)(void*,void*);struct _RegionHandle*r;const struct Cyc_Dict_T*t;};
+struct _fat_ptr Cyc_Absynpp_effconstr2string(struct Cyc_List_List*);struct Cyc_Dict_T;struct Cyc_Dict_Dict{const struct _CycFn*rel;struct _RegionHandle*r;const struct Cyc_Dict_T*t;};
 # 62 "./cyclone/library/std/dict.h"
-extern struct Cyc_Dict_Dict Cyc_Dict_empty(int(*)(void*,void*));
+extern struct Cyc_Dict_Dict Cyc_Dict_empty(const struct _CycFn*);
 # 87
 extern struct Cyc_Dict_Dict Cyc_Dict_insert(struct Cyc_Dict_Dict,void*,void*);
 # 108
@@ -92,51 +92,51 @@ void Cyc_Warn_err2(unsigned,struct _fat_ptr);char Cyc_Tcenv_Env_error[10U]="Env_
 # 53 "cyclone/library/compiler/tcenv.cyc"
 struct Cyc_Tcenv_Env_error_exn_struct Cyc_Tcenv_Env_error_val={Cyc_Tcenv_Env_error};
 # 55
-void*Cyc_Tcenv_env_err(struct _fat_ptr msg){struct Cyc_Tcenv_Env_error_exn_struct*_T0;struct Cyc_Tcenv_Env_error_exn_struct*_T1;_T0= & Cyc_Tcenv_Env_error_val;_T1= (struct Cyc_Tcenv_Env_error_exn_struct*)_T0;_rethrow(_T1);}struct _tuple13{struct Cyc_Absyn_Switch_clause*f0;struct Cyc_List_List*f1;struct Cyc_List_List*f2;};struct Cyc_Tcenv_SharedFenv{void*return_typ;struct Cyc_List_List*delayed_effect_checks;struct Cyc_List_List*delayed_constraint_checks;};struct Cyc_Tcenv_FenvFlags{enum Cyc_Tcenv_NewStatus in_new;long in_notreadctxt: 1;long in_lhs: 1;long abstract_ok: 1;long in_stmt_exp: 1;};struct Cyc_Tcenv_InitialConstraint_Tcenv_StoreConstraintEnv_struct{int tag;struct Cyc_List_List*f1;};struct Cyc_Tcenv_LastConstraint_Tcenv_StoreConstraintEnv_struct{int tag;void*f1;};struct Cyc_Tcenv_Fenv{struct Cyc_Tcenv_SharedFenv*shared;struct Cyc_List_List*type_vars;struct Cyc_List_List*aquals_bounds;const struct _tuple13*ctrl_env;void*capability;void*curr_rgn;void*curr_lifo_rgn;struct Cyc_Tcenv_FenvFlags flags;void*lastconstraint;struct Cyc_List_List*effconstr;};
+void*Cyc_Tcenv_env_err(struct _fat_ptr msg){struct Cyc_Tcenv_Env_error_exn_struct*_T0;struct Cyc_Tcenv_Env_error_exn_struct*_T1;_T0= & Cyc_Tcenv_Env_error_val;_T1= (struct Cyc_Tcenv_Env_error_exn_struct*)_T0;_rethrow(_T1);}struct _tuple13{struct Cyc_Absyn_Switch_clause*f0;struct Cyc_List_List*f1;struct Cyc_List_List*f2;};struct Cyc_Tcenv_SharedFenv{void*return_typ;struct Cyc_List_List*delayed_effect_checks;struct Cyc_List_List*delayed_constraint_checks;};struct Cyc_Tcenv_FenvFlags{enum Cyc_Tcenv_NewStatus in_new;long in_notreadctxt: 1;long in_lhs: 1;long abstract_ok: 1;long in_stmt_exp: 1;};struct Cyc_Tcenv_InitialConstraint_Tcenv_StoreConstraintEnv_struct{int tag;struct Cyc_List_List*f1;};struct Cyc_Tcenv_LastConstraint_Tcenv_StoreConstraintEnv_struct{int tag;void*f1;};struct Cyc_Tcenv_Fenv{struct Cyc_Tcenv_SharedFenv*shared;struct Cyc_List_List*type_vars;struct Cyc_List_List*aquals_bounds;const struct _tuple13*ctrl_env;void*capability;void*curr_rgn;void*curr_lifo_rgn;struct Cyc_Tcenv_FenvFlags flags;void*lastconstraint;struct Cyc_List_List*effconstr;};extern int Cyc_Absyn_qvar_cmp(struct _tuple0*,struct _tuple0*);void* __attribute__((weak )) Cyc_Absyn_qvar_cmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Absyn_qvar_cmp((struct _tuple0*)a0,(struct _tuple0*)a1));}const struct _CycFn Cyc_Absyn_qvar_cmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Absyn_qvar_cmp__entry,(void(*)(void))Cyc_Absyn_qvar_cmp};
 # 135
-struct Cyc_Tcenv_Tenv*Cyc_Tcenv_tc_init (void){struct Cyc_Tcenv_Genv*_T0;struct Cyc_Dict_Dict(*_T1)(int(*)(struct _tuple0*,struct _tuple0*));struct Cyc_Dict_Dict(*_T2)(int(*)(void*,void*));int(*_T3)(struct _tuple0*,struct _tuple0*);struct Cyc_Tcenv_Genv*_T4;struct Cyc_Dict_Dict(*_T5)(int(*)(struct _tuple0*,struct _tuple0*));struct Cyc_Dict_Dict(*_T6)(int(*)(void*,void*));int(*_T7)(struct _tuple0*,struct _tuple0*);struct Cyc_Tcenv_Genv*_T8;struct Cyc_Dict_Dict(*_T9)(int(*)(struct _tuple0*,struct _tuple0*));struct Cyc_Dict_Dict(*_TA)(int(*)(void*,void*));int(*_TB)(struct _tuple0*,struct _tuple0*);struct Cyc_Tcenv_Genv*_TC;struct Cyc_Dict_Dict(*_TD)(int(*)(struct _tuple0*,struct _tuple0*));struct Cyc_Dict_Dict(*_TE)(int(*)(void*,void*));int(*_TF)(struct _tuple0*,struct _tuple0*);struct Cyc_Tcenv_Genv*_T10;struct Cyc_Dict_Dict(*_T11)(int(*)(struct _tuple0*,struct _tuple0*));struct Cyc_Dict_Dict(*_T12)(int(*)(void*,void*));int(*_T13)(struct _tuple0*,struct _tuple0*);struct Cyc_Tcenv_Genv*_T14;struct Cyc_Dict_Dict(*_T15)(struct Cyc_Dict_Dict,struct _tuple0*,struct Cyc_Absyn_Datatypedecl**);struct Cyc_Dict_Dict(*_T16)(struct Cyc_Dict_Dict,void*,void*);struct Cyc_Tcenv_Genv*_T17;struct Cyc_Dict_Dict _T18;struct _tuple0*_T19;struct Cyc_Absyn_Datatypedecl**_T1A;struct Cyc_Tcenv_Tenv*_T1B;
+struct Cyc_Tcenv_Tenv*Cyc_Tcenv_tc_init (void){struct Cyc_Tcenv_Genv*_T0;const struct _CycFn*_T1;struct Cyc_Tcenv_Genv*_T2;const struct _CycFn*_T3;struct Cyc_Tcenv_Genv*_T4;const struct _CycFn*_T5;struct Cyc_Tcenv_Genv*_T6;const struct _CycFn*_T7;struct Cyc_Tcenv_Genv*_T8;const struct _CycFn*_T9;struct Cyc_Tcenv_Genv*_TA;struct Cyc_Tcenv_Genv*_TB;struct Cyc_Dict_Dict _TC;struct _tuple0*_TD;void*_TE;struct Cyc_Absyn_Datatypedecl**_TF;void*_T10;struct Cyc_Tcenv_Tenv*_T11;
 # 137
-struct Cyc_Tcenv_Genv*ae;ae= _cycalloc(sizeof(struct Cyc_Tcenv_Genv));_T0= ae;_T2= Cyc_Dict_empty;{struct Cyc_Dict_Dict(*_T1C)(int(*)(struct _tuple0*,struct _tuple0*))=(struct Cyc_Dict_Dict(*)(int(*)(struct _tuple0*,struct _tuple0*)))_T2;_T1= _T1C;}_T3= Cyc_Absyn_qvar_cmp;({__typeof__(_T1(_T3))_T1C=_T1(_T3);_T0->aggrdecls= _T1C;});_T4= ae;_T6= Cyc_Dict_empty;{
-struct Cyc_Dict_Dict(*_T1C)(int(*)(struct _tuple0*,struct _tuple0*))=(struct Cyc_Dict_Dict(*)(int(*)(struct _tuple0*,struct _tuple0*)))_T6;_T5= _T1C;}_T7= Cyc_Absyn_qvar_cmp;({__typeof__(_T5(_T7))_T1C=_T5(_T7);_T4->datatypedecls= _T1C;});_T8= ae;_TA= Cyc_Dict_empty;{
-struct Cyc_Dict_Dict(*_T1C)(int(*)(struct _tuple0*,struct _tuple0*))=(struct Cyc_Dict_Dict(*)(int(*)(struct _tuple0*,struct _tuple0*)))_TA;_T9= _T1C;}_TB= Cyc_Absyn_qvar_cmp;({__typeof__(_T9(_TB))_T1C=_T9(_TB);_T8->enumdecls= _T1C;});_TC= ae;_TE= Cyc_Dict_empty;{
-struct Cyc_Dict_Dict(*_T1C)(int(*)(struct _tuple0*,struct _tuple0*))=(struct Cyc_Dict_Dict(*)(int(*)(struct _tuple0*,struct _tuple0*)))_TE;_TD= _T1C;}_TF= Cyc_Absyn_qvar_cmp;({__typeof__(_TD(_TF))_T1C=_TD(_TF);_TC->typedefs= _T1C;});_T10= ae;_T12= Cyc_Dict_empty;{
-struct Cyc_Dict_Dict(*_T1C)(int(*)(struct _tuple0*,struct _tuple0*))=(struct Cyc_Dict_Dict(*)(int(*)(struct _tuple0*,struct _tuple0*)))_T12;_T11= _T1C;}_T13= Cyc_Absyn_qvar_cmp;({__typeof__(_T11(_T13))_T1C=_T11(_T13);_T10->ordinaries= _T1C;});_T14= ae;_T16= Cyc_Dict_insert;{
-struct Cyc_Dict_Dict(*_T1C)(struct Cyc_Dict_Dict,struct _tuple0*,struct Cyc_Absyn_Datatypedecl**)=(struct Cyc_Dict_Dict(*)(struct Cyc_Dict_Dict,struct _tuple0*,struct Cyc_Absyn_Datatypedecl**))_T16;_T15= _T1C;}_T17= ae;_T18= _T17->datatypedecls;_T19= Cyc_Absyn_exn_name;{struct Cyc_Absyn_Datatypedecl**_T1C=_cycalloc(sizeof(struct Cyc_Absyn_Datatypedecl*));({__typeof__(Cyc_Absyn_exn_tud())_T1D=Cyc_Absyn_exn_tud();*_T1C= _T1D;});_T1A= (struct Cyc_Absyn_Datatypedecl**)_T1C;}({__typeof__(_T15(_T18,_T19,_T1A))_T1C=_T15(_T18,_T19,_T1A);_T14->datatypedecls= _T1C;});{struct Cyc_Tcenv_Tenv*_T1C=_cycalloc(sizeof(struct Cyc_Tcenv_Tenv));
-_T1C->ns= 0;_T1C->ae= ae;_T1C->le= 0;_T1C->allow_valueof= 0;_T1C->in_extern_c_include= 0;_T1C->in_tempest= 0;_T1C->tempest_generalize= 0;_T1C->in_extern_c_inc_repeat= 0;_T1B= (struct Cyc_Tcenv_Tenv*)_T1C;}return _T1B;}struct _tuple14{void*f0;long f1;};
+struct Cyc_Tcenv_Genv*ae;ae= _cycalloc(sizeof(struct Cyc_Tcenv_Genv));_T0= ae;_T1= & Cyc_Absyn_qvar_cmp__fn;({__typeof__(Cyc_Dict_empty(_T1))_T12=Cyc_Dict_empty(_T1);_T0->aggrdecls= _T12;});_T2= ae;_T3= & Cyc_Absyn_qvar_cmp__fn;
+({__typeof__(Cyc_Dict_empty(_T3))_T12=Cyc_Dict_empty(_T3);_T2->datatypedecls= _T12;});_T4= ae;_T5= & Cyc_Absyn_qvar_cmp__fn;
+({__typeof__(Cyc_Dict_empty(_T5))_T12=Cyc_Dict_empty(_T5);_T4->enumdecls= _T12;});_T6= ae;_T7= & Cyc_Absyn_qvar_cmp__fn;
+({__typeof__(Cyc_Dict_empty(_T7))_T12=Cyc_Dict_empty(_T7);_T6->typedefs= _T12;});_T8= ae;_T9= & Cyc_Absyn_qvar_cmp__fn;
+({__typeof__(Cyc_Dict_empty(_T9))_T12=Cyc_Dict_empty(_T9);_T8->ordinaries= _T12;});_TA= ae;_TB= ae;_TC= _TB->datatypedecls;_TD= Cyc_Absyn_exn_name;_TE= (void*)_TD;{struct Cyc_Absyn_Datatypedecl**_T12=_cycalloc(sizeof(struct Cyc_Absyn_Datatypedecl*));
+({__typeof__(Cyc_Absyn_exn_tud())_T13=Cyc_Absyn_exn_tud();*_T12= _T13;});_TF= (struct Cyc_Absyn_Datatypedecl**)_T12;}_T10= (void*)_TF;({__typeof__(Cyc_Dict_insert(_TC,_TE,_T10))_T12=Cyc_Dict_insert(_TC,_TE,_T10);_TA->datatypedecls= _T12;});{struct Cyc_Tcenv_Tenv*_T12=_cycalloc(sizeof(struct Cyc_Tcenv_Tenv));
+_T12->ns= 0;_T12->ae= ae;_T12->le= 0;_T12->allow_valueof= 0;_T12->in_extern_c_include= 0;_T12->in_tempest= 0;_T12->tempest_generalize= 0;_T12->in_extern_c_inc_repeat= 0;_T11= (struct Cyc_Tcenv_Tenv*)_T12;}return _T11;}struct _tuple14{void*f0;long f1;};
 # 145
-void*Cyc_Tcenv_lookup_ordinary_global(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q,long is_use){struct _tuple14*(*_T0)(struct Cyc_Dict_Dict,struct _tuple0*);void*(*_T1)(struct Cyc_Dict_Dict,void*);struct Cyc_Tcenv_Tenv*_T2;struct Cyc_Tcenv_Genv*_T3;struct Cyc_Dict_Dict _T4;struct _tuple0*_T5;long _T6;struct _tuple14*_T7;struct _tuple14*_T8;struct _tuple14 _T9;void*_TA;_T1= Cyc_Dict_lookup;{
-struct _tuple14*(*_TB)(struct Cyc_Dict_Dict,struct _tuple0*)=(struct _tuple14*(*)(struct Cyc_Dict_Dict,struct _tuple0*))_T1;_T0= _TB;}_T2= te;_T3= _T2->ae;_T4= _T3->ordinaries;_T5= q;{struct _tuple14*ans=_T0(_T4,_T5);_T6= is_use;
+void*Cyc_Tcenv_lookup_ordinary_global(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q,long is_use){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Genv*_T1;struct Cyc_Dict_Dict _T2;struct _tuple0*_T3;void*_T4;void*_T5;long _T6;struct _tuple14*_T7;struct _tuple14*_T8;struct _tuple14 _T9;void*_TA;_T0= te;_T1= _T0->ae;_T2= _T1->ordinaries;_T3= q;_T4= (void*)_T3;_T5= Cyc_Dict_lookup(_T2,_T4);{
+struct _tuple14*ans=(struct _tuple14*)_T5;_T6= is_use;
 if(!_T6)goto _TL0;_T7= ans;
 (*_T7).f1= 1;goto _TL1;_TL0: _TL1: _T8= ans;_T9= *_T8;_TA= _T9.f0;
 return _TA;}}
 # 151
-struct Cyc_Absyn_Aggrdecl**Cyc_Tcenv_lookup_aggrdecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Absyn_Aggrdecl**(*_T0)(struct Cyc_Dict_Dict,struct _tuple0*);void*(*_T1)(struct Cyc_Dict_Dict,void*);struct Cyc_Tcenv_Tenv*_T2;struct Cyc_Tcenv_Genv*_T3;struct Cyc_Dict_Dict _T4;struct _tuple0*_T5;struct Cyc_Absyn_Aggrdecl**_T6;_T1= Cyc_Dict_lookup;{
-struct Cyc_Absyn_Aggrdecl**(*_T7)(struct Cyc_Dict_Dict,struct _tuple0*)=(struct Cyc_Absyn_Aggrdecl**(*)(struct Cyc_Dict_Dict,struct _tuple0*))_T1;_T0= _T7;}_T2= te;_T3= _T2->ae;_T4= _T3->aggrdecls;_T5= q;_T6= _T0(_T4,_T5);return _T6;}
+struct Cyc_Absyn_Aggrdecl**Cyc_Tcenv_lookup_aggrdecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Genv*_T1;struct Cyc_Dict_Dict _T2;struct _tuple0*_T3;void*_T4;void*_T5;struct Cyc_Absyn_Aggrdecl**_T6;_T0= te;_T1= _T0->ae;_T2= _T1->aggrdecls;_T3= q;_T4= (void*)_T3;_T5= Cyc_Dict_lookup(_T2,_T4);_T6= (struct Cyc_Absyn_Aggrdecl**)_T5;
+return _T6;}
 # 154
-struct Cyc_Absyn_Datatypedecl**Cyc_Tcenv_lookup_datatypedecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Absyn_Datatypedecl**(*_T0)(struct Cyc_Dict_Dict,struct _tuple0*);void*(*_T1)(struct Cyc_Dict_Dict,void*);struct Cyc_Tcenv_Tenv*_T2;struct Cyc_Tcenv_Genv*_T3;struct Cyc_Dict_Dict _T4;struct _tuple0*_T5;struct Cyc_Absyn_Datatypedecl**_T6;_T1= Cyc_Dict_lookup;{
-struct Cyc_Absyn_Datatypedecl**(*_T7)(struct Cyc_Dict_Dict,struct _tuple0*)=(struct Cyc_Absyn_Datatypedecl**(*)(struct Cyc_Dict_Dict,struct _tuple0*))_T1;_T0= _T7;}_T2= te;_T3= _T2->ae;_T4= _T3->datatypedecls;_T5= q;_T6= _T0(_T4,_T5);return _T6;}
+struct Cyc_Absyn_Datatypedecl**Cyc_Tcenv_lookup_datatypedecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Genv*_T1;struct Cyc_Dict_Dict _T2;struct _tuple0*_T3;void*_T4;void*_T5;struct Cyc_Absyn_Datatypedecl**_T6;_T0= te;_T1= _T0->ae;_T2= _T1->datatypedecls;_T3= q;_T4= (void*)_T3;_T5= Cyc_Dict_lookup(_T2,_T4);_T6= (struct Cyc_Absyn_Datatypedecl**)_T5;
+return _T6;}
 # 157
-struct Cyc_Absyn_Datatypedecl***Cyc_Tcenv_lookup_xdatatypedecl(struct _RegionHandle*r,struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Absyn_Datatypedecl***_T0;struct _RegionHandle*_T1;struct Cyc_Absyn_Datatypedecl**(*_T2)(struct Cyc_Dict_Dict,struct _tuple0*);void*(*_T3)(struct Cyc_Dict_Dict,void*);struct Cyc_Tcenv_Tenv*_T4;struct Cyc_Tcenv_Genv*_T5;struct Cyc_Dict_Dict _T6;struct _tuple0*_T7;_T1= r;{struct Cyc_Absyn_Datatypedecl***_T8=_region_malloc(_T1,0U,sizeof(struct Cyc_Absyn_Datatypedecl**));_T3= Cyc_Dict_lookup;{
-struct Cyc_Absyn_Datatypedecl**(*_T9)(struct Cyc_Dict_Dict,struct _tuple0*)=(struct Cyc_Absyn_Datatypedecl**(*)(struct Cyc_Dict_Dict,struct _tuple0*))_T3;_T2= _T9;}_T4= te;_T5= _T4->ae;_T6= _T5->datatypedecls;_T7= q;({__typeof__(_T2(_T6,_T7))_T9=_T2(_T6,_T7);*_T8= _T9;});_T0= (struct Cyc_Absyn_Datatypedecl***)_T8;}return _T0;}
+struct Cyc_Absyn_Datatypedecl***Cyc_Tcenv_lookup_xdatatypedecl(struct _RegionHandle*r,struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Absyn_Datatypedecl***_T0;struct _RegionHandle*_T1;struct Cyc_Tcenv_Tenv*_T2;struct Cyc_Tcenv_Genv*_T3;struct Cyc_Dict_Dict _T4;struct _tuple0*_T5;void*_T6;void*_T7;_T1= r;{struct Cyc_Absyn_Datatypedecl***_T8=_region_malloc(_T1,0U,sizeof(struct Cyc_Absyn_Datatypedecl**));_T2= te;_T3= _T2->ae;_T4= _T3->datatypedecls;_T5= q;_T6= (void*)_T5;_T7= Cyc_Dict_lookup(_T4,_T6);
+*_T8= (struct Cyc_Absyn_Datatypedecl**)_T7;_T0= (struct Cyc_Absyn_Datatypedecl***)_T8;}return _T0;}
 # 160
-struct Cyc_Absyn_Enumdecl**Cyc_Tcenv_lookup_enumdecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Absyn_Enumdecl**(*_T0)(struct Cyc_Dict_Dict,struct _tuple0*);void*(*_T1)(struct Cyc_Dict_Dict,void*);struct Cyc_Tcenv_Tenv*_T2;struct Cyc_Tcenv_Genv*_T3;struct Cyc_Dict_Dict _T4;struct _tuple0*_T5;struct Cyc_Absyn_Enumdecl**_T6;_T1= Cyc_Dict_lookup;{
-struct Cyc_Absyn_Enumdecl**(*_T7)(struct Cyc_Dict_Dict,struct _tuple0*)=(struct Cyc_Absyn_Enumdecl**(*)(struct Cyc_Dict_Dict,struct _tuple0*))_T1;_T0= _T7;}_T2= te;_T3= _T2->ae;_T4= _T3->enumdecls;_T5= q;_T6= _T0(_T4,_T5);return _T6;}
+struct Cyc_Absyn_Enumdecl**Cyc_Tcenv_lookup_enumdecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Genv*_T1;struct Cyc_Dict_Dict _T2;struct _tuple0*_T3;void*_T4;void*_T5;struct Cyc_Absyn_Enumdecl**_T6;_T0= te;_T1= _T0->ae;_T2= _T1->enumdecls;_T3= q;_T4= (void*)_T3;_T5= Cyc_Dict_lookup(_T2,_T4);_T6= (struct Cyc_Absyn_Enumdecl**)_T5;
+return _T6;}
 # 163
-struct Cyc_Absyn_Typedefdecl*Cyc_Tcenv_lookup_typedefdecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Absyn_Typedefdecl*(*_T0)(struct Cyc_Dict_Dict,struct _tuple0*);void*(*_T1)(struct Cyc_Dict_Dict,void*);struct Cyc_Tcenv_Tenv*_T2;struct Cyc_Tcenv_Genv*_T3;struct Cyc_Dict_Dict _T4;struct _tuple0*_T5;struct Cyc_Absyn_Typedefdecl*_T6;_T1= Cyc_Dict_lookup;{
-struct Cyc_Absyn_Typedefdecl*(*_T7)(struct Cyc_Dict_Dict,struct _tuple0*)=(struct Cyc_Absyn_Typedefdecl*(*)(struct Cyc_Dict_Dict,struct _tuple0*))_T1;_T0= _T7;}_T2= te;_T3= _T2->ae;_T4= _T3->typedefs;_T5= q;_T6= _T0(_T4,_T5);return _T6;}
+struct Cyc_Absyn_Typedefdecl*Cyc_Tcenv_lookup_typedefdecl(struct Cyc_Tcenv_Tenv*te,unsigned loc,struct _tuple0*q){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Genv*_T1;struct Cyc_Dict_Dict _T2;struct _tuple0*_T3;void*_T4;void*_T5;struct Cyc_Absyn_Typedefdecl*_T6;_T0= te;_T1= _T0->ae;_T2= _T1->typedefs;_T3= q;_T4= (void*)_T3;_T5= Cyc_Dict_lookup(_T2,_T4);_T6= (struct Cyc_Absyn_Typedefdecl*)_T5;
+return _T6;}
 # 169
-static struct Cyc_Tcenv_Fenv*Cyc_Tcenv_get_fenv(struct Cyc_Tcenv_Tenv*te,struct _fat_ptr err_msg){struct Cyc_Tcenv_Tenv*_T0;int(*_T1)(struct _fat_ptr);struct Cyc_Tcenv_Fenv*_T2;_T0= te;{
+static struct Cyc_Tcenv_Fenv*Cyc_Tcenv_get_fenv(struct Cyc_Tcenv_Tenv*te,struct _fat_ptr err_msg){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Fenv*_T1;_T0= te;{
 struct Cyc_Tcenv_Fenv*le=_T0->le;
-if(le!=0)goto _TL2;{
-int(*_T3)(struct _fat_ptr)=(int(*)(struct _fat_ptr))Cyc_Tcenv_env_err;_T1= _T3;}_T1(err_msg);goto _TL3;_TL2: _TL3: _T2= le;
-return _T2;}}
+if(le!=0)goto _TL2;Cyc_Tcenv_env_err(err_msg);goto _TL3;_TL2: _TL3: _T1= le;
+# 173
+return _T1;}}
 # 175
-static struct Cyc_Tcenv_Tenv*Cyc_Tcenv_put_fenv(struct Cyc_Tcenv_Tenv*te,struct Cyc_Tcenv_Fenv*fe){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Fenv*_T1;int(*_T2)(struct _fat_ptr);struct _fat_ptr _T3;struct Cyc_Tcenv_Tenv*_T4;struct Cyc_Tcenv_Tenv*_T5;struct Cyc_Tcenv_Tenv*_T6;struct Cyc_Tcenv_Tenv*_T7;_T0= te;_T1= _T0->le;
-if(_T1!=0)goto _TL4;{
-int(*_T8)(struct _fat_ptr)=(int(*)(struct _fat_ptr))Cyc_Tcenv_env_err;_T2= _T8;}_T3= _tag_fat("put_fenv",sizeof(char),9U);_T2(_T3);goto _TL5;_TL4: _TL5: {
-struct Cyc_Tcenv_Tenv*ans;ans= _cycalloc(sizeof(struct Cyc_Tcenv_Tenv));_T4= ans;_T5= te;*_T4= *_T5;_T6= ans;
-_T6->le= fe;_T7= ans;
-return _T7;}}
+static struct Cyc_Tcenv_Tenv*Cyc_Tcenv_put_fenv(struct Cyc_Tcenv_Tenv*te,struct Cyc_Tcenv_Fenv*fe){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Fenv*_T1;struct _fat_ptr _T2;struct Cyc_Tcenv_Tenv*_T3;struct Cyc_Tcenv_Tenv*_T4;struct Cyc_Tcenv_Tenv*_T5;struct Cyc_Tcenv_Tenv*_T6;_T0= te;_T1= _T0->le;
+if(_T1!=0)goto _TL4;_T2= 
+_tag_fat("put_fenv",sizeof(char),9U);Cyc_Tcenv_env_err(_T2);goto _TL5;_TL4: _TL5: {
+struct Cyc_Tcenv_Tenv*ans;ans= _cycalloc(sizeof(struct Cyc_Tcenv_Tenv));_T3= ans;_T4= te;*_T3= *_T4;_T5= ans;
+_T5->le= fe;_T6= ans;
+return _T6;}}
 # 182
 static struct Cyc_Tcenv_Tenv*Cyc_Tcenv_put_emptyfenv(struct Cyc_Tcenv_Tenv*te){struct Cyc_Tcenv_Tenv*_T0;struct Cyc_Tcenv_Tenv*_T1;struct Cyc_Tcenv_Tenv*_T2;struct Cyc_Tcenv_Tenv*_T3;
 struct Cyc_Tcenv_Tenv*ans;ans= _cycalloc(sizeof(struct Cyc_Tcenv_Tenv));_T0= ans;_T1= te;*_T0= *_T1;_T2= ans;
@@ -384,11 +384,11 @@ struct Cyc_List_List*i=aqb;_TL48: if(i!=0)goto _TL46;else{goto _TL47;}
 _TL46: _T0= i;_T1= _T0->hd;{struct _tuple15*_T8=(struct _tuple15*)_T1;void*_T9;void*_TA;{struct _tuple15 _TB=*_T8;_TA= _TB.f0;_T9= _TB.f1;}{void*tv=_TA;void*b=_T9;{struct Cyc_String_pa_PrintArg_struct _TB;_TB.tag= 0;
 ({__typeof__(Cyc_Absynpp_typ2string(tv))_TC=Cyc_Absynpp_typ2string(tv);_TB.f1= _TC;});_T2= _TB;}{struct Cyc_String_pa_PrintArg_struct _TB=_T2;{struct Cyc_String_pa_PrintArg_struct _TC;_TC.tag= 0;({__typeof__(Cyc_Absynpp_typ2string(b))_TD=Cyc_Absynpp_typ2string(b);_TC.f1= _TD;});_T3= _TC;}{struct Cyc_String_pa_PrintArg_struct _TC=_T3;void*_TD[2];_TD[0]= & _TB;_TD[1]= & _TC;_T4= Cyc_stderr;_T5= _tag_fat(" (%s, %s) ",sizeof(char),11U);_T6= _tag_fat(_TD,sizeof(void*),2);Cyc_fprintf(_T4,_T5,_T6);}}}}_T7= i;
 # 442
-i= _T7->tl;goto _TL48;_TL47:;}
+i= _T7->tl;goto _TL48;_TL47:;}extern int Cyc_Tcutil_typecmp(void*,void*);void* __attribute__((weak )) Cyc_Tcutil_typecmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Tcutil_typecmp(a0,a1));}const struct _CycFn Cyc_Tcutil_typecmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Tcutil_typecmp__entry,(void(*)(void))Cyc_Tcutil_typecmp};
 # 447
-struct Cyc_Tcenv_Tenv*Cyc_Tcenv_add_aquals_bound(struct Cyc_Tcenv_Tenv*te,void*aq,void*bnd){struct Cyc_Tcenv_Fenv*_T0;struct Cyc_Tcenv_Tenv*_T1;struct _fat_ptr _T2;struct Cyc_Tcenv_Fenv*_T3;struct Cyc_Tcenv_Fenv*_T4;struct _handler_cons*_T5;int _T6;int(*_T7)(void*,void*);struct Cyc_List_List*_T8;void*_T9;void*_TA;struct Cyc_Core_Not_found_exn_struct*_TB;char*_TC;char*_TD;struct Cyc_Tcenv_Fenv*_TE;struct Cyc_List_List*_TF;struct _tuple15*_T10;struct Cyc_Tcenv_Tenv*_T11;
+struct Cyc_Tcenv_Tenv*Cyc_Tcenv_add_aquals_bound(struct Cyc_Tcenv_Tenv*te,void*aq,void*bnd){struct Cyc_Tcenv_Fenv*_T0;struct Cyc_Tcenv_Tenv*_T1;struct _fat_ptr _T2;struct Cyc_Tcenv_Fenv*_T3;struct Cyc_Tcenv_Fenv*_T4;struct _handler_cons*_T5;int _T6;const struct _CycFn*_T7;struct Cyc_List_List*_T8;void*_T9;void*_TA;struct Cyc_Core_Not_found_exn_struct*_TB;char*_TC;char*_TD;struct Cyc_Tcenv_Fenv*_TE;struct Cyc_List_List*_TF;struct _tuple15*_T10;struct Cyc_Tcenv_Tenv*_T11;
 struct Cyc_Tcenv_Fenv*ans;ans= _cycalloc(sizeof(struct Cyc_Tcenv_Fenv));_T0= ans;_T1= te;_T2= _tag_fat("add_aquals_bound",sizeof(char),17U);_T3= Cyc_Tcenv_get_fenv(_T1,_T2);*_T0= *_T3;_T4= ans;{
-struct Cyc_List_List*aqb=_T4->aquals_bounds;{struct _handler_cons _T12;_T5= & _T12;_push_handler(_T5);{int _T13=0;_T6= setjmp(_T12.handler);if(!_T6)goto _TL49;_T13= 1;goto _TL4A;_TL49: _TL4A: if(_T13)goto _TL4B;else{goto _TL4D;}_TL4D: _T7= Cyc_Tcutil_typecmp;_T8= aqb;_T9= aq;{
+struct Cyc_List_List*aqb=_T4->aquals_bounds;{struct _handler_cons _T12;_T5= & _T12;_push_handler(_T5);{int _T13=0;_T6= setjmp(_T12.handler);if(!_T6)goto _TL49;_T13= 1;goto _TL4A;_TL49: _TL4A: if(_T13)goto _TL4B;else{goto _TL4D;}_TL4D: _T7= & Cyc_Tcutil_typecmp__fn;_T8= aqb;_T9= aq;{
 # 451
 void*found=Cyc_List_assoc_cmp(_T7,_T8,_T9);struct Cyc_Tcenv_Tenv*_T14=te;_npop_handler(0);return _T14;}_pop_handler();goto _TL4C;_TL4B: _TA= Cyc_Core_get_exn_thrown();{void*_T14=(void*)_TA;void*_T15;_TB= (struct Cyc_Core_Not_found_exn_struct*)_T14;_TC= _TB->tag;_TD= Cyc_Core_Not_found;if(_TC!=_TD)goto _TL4E;goto _LL0;_TL4E: _T15= _T14;{void*exn=_T15;_rethrow(exn);}_LL0:;}_TL4C:;}}_TE= ans;{struct Cyc_List_List*_T12=_cycalloc(sizeof(struct Cyc_List_List));{struct _tuple15*_T13=_cycalloc(sizeof(struct _tuple15));
 # 457

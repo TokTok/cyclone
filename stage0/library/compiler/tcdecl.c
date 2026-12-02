@@ -11,7 +11,7 @@ extern int Cyc_fprintf(struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr);st
 # 64 "./cyclone/library/std/list.h"
 extern int Cyc_List_length(struct Cyc_List_List*);
 # 86
-extern struct Cyc_List_List*Cyc_List_map_c(void*(*)(void*,void*),void*,struct Cyc_List_List*);
+extern struct Cyc_List_List*Cyc_List_map_c(const struct _CycFn*,void*,struct Cyc_List_List*);
 # 185
 extern struct Cyc_List_List*Cyc_List_append(struct Cyc_List_List*,struct Cyc_List_List*);
 # 40 "./cyclone/library/std/string.h"
@@ -326,12 +326,12 @@ return _T6F;}}}}}}}}
 # 334
 static struct _tuple17*Cyc_Tcdecl_substitute_datatypefield_f2(struct Cyc_List_List*inst,struct _tuple17*x){struct _tuple17*_T0;struct _tuple17*_T1;void*_T2;struct Cyc_Absyn_Tqual _T3;_T0= x;{struct _tuple17 _T4=*_T0;_T3= _T4.f0;_T2= _T4.f1;}{struct Cyc_Absyn_Tqual tq=_T3;void*t=_T2;{struct _tuple17*_T4=_cycalloc(sizeof(struct _tuple17));
 # 337
-_T4->f0= tq;({__typeof__(Cyc_Tcutil_substitute(inst,t))_T5=Cyc_Tcutil_substitute(inst,t);_T4->f1= _T5;});_T1= (struct _tuple17*)_T4;}return _T1;}}
+_T4->f0= tq;({__typeof__(Cyc_Tcutil_substitute(inst,t))_T5=Cyc_Tcutil_substitute(inst,t);_T4->f1= _T5;});_T1= (struct _tuple17*)_T4;}return _T1;}}static struct _tuple17*Cyc_Tcdecl_substitute_datatypefield_f2(struct Cyc_List_List*,struct _tuple17*);static void*Cyc_Tcdecl_substitute_datatypefield_f2__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)Cyc_Tcdecl_substitute_datatypefield_f2((struct Cyc_List_List*)a0,(struct _tuple17*)a1);}static const struct _CycFn Cyc_Tcdecl_substitute_datatypefield_f2__fn={(void(*)(void))Cyc_Tcdecl_substitute_datatypefield_f2__entry,(void(*)(void))Cyc_Tcdecl_substitute_datatypefield_f2};
 # 343
-static struct Cyc_Absyn_Datatypefield*Cyc_Tcdecl_substitute_datatypefield(struct Cyc_List_List*inst1,struct Cyc_Absyn_Datatypefield*f1){struct Cyc_Absyn_Datatypefield*_T0;struct Cyc_Absyn_Datatypefield*_T1;struct Cyc_Absyn_Datatypefield*_T2;struct Cyc_List_List*(*_T3)(struct _tuple17*(*)(struct Cyc_List_List*,struct _tuple17*),struct Cyc_List_List*,struct Cyc_List_List*);struct Cyc_List_List*(*_T4)(void*(*)(void*,void*),void*,struct Cyc_List_List*);struct Cyc_List_List*_T5;struct Cyc_Absyn_Datatypefield*_T6;struct Cyc_List_List*_T7;struct Cyc_Absyn_Datatypefield*_T8;
+static struct Cyc_Absyn_Datatypefield*Cyc_Tcdecl_substitute_datatypefield(struct Cyc_List_List*inst1,struct Cyc_Absyn_Datatypefield*f1){struct Cyc_Absyn_Datatypefield*_T0;struct Cyc_Absyn_Datatypefield*_T1;struct Cyc_Absyn_Datatypefield*_T2;const struct _CycFn*_T3;struct Cyc_List_List*_T4;void*_T5;struct Cyc_Absyn_Datatypefield*_T6;struct Cyc_List_List*_T7;struct Cyc_Absyn_Datatypefield*_T8;
 # 345
-struct Cyc_Absyn_Datatypefield*f0;f0= _cycalloc(sizeof(struct Cyc_Absyn_Datatypefield));_T0= f0;_T1= f1;*_T0= *_T1;_T2= f0;_T4= Cyc_List_map_c;{
-struct Cyc_List_List*(*_T9)(struct _tuple17*(*)(struct Cyc_List_List*,struct _tuple17*),struct Cyc_List_List*,struct Cyc_List_List*)=(struct Cyc_List_List*(*)(struct _tuple17*(*)(struct Cyc_List_List*,struct _tuple17*),struct Cyc_List_List*,struct Cyc_List_List*))_T4;_T3= _T9;}_T5= inst1;_T6= f1;_T7= _T6->typs;({__typeof__(_T3(Cyc_Tcdecl_substitute_datatypefield_f2,_T5,_T7))_T9=_T3(Cyc_Tcdecl_substitute_datatypefield_f2,_T5,_T7);_T2->typs= _T9;});_T8= f0;
+struct Cyc_Absyn_Datatypefield*f0;f0= _cycalloc(sizeof(struct Cyc_Absyn_Datatypefield));_T0= f0;_T1= f1;*_T0= *_T1;_T2= f0;_T3= & Cyc_Tcdecl_substitute_datatypefield_f2__fn;_T4= inst1;_T5= (void*)_T4;_T6= f1;_T7= _T6->typs;
+({__typeof__(Cyc_List_map_c(_T3,_T5,_T7))_T9=Cyc_List_map_c(_T3,_T5,_T7);_T2->typs= _T9;});_T8= f0;
 # 348
 return _T8;}
 # 355

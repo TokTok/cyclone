@@ -1,45 +1,45 @@
 #include <cyc_include.h>
  struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};
 # 179 "cyclone/library/std/list.h"
-extern struct Cyc_List_List*Cyc_List_imp_rev(struct Cyc_List_List*);struct Cyc_Fn_Function{void*(*f)(void*,void*);void*env;};
+extern struct Cyc_List_List*Cyc_List_imp_rev(struct Cyc_List_List*);struct Cyc_Fn_Function{const struct _CycFn*f;void*env;};
 # 32 "cyclone/library/std/fn.cyc"
-struct Cyc_Fn_Function*Cyc_Fn_make_fn(void*(*f)(void*,void*),void*x){struct Cyc_Fn_Function*_T0;{struct Cyc_Fn_Function*_T1=_cycalloc(sizeof(struct Cyc_Fn_Function));
+struct Cyc_Fn_Function*Cyc_Fn_make_fn(const struct _CycFn*f,void*x){struct Cyc_Fn_Function*_T0;{struct Cyc_Fn_Function*_T1=_cycalloc(sizeof(struct Cyc_Fn_Function));
 _T1->f= f;_T1->env= x;_T0= (struct Cyc_Fn_Function*)_T1;}return _T0;}
 # 36
-static void*Cyc_Fn_fp_apply(void*(*f)(void*),void*x){void*_T0;_T0= f(x);return _T0;}
+static void*Cyc_Fn_fp_apply(const struct _CycFn*f,void*x){void*_T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*);{const struct _CycFn*_T3=f;_T1= _T3->call;_T2= (void*(*)(const struct _CycFn*self,void*))_T1;_T0= _T2(_T3,x);}return _T0;}static void*Cyc_Fn_fp_apply(const struct _CycFn*,void*);static void*Cyc_Fn_fp_apply__entry(const struct _CycFn*self,void*a0,void*a1){return Cyc_Fn_fp_apply((const struct _CycFn*)a0,a1);}static const struct _CycFn Cyc_Fn_fp_apply__fn={(void(*)(void))Cyc_Fn_fp_apply__entry,(void(*)(void))Cyc_Fn_fp_apply};
 # 39
-struct Cyc_Fn_Function*Cyc_Fn_fp2fn(void*(*f)(void*)){struct Cyc_Fn_Function*(*_T0)(void*(*)(void*(*)(void*),void*),void*(*)(void*));void*(*_T1)(void*);struct Cyc_Fn_Function*_T2;{
-struct Cyc_Fn_Function*(*_T3)(void*(*)(void*(*)(void*),void*),void*(*)(void*))=(struct Cyc_Fn_Function*(*)(void*(*)(void*(*)(void*),void*),void*(*)(void*)))Cyc_Fn_make_fn;_T0= _T3;}_T1= f;_T2= _T0(Cyc_Fn_fp_apply,_T1);return _T2;}
+struct Cyc_Fn_Function*Cyc_Fn_fp2fn(const struct _CycFn*f){const struct _CycFn*_T0;const struct _CycFn*_T1;void*_T2;struct Cyc_Fn_Function*_T3;_T0= & Cyc_Fn_fp_apply__fn;_T1= f;_T2= (void*)_T1;_T3= 
+Cyc_Fn_make_fn(_T0,_T2);return _T3;}
 # 44
-void*Cyc_Fn_apply(struct Cyc_Fn_Function*f,void*x){struct Cyc_Fn_Function*_T0;void*_T1;void*_T2;void*_T3;void*(*_T4)(void*,void*);_T0= f;{struct Cyc_Fn_Function _T5=*_T0;_T4= _T5.f;_T1= _T5.env;_T3= (void*)_T1;}{void*(*code)(void*,void*)=_T4;void*env=_T3;_T2= 
+void*Cyc_Fn_apply(struct Cyc_Fn_Function*f,void*x){struct Cyc_Fn_Function*_T0;void*_T1;void*_T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,void*,void*);void*_T5;const struct _CycFn*_T6;_T0= f;{struct Cyc_Fn_Function _T7=*_T0;_T6= _T7.f;_T1= _T7.env;_T5= (void*)_T1;}{const struct _CycFn*code=_T6;void*env=_T5;{const struct _CycFn*_T7=code;_T3= _T7->call;_T4= (void*(*)(const struct _CycFn*self,void*,void*))_T3;_T2= _T4(_T7,env,x);}
 # 46
-code(env,x);return _T2;}}struct _tuple0{struct Cyc_Fn_Function*f0;struct Cyc_Fn_Function*f1;};
+return _T2;}}struct _tuple0{struct Cyc_Fn_Function*f0;struct Cyc_Fn_Function*f1;};
 # 49
 static void*Cyc_Fn_fn_compose(struct _tuple0*f_and_g,void*arg){struct _tuple0*_T0;struct Cyc_Fn_Function*_T1;void*_T2;void*_T3;struct Cyc_Fn_Function*_T4;struct Cyc_Fn_Function*_T5;_T0= f_and_g;{struct _tuple0 _T6=*_T0;_T5= _T6.f0;_T4= _T6.f1;}{struct Cyc_Fn_Function*f=_T5;struct Cyc_Fn_Function*g=_T4;_T1= f;_T2= 
 # 51
-Cyc_Fn_apply(g,arg);_T3= Cyc_Fn_apply(_T1,_T2);return _T3;}}
+Cyc_Fn_apply(g,arg);_T3= Cyc_Fn_apply(_T1,_T2);return _T3;}}static void*Cyc_Fn_fn_compose(struct _tuple0*,void*);static void*Cyc_Fn_fn_compose__entry(const struct _CycFn*self,void*a0,void*a1){return Cyc_Fn_fn_compose((struct _tuple0*)a0,a1);}static const struct _CycFn Cyc_Fn_fn_compose__fn={(void(*)(void))Cyc_Fn_fn_compose__entry,(void(*)(void))Cyc_Fn_fn_compose};
 # 55
-struct Cyc_Fn_Function*Cyc_Fn_compose(struct Cyc_Fn_Function*g,struct Cyc_Fn_Function*f){struct Cyc_Fn_Function*(*_T0)(void*(*)(struct _tuple0*,void*),struct _tuple0*);struct _tuple0*_T1;struct Cyc_Fn_Function*_T2;{
+struct Cyc_Fn_Function*Cyc_Fn_compose(struct Cyc_Fn_Function*g,struct Cyc_Fn_Function*f){const struct _CycFn*_T0;struct _tuple0*_T1;void*_T2;struct Cyc_Fn_Function*_T3;_T0= & Cyc_Fn_fn_compose__fn;{struct _tuple0*_T4=_cycalloc(sizeof(struct _tuple0));
 # 57
-struct Cyc_Fn_Function*(*_T3)(void*(*)(struct _tuple0*,void*),struct _tuple0*)=(struct Cyc_Fn_Function*(*)(void*(*)(struct _tuple0*,void*),struct _tuple0*))Cyc_Fn_make_fn;_T0= _T3;}{struct _tuple0*_T3=_cycalloc(sizeof(struct _tuple0));_T3->f0= f;_T3->f1= g;_T1= (struct _tuple0*)_T3;}_T2= _T0(Cyc_Fn_fn_compose,_T1);return _T2;}struct _tuple1{struct Cyc_Fn_Function*f0;void*f1;};struct _tuple2{void*f0;void*f1;};
+_T4->f0= f;_T4->f1= g;_T1= (struct _tuple0*)_T4;}_T2= (void*)_T1;_T3= Cyc_Fn_make_fn(_T0,_T2);return _T3;}struct _tuple1{struct Cyc_Fn_Function*f0;void*f1;};struct _tuple2{void*f0;void*f1;};
 # 61
-static void*Cyc_Fn_inner(struct _tuple1*env,void*second){void*(*_T0)(struct Cyc_Fn_Function*,struct _tuple2*);struct _tuple1*_T1;struct _tuple1 _T2;struct Cyc_Fn_Function*_T3;struct _tuple2*_T4;struct _tuple1*_T5;struct _tuple1 _T6;void*_T7;{
-void*(*_T8)(struct Cyc_Fn_Function*,struct _tuple2*)=(void*(*)(struct Cyc_Fn_Function*,struct _tuple2*))Cyc_Fn_apply;_T0= _T8;}_T1= env;_T2= *_T1;_T3= _T2.f0;{struct _tuple2*_T8=_cycalloc(sizeof(struct _tuple2));_T5= env;_T6= *_T5;_T8->f0= _T6.f1;_T8->f1= second;_T4= (struct _tuple2*)_T8;}_T7= _T0(_T3,_T4);return _T7;}
+static void*Cyc_Fn_inner(struct _tuple1*env,void*second){struct _tuple1*_T0;struct _tuple1 _T1;struct Cyc_Fn_Function*_T2;struct _tuple2*_T3;struct _tuple1*_T4;struct _tuple1 _T5;void*_T6;void*_T7;_T0= env;_T1= *_T0;_T2= _T1.f0;{struct _tuple2*_T8=_cycalloc(sizeof(struct _tuple2));_T4= env;_T5= *_T4;
+_T8->f0= _T5.f1;_T8->f1= second;_T3= (struct _tuple2*)_T8;}_T6= (void*)_T3;_T7= Cyc_Fn_apply(_T2,_T6);return _T7;}static void*Cyc_Fn_inner(struct _tuple1*,void*);static void*Cyc_Fn_inner__entry(const struct _CycFn*self,void*a0,void*a1){return Cyc_Fn_inner((struct _tuple1*)a0,a1);}static const struct _CycFn Cyc_Fn_inner__fn={(void(*)(void))Cyc_Fn_inner__entry,(void(*)(void))Cyc_Fn_inner};
 # 66
-static struct Cyc_Fn_Function*Cyc_Fn_outer(struct Cyc_Fn_Function*f,void*first){struct Cyc_Fn_Function*(*_T0)(void*(*)(struct _tuple1*,void*),struct _tuple1*);struct _tuple1*_T1;struct Cyc_Fn_Function*_T2;{
+static struct Cyc_Fn_Function*Cyc_Fn_outer(struct Cyc_Fn_Function*f,void*first){const struct _CycFn*_T0;struct _tuple1*_T1;void*_T2;struct Cyc_Fn_Function*_T3;_T0= & Cyc_Fn_inner__fn;{struct _tuple1*_T4=_cycalloc(sizeof(struct _tuple1));
 # 68
-struct Cyc_Fn_Function*(*_T3)(void*(*)(struct _tuple1*,void*),struct _tuple1*)=(struct Cyc_Fn_Function*(*)(void*(*)(struct _tuple1*,void*),struct _tuple1*))Cyc_Fn_make_fn;_T0= _T3;}{struct _tuple1*_T3=_cycalloc(sizeof(struct _tuple1));_T3->f0= f;_T3->f1= first;_T1= (struct _tuple1*)_T3;}_T2= _T0(Cyc_Fn_inner,_T1);return _T2;}
+_T4->f0= f;_T4->f1= first;_T1= (struct _tuple1*)_T4;}_T2= (void*)_T1;_T3= Cyc_Fn_make_fn(_T0,_T2);return _T3;}static struct Cyc_Fn_Function*Cyc_Fn_outer(struct Cyc_Fn_Function*,void*);static void*Cyc_Fn_outer__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)Cyc_Fn_outer((struct Cyc_Fn_Function*)a0,a1);}static const struct _CycFn Cyc_Fn_outer__fn={(void(*)(void))Cyc_Fn_outer__entry,(void(*)(void))Cyc_Fn_outer};
 # 72
-struct Cyc_Fn_Function*Cyc_Fn_curry(struct Cyc_Fn_Function*f){struct Cyc_Fn_Function*(*_T0)(struct Cyc_Fn_Function*(*)(struct Cyc_Fn_Function*,void*),struct Cyc_Fn_Function*);struct Cyc_Fn_Function*_T1;struct Cyc_Fn_Function*_T2;{
+struct Cyc_Fn_Function*Cyc_Fn_curry(struct Cyc_Fn_Function*f){const struct _CycFn*_T0;struct Cyc_Fn_Function*_T1;void*_T2;struct Cyc_Fn_Function*_T3;_T0= & Cyc_Fn_outer__fn;_T1= f;_T2= (void*)_T1;_T3= 
 # 74
-struct Cyc_Fn_Function*(*_T3)(struct Cyc_Fn_Function*(*)(struct Cyc_Fn_Function*,void*),struct Cyc_Fn_Function*)=(struct Cyc_Fn_Function*(*)(struct Cyc_Fn_Function*(*)(struct Cyc_Fn_Function*,void*),struct Cyc_Fn_Function*))Cyc_Fn_make_fn;_T0= _T3;}_T1= f;_T2= _T0(Cyc_Fn_outer,_T1);return _T2;}
+Cyc_Fn_make_fn(_T0,_T2);return _T3;}
 # 77
-static void*Cyc_Fn_lambda(struct Cyc_Fn_Function*f,struct _tuple2*arg){struct Cyc_Fn_Function*(*_T0)(struct Cyc_Fn_Function*,void*);struct Cyc_Fn_Function*_T1;struct _tuple2*_T2;struct _tuple2 _T3;void*_T4;struct Cyc_Fn_Function*_T5;struct _tuple2*_T6;struct _tuple2 _T7;void*_T8;void*_T9;{
-struct Cyc_Fn_Function*(*_TA)(struct Cyc_Fn_Function*,void*)=(struct Cyc_Fn_Function*(*)(struct Cyc_Fn_Function*,void*))Cyc_Fn_apply;_T0= _TA;}_T1= f;_T2= arg;_T3= *_T2;_T4= _T3.f0;_T5= _T0(_T1,_T4);_T6= arg;_T7= *_T6;_T8= _T7.f1;_T9= Cyc_Fn_apply(_T5,_T8);return _T9;}
+static void*Cyc_Fn_lambda(struct Cyc_Fn_Function*f,struct _tuple2*arg){struct Cyc_Fn_Function*_T0;struct _tuple2*_T1;struct _tuple2 _T2;void*_T3;void*_T4;struct Cyc_Fn_Function*_T5;struct _tuple2*_T6;struct _tuple2 _T7;void*_T8;void*_T9;_T0= f;_T1= arg;_T2= *_T1;_T3= _T2.f0;_T4= Cyc_Fn_apply(_T0,_T3);_T5= (struct Cyc_Fn_Function*)_T4;_T6= arg;_T7= *_T6;_T8= _T7.f1;_T9= 
+Cyc_Fn_apply(_T5,_T8);return _T9;}static void*Cyc_Fn_lambda(struct Cyc_Fn_Function*,struct _tuple2*);static void*Cyc_Fn_lambda__entry(const struct _CycFn*self,void*a0,void*a1){return Cyc_Fn_lambda((struct Cyc_Fn_Function*)a0,(struct _tuple2*)a1);}static const struct _CycFn Cyc_Fn_lambda__fn={(void(*)(void))Cyc_Fn_lambda__entry,(void(*)(void))Cyc_Fn_lambda};
 # 82
-struct Cyc_Fn_Function*Cyc_Fn_uncurry(struct Cyc_Fn_Function*f){struct Cyc_Fn_Function*(*_T0)(void*(*)(struct Cyc_Fn_Function*,struct _tuple2*),struct Cyc_Fn_Function*);struct Cyc_Fn_Function*_T1;struct Cyc_Fn_Function*_T2;{
+struct Cyc_Fn_Function*Cyc_Fn_uncurry(struct Cyc_Fn_Function*f){const struct _CycFn*_T0;struct Cyc_Fn_Function*_T1;void*_T2;struct Cyc_Fn_Function*_T3;_T0= & Cyc_Fn_lambda__fn;_T1= f;_T2= (void*)_T1;_T3= 
 # 84
-struct Cyc_Fn_Function*(*_T3)(void*(*)(struct Cyc_Fn_Function*,struct _tuple2*),struct Cyc_Fn_Function*)=(struct Cyc_Fn_Function*(*)(void*(*)(struct Cyc_Fn_Function*,struct _tuple2*),struct Cyc_Fn_Function*))Cyc_Fn_make_fn;_T0= _T3;}_T1= f;_T2= _T0(Cyc_Fn_lambda,_T1);return _T2;}
+Cyc_Fn_make_fn(_T0,_T2);return _T3;}
 # 88
 struct Cyc_List_List*Cyc_Fn_map_fn(struct Cyc_Fn_Function*f,struct Cyc_List_List*x){struct Cyc_List_List*_T0;struct Cyc_Fn_Function*_T1;struct Cyc_List_List*_T2;void*_T3;struct Cyc_List_List*_T4;struct Cyc_List_List*_T5;
 struct Cyc_List_List*res=0;

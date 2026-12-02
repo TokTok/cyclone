@@ -61,7 +61,10 @@ rule token "$(int,comment_t)*" = parse
       }
 
 | eof { return NULL; }
-| _   { return token (lexbuf); }
+/* Text between doc comments, skipped a run at a time. Recursing once per
+   character overflows the stack without tail calls. */
+| [^'/']+ { return token (lexbuf); }
+| _       { return token (lexbuf); }
 
 {
 using Absyn;

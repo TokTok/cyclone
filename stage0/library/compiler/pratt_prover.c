@@ -25,11 +25,11 @@ extern int Cyc_fprintf(struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr);
 # 74 "cyclone/library/compiler/absynpp.h"
 struct _fat_ptr Cyc_Absynpp_prim2string(enum Cyc_Absyn_Primop);struct Cyc_Hashtable_Table;
 # 42 "./cyclone/library/std/hashtable.h"
-extern struct Cyc_Hashtable_Table*Cyc_Hashtable_create(int,int(*)(void*,void*),int(*)(void*));
+extern struct Cyc_Hashtable_Table*Cyc_Hashtable_create(int,const struct _CycFn*,const struct _CycFn*);
 # 53
 extern void Cyc_Hashtable_insert(struct Cyc_Hashtable_Table*,void*,void*);struct Cyc_Set_Set;
 # 50 "./cyclone/library/std/set.h"
-extern struct Cyc_Set_Set*Cyc_Set_empty(int(*)(void*,void*));
+extern struct Cyc_Set_Set*Cyc_Set_empty(const struct _CycFn*);
 # 62
 extern struct Cyc_List_List*Cyc_Set_to_list(struct Cyc_Set_Set*);
 # 64
@@ -39,7 +39,7 @@ extern struct Cyc_Set_Set*Cyc_Set_diff(struct Cyc_Set_Set*,struct Cyc_Set_Set*);
 # 101
 extern long Cyc_Set_member(struct Cyc_Set_Set*,void*);
 # 115
-extern void*Cyc_Set_fold(void*(*)(void*,void*),struct Cyc_Set_Set*,void*);struct Cyc_AssnDef_Uint_AssnDef_Term_struct{int tag;unsigned f1;void*f2;};struct Cyc_AssnDef_LogicVar_AssnDef_Term_struct{int tag;struct Cyc_Absyn_Vardecl*f1;int f2;void*f3;};struct Cyc_AssnDef_Unop_AssnDef_Term_struct{int tag;enum Cyc_Absyn_Primop f1;void*f2;void*f3;};struct Cyc_AssnDef_Binop_AssnDef_Term_struct{int tag;enum Cyc_Absyn_Primop f1;void*f2;void*f3;void*f4;};struct Cyc_AssnDef_Cast_AssnDef_Term_struct{int tag;void*f1;void*f2;};struct Cyc_AssnDef_Select_AssnDef_Term_struct{int tag;void*f1;void*f2;void*f3;};struct Cyc_AssnDef_Update_AssnDef_Term_struct{int tag;void*f1;void*f2;void*f3;};struct Cyc_AssnDef_Aggr_AssnDef_Term_struct{int tag;long f1;unsigned f2;struct Cyc_List_List*f3;void*f4;};struct Cyc_AssnDef_Proj_AssnDef_Term_struct{int tag;void*f1;unsigned f2;void*f3;};struct Cyc_AssnDef_AggrUpdate_AssnDef_Term_struct{int tag;void*f1;unsigned f2;void*f3;};struct Cyc_AssnDef_Addr_AssnDef_Term_struct{int tag;struct Cyc_Absyn_Vardecl*f1;void*f2;void*f3;};struct Cyc_AssnDef_Alloc_AssnDef_Term_struct{int tag;struct Cyc_Absyn_Exp*f1;int f2;void*f3;void*f4;void*f5;};struct Cyc_AssnDef_Offsetf_AssnDef_Term_struct{int tag;void*f1;unsigned f2;void*f3;};struct Cyc_AssnDef_Offseti_AssnDef_Term_struct{int tag;void*f1;void*f2;void*f3;};struct Cyc_AssnDef_Tagof_AssnDef_Term_struct{int tag;void*f1;};
+extern void*Cyc_Set_fold(const struct _CycFn*,struct Cyc_Set_Set*,void*);struct Cyc_AssnDef_Uint_AssnDef_Term_struct{int tag;unsigned f1;void*f2;};struct Cyc_AssnDef_LogicVar_AssnDef_Term_struct{int tag;struct Cyc_Absyn_Vardecl*f1;int f2;void*f3;};struct Cyc_AssnDef_Unop_AssnDef_Term_struct{int tag;enum Cyc_Absyn_Primop f1;void*f2;void*f3;};struct Cyc_AssnDef_Binop_AssnDef_Term_struct{int tag;enum Cyc_Absyn_Primop f1;void*f2;void*f3;void*f4;};struct Cyc_AssnDef_Cast_AssnDef_Term_struct{int tag;void*f1;void*f2;};struct Cyc_AssnDef_Select_AssnDef_Term_struct{int tag;void*f1;void*f2;void*f3;};struct Cyc_AssnDef_Update_AssnDef_Term_struct{int tag;void*f1;void*f2;void*f3;};struct Cyc_AssnDef_Aggr_AssnDef_Term_struct{int tag;long f1;unsigned f2;struct Cyc_List_List*f3;void*f4;};struct Cyc_AssnDef_Proj_AssnDef_Term_struct{int tag;void*f1;unsigned f2;void*f3;};struct Cyc_AssnDef_AggrUpdate_AssnDef_Term_struct{int tag;void*f1;unsigned f2;void*f3;};struct Cyc_AssnDef_Addr_AssnDef_Term_struct{int tag;struct Cyc_Absyn_Vardecl*f1;void*f2;void*f3;};struct Cyc_AssnDef_Alloc_AssnDef_Term_struct{int tag;struct Cyc_Absyn_Exp*f1;int f2;void*f3;void*f4;void*f5;};struct Cyc_AssnDef_Offsetf_AssnDef_Term_struct{int tag;void*f1;unsigned f2;void*f3;};struct Cyc_AssnDef_Offseti_AssnDef_Term_struct{int tag;void*f1;void*f2;void*f3;};struct Cyc_AssnDef_Tagof_AssnDef_Term_struct{int tag;void*f1;};
 # 144 "cyclone/library/compiler/assndef.h"
 extern int Cyc_AssnDef_termcmp(void*,void*);
 extern int Cyc_AssnDef_termhash(void*);
@@ -129,9 +129,9 @@ _TL1: c= c + 1;_T0= gs;
 # 222
 gs= _T0->next;goto _TL3;_TL2: _T1= c;
 # 224
-return _T1;}
+return _T1;}extern int Cyc_Core_ptrcmp(void*,void*);void* __attribute__((weak )) Cyc_Core_ptrcmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Core_ptrcmp(a0,a1));}const struct _CycFn Cyc_Core_ptrcmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Core_ptrcmp__entry,(void(*)(void))Cyc_Core_ptrcmp};extern int Cyc_AssnDef_termhash(void*);void* __attribute__((weak )) Cyc_AssnDef_termhash__entry(const struct _CycFn*self,void*a0){return(void*)((long)Cyc_AssnDef_termhash(a0));}const struct _CycFn Cyc_AssnDef_termhash__fn  __attribute__((weak )) ={(void(*)(void))Cyc_AssnDef_termhash__entry,(void(*)(void))Cyc_AssnDef_termhash};
 # 227
-static struct Cyc_Hashtable_Table*Cyc_PrattProver_empty_map(unsigned n){unsigned _T0;int _T1;int(*_T2)(void*,void*);int(*_T3)(void*);struct Cyc_Hashtable_Table*_T4;_T0= n;_T1= (int)_T0;_T2= Cyc_Core_ptrcmp;_T3= Cyc_AssnDef_termhash;_T4= 
+static struct Cyc_Hashtable_Table*Cyc_PrattProver_empty_map(unsigned n){unsigned _T0;int _T1;const struct _CycFn*_T2;const struct _CycFn*_T3;struct Cyc_Hashtable_Table*_T4;_T0= n;_T1= (int)_T0;_T2= & Cyc_Core_ptrcmp__fn;_T3= & Cyc_AssnDef_termhash__fn;_T4= 
 Cyc_Hashtable_create(_T1,_T2,_T3);return _T4;}
 # 233
 static struct Cyc_PrattProver_Graph*Cyc_PrattProver_true_graph (void){struct Cyc_PrattProver_Graph*_T0;{struct Cyc_PrattProver_Graph*_T1=_cycalloc(sizeof(struct Cyc_PrattProver_Graph));_T1->next= 0;_T1->rows= 0;({__typeof__(Cyc_PrattProver_empty_map(17U))_T2=Cyc_PrattProver_empty_map(17U);_T1->map= _T2;});_T1->changed= 0;_T0= (struct Cyc_PrattProver_Graph*)_T1;}return _T0;}
@@ -258,40 +258,40 @@ Cyc_PrattProver_add_eq(g,term,c);goto _LL13;}_TL38: _T29= _T28;{void*v2=_T29;_T2
 Cyc_Absyn_valueof_exp(v2,0U);{void*c=Cyc_AssnDef_cnst(_T25);
 Cyc_PrattProver_add_eq(g,term,c);goto _LL13;}}_LL13:;}goto _LLC;}_TL36: goto _LL11;default: goto _LL11;}goto _TL32;_TL31: _LL11: goto _LLC;_TL32: _LLC:;}}goto _TL27;_TL26: _TL27:;}}
 # 409
-static struct Cyc_PrattProver_Node*Cyc_PrattProver_term2node(struct Cyc_PrattProver_Graph*g,void*t){struct Cyc_PrattProver_Node**(*_T0)(struct Cyc_Hashtable_Table*,void*);void**(*_T1)(struct Cyc_Hashtable_Table*,void*);struct Cyc_PrattProver_Graph*_T2;struct Cyc_Hashtable_Table*_T3;void*_T4;struct Cyc_PrattProver_Node**_T5;struct Cyc_PrattProver_Node*_T6;unsigned _T7;unsigned _T8;void*_T9;struct Cyc_PrattProver_Graph*_TA;struct Cyc_PrattProver_Graph*_TB;struct Cyc_PrattProver_Node*_TC;void(*_TD)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*);void(*_TE)(struct Cyc_Hashtable_Table*,void*,void*);struct Cyc_PrattProver_Graph*_TF;struct Cyc_Hashtable_Table*_T10;void*_T11;struct Cyc_PrattProver_Node*_T12;struct Cyc_PrattProver_Node*_T13;struct Cyc_PrattProver_Node*_T14;struct Cyc_PrattProver_Node*_T15;void*_T16;int*_T17;int _T18;void*_T19;struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T1A;enum Cyc_Absyn_Primop _T1B;void*_T1C;struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T1D;void*_T1E;int*_T1F;int _T20;void*_T21;void*_T22;void*_T23;struct Cyc_PrattProver_Node*_T24;struct Cyc_PrattProver_Node**_T25;struct Cyc_PrattProver_Node*_T26;struct Cyc_PrattProver_Node**_T27;void(*_T28)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*);void(*_T29)(struct Cyc_Hashtable_Table*,void*,void*);struct Cyc_PrattProver_Graph*_T2A;struct Cyc_Hashtable_Table*_T2B;void*_T2C;struct Cyc_PrattProver_Node*_T2D;struct Cyc_PrattProver_Node**_T2E;struct Cyc_PrattProver_Node*_T2F;_T1= Cyc_Hashtable_lookup_ptr_opt;{
+static struct Cyc_PrattProver_Node*Cyc_PrattProver_term2node(struct Cyc_PrattProver_Graph*g,void*t){struct Cyc_PrattProver_Graph*_T0;struct Cyc_Hashtable_Table*_T1;void*_T2;void**_T3;struct Cyc_PrattProver_Node**_T4;struct Cyc_PrattProver_Node*_T5;unsigned _T6;unsigned _T7;void*_T8;struct Cyc_PrattProver_Graph*_T9;struct Cyc_PrattProver_Graph*_TA;struct Cyc_PrattProver_Node*_TB;struct Cyc_PrattProver_Graph*_TC;struct Cyc_Hashtable_Table*_TD;void*_TE;struct Cyc_PrattProver_Node*_TF;void*_T10;struct Cyc_PrattProver_Node*_T11;struct Cyc_PrattProver_Node*_T12;struct Cyc_PrattProver_Node*_T13;void*_T14;int*_T15;int _T16;void*_T17;struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T18;enum Cyc_Absyn_Primop _T19;void*_T1A;struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T1B;void*_T1C;int*_T1D;int _T1E;void*_T1F;void*_T20;void*_T21;struct Cyc_PrattProver_Node*_T22;struct Cyc_PrattProver_Node**_T23;struct Cyc_PrattProver_Node*_T24;struct Cyc_PrattProver_Node**_T25;struct Cyc_PrattProver_Graph*_T26;struct Cyc_Hashtable_Table*_T27;void*_T28;struct Cyc_PrattProver_Node*_T29;void*_T2A;struct Cyc_PrattProver_Node**_T2B;struct Cyc_PrattProver_Node*_T2C;_T0= g;_T1= _T0->map;_T2= t;_T3= Cyc_Hashtable_lookup_ptr_opt(_T1,_T2);{
 # 411
-struct Cyc_PrattProver_Node**(*_T30)(struct Cyc_Hashtable_Table*,void*)=(struct Cyc_PrattProver_Node**(*)(struct Cyc_Hashtable_Table*,void*))_T1;_T0= _T30;}_T2= g;_T3= _T2->map;_T4= t;{struct Cyc_PrattProver_Node**nopt=_T0(_T3,_T4);
-if(nopt==0)goto _TL3A;_T5= nopt;_T6= *_T5;
-return _T6;_TL3A: _T7= 
+struct Cyc_PrattProver_Node**nopt=(struct Cyc_PrattProver_Node**)_T3;
+if(nopt==0)goto _TL3A;_T4= nopt;_T5= *_T4;
+return _T5;_TL3A: _T6= 
 # 415
-Cyc_AssnDef_term_size(t);_T8= Cyc_Flags_max_vc_term_size;if(_T7 <= _T8)goto _TL3C;_T9= 
-Cyc_AssnDef_get_term_type(t);t= Cyc_AssnDef_fresh_var(0,_T9);goto _TL3D;_TL3C: _TL3D: _TA= g;{
-struct Cyc_PrattProver_Node**prev=& _TA->rows;_TB= g;{
-struct Cyc_PrattProver_Node*r=_TB->rows;_TL41: if(r!=0)goto _TL3F;else{goto _TL40;}
+Cyc_AssnDef_term_size(t);_T7= Cyc_Flags_max_vc_term_size;if(_T6 <= _T7)goto _TL3C;_T8= 
+Cyc_AssnDef_get_term_type(t);t= Cyc_AssnDef_fresh_var(0,_T8);goto _TL3D;_TL3C: _TL3D: _T9= g;{
+struct Cyc_PrattProver_Node**prev=& _T9->rows;_TA= g;{
+struct Cyc_PrattProver_Node*r=_TA->rows;_TL41: if(r!=0)goto _TL3F;else{goto _TL40;}
 # 421
-_TL3F:{struct Cyc_PrattProver_Node*n=r;_TC= n;{
-void*rep=_TC->rep;
+_TL3F:{struct Cyc_PrattProver_Node*n=r;_TB= n;{
+void*rep=_TB->rep;
 int c=Cyc_AssnDef_termcmp(t,rep);
 if(c <= 1)goto _TL42;goto _TL40;_TL42:
 # 426
- if(c!=0)goto _TL44;_TE= Cyc_Hashtable_insert;{
-void(*_T30)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*)=(void(*)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*))_TE;_TD= _T30;}_TF= g;_T10= _TF->map;_T11= t;_T12= n;_TD(_T10,_T11,_T12);_T13= n;
-return _T13;_TL44: _T14= n;
+ if(c!=0)goto _TL44;_TC= g;_TD= _TC->map;_TE= t;_TF= n;_T10= (void*)_TF;
+Cyc_Hashtable_insert(_TD,_TE,_T10);_T11= n;
+return _T11;_TL44: _T12= n;
 # 430
-prev= & _T14->next;}}_T15= r;
+prev= & _T12->next;}}_T13= r;
 # 418
-r= _T15->next;goto _TL41;_TL40:;}{
+r= _T13->next;goto _TL41;_TL40:;}{
 # 432
-struct Cyc_PrattProver_Node*n;{unsigned _T30;void*_T31;_T16= t;_T17= (int*)_T16;_T18= *_T17;if(_T18!=4)goto _TL46;_T19= t;_T1A= (struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T19;_T1B= _T1A->f1;if(_T1B!=Cyc_Absyn_Plus)goto _TL48;_T1C= t;_T1D= (struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T1C;_T1E= _T1D->f3;_T1F= (int*)_T1E;_T20= *_T1F;if(_T20!=0)goto _TL4A;_T21= t;{struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T32=(struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T21;_T22= _T32->f2;_T31= (void*)_T22;_T23= _T32->f3;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T33=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T23;_T30= _T33->f1;}}{void*t1=_T31;unsigned c2=_T30;{struct Cyc_PrattProver_Node*_T32=_cycalloc(sizeof(struct Cyc_PrattProver_Node));_T25= prev;
+struct Cyc_PrattProver_Node*n;{unsigned _T2D;void*_T2E;_T14= t;_T15= (int*)_T14;_T16= *_T15;if(_T16!=4)goto _TL46;_T17= t;_T18= (struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T17;_T19= _T18->f1;if(_T19!=Cyc_Absyn_Plus)goto _TL48;_T1A= t;_T1B= (struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T1A;_T1C= _T1B->f3;_T1D= (int*)_T1C;_T1E= *_T1D;if(_T1E!=0)goto _TL4A;_T1F= t;{struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T2F=(struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T1F;_T20= _T2F->f2;_T2E= (void*)_T20;_T21= _T2F->f3;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T30=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T21;_T2D= _T30->f1;}}{void*t1=_T2E;unsigned c2=_T2D;{struct Cyc_PrattProver_Node*_T2F=_cycalloc(sizeof(struct Cyc_PrattProver_Node));_T23= prev;
 # 435
-_T32->next= *_T25;_T32->rep= t;_T32->broken_as_signed= 0;_T32->broken_as_unsigned= 0;_T32->unsigned_distances= 0;_T32->signed_distances= 0;_T32->signeddistFromS= 0;_T32->unsigneddistFromS= 0;_T32->shortest_path_info= Cyc_PrattProver_infinity;_T24= (struct Cyc_PrattProver_Node*)_T32;}n= _T24;goto _LL0;}_TL4A: goto _LL3;_TL48: goto _LL3;_TL46: _LL3:{struct Cyc_PrattProver_Node*_T32=_cycalloc(sizeof(struct Cyc_PrattProver_Node));_T27= prev;
+_T2F->next= *_T23;_T2F->rep= t;_T2F->broken_as_signed= 0;_T2F->broken_as_unsigned= 0;_T2F->unsigned_distances= 0;_T2F->signed_distances= 0;_T2F->signeddistFromS= 0;_T2F->unsigneddistFromS= 0;_T2F->shortest_path_info= Cyc_PrattProver_infinity;_T22= (struct Cyc_PrattProver_Node*)_T2F;}n= _T22;goto _LL0;}_TL4A: goto _LL3;_TL48: goto _LL3;_TL46: _LL3:{struct Cyc_PrattProver_Node*_T2F=_cycalloc(sizeof(struct Cyc_PrattProver_Node));_T25= prev;
 # 438
-_T32->next= *_T27;_T32->rep= t;_T32->broken_as_signed= 1;_T32->broken_as_unsigned= 1;_T32->unsigned_distances= 0;_T32->signed_distances= 0;_T32->signeddistFromS= 0;_T32->unsigneddistFromS= 0;_T32->shortest_path_info= Cyc_PrattProver_infinity;_T26= (struct Cyc_PrattProver_Node*)_T32;}n= _T26;goto _LL0;_LL0:;}_T29= Cyc_Hashtable_insert;{
+_T2F->next= *_T25;_T2F->rep= t;_T2F->broken_as_signed= 1;_T2F->broken_as_unsigned= 1;_T2F->unsigned_distances= 0;_T2F->signed_distances= 0;_T2F->signeddistFromS= 0;_T2F->unsigneddistFromS= 0;_T2F->shortest_path_info= Cyc_PrattProver_infinity;_T24= (struct Cyc_PrattProver_Node*)_T2F;}n= _T24;goto _LL0;_LL0:;}_T26= g;_T27= _T26->map;_T28= t;_T29= n;_T2A= (void*)_T29;
 # 441
-void(*_T30)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*)=(void(*)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*))_T29;_T28= _T30;}_T2A= g;_T2B= _T2A->map;_T2C= t;_T2D= n;_T28(_T2B,_T2C,_T2D);_T2E= prev;
-*_T2E= n;
-Cyc_PrattProver_add_type_info(g,t);_T2F= n;
-return _T2F;}}}}
+Cyc_Hashtable_insert(_T27,_T28,_T2A);_T2B= prev;
+*_T2B= n;
+Cyc_PrattProver_add_type_info(g,t);_T2C= n;
+return _T2C;}}}}
 # 451
 static int*Cyc_PrattProver_lookup_dist(struct Cyc_PrattProver_Node*source,struct Cyc_PrattProver_Node*target,long is_signed){int*_T0;struct Cyc_PrattProver_Distance*_T1;long _T2;struct Cyc_PrattProver_Node*_T3;struct Cyc_PrattProver_Node*_T4;struct Cyc_PrattProver_Distance*_T5;struct Cyc_PrattProver_Node*_T6;struct Cyc_PrattProver_Node*_T7;struct Cyc_PrattProver_Distance*_T8;int*_T9;struct Cyc_PrattProver_Distance*_TA;
 static int zero=0;
@@ -554,34 +554,34 @@ node= _T33->next;goto _TLFA;_TLF9:;}
 # 776
 return;}
 # 807
-static struct Cyc_PrattProver_Node*Cyc_PrattProver_extract_min(struct Cyc_List_List**q){struct Cyc_List_List**_T0;int _T1;struct Cyc_List_List*_T2;void*_T3;struct Cyc_PrattProver_Node*_T4;struct _union_ShortestPathInfo_Current _T5;unsigned _T6;struct _union_ShortestPathInfo_Current _T7;struct Cyc_List_List*_T8;struct Cyc_List_List*_T9;void*_TA;struct Cyc_PrattProver_Node*_TB;struct _union_ShortestPathInfo_Current _TC;unsigned _TD;struct _union_ShortestPathInfo_Current _TE;int(*_TF)(struct _fat_ptr,struct _fat_ptr);void*(*_T10)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T11;struct _fat_ptr _T12;struct Cyc_List_List*_T13;struct Cyc_List_List**_T14;struct Cyc_List_List*_T15;struct Cyc_List_List*_T16;void*_T17;struct Cyc_PrattProver_Node*_T18;struct Cyc_List_List*_T19;struct Cyc_List_List*_T1A;struct Cyc_List_List*_T1B;void*_T1C;struct Cyc_PrattProver_Node*_T1D;_T0= q;{
+static struct Cyc_PrattProver_Node*Cyc_PrattProver_extract_min(struct Cyc_List_List**q){struct Cyc_List_List**_T0;int _T1;struct Cyc_List_List*_T2;void*_T3;struct Cyc_PrattProver_Node*_T4;struct _union_ShortestPathInfo_Current _T5;unsigned _T6;struct _union_ShortestPathInfo_Current _T7;struct Cyc_List_List*_T8;struct Cyc_List_List*_T9;void*_TA;struct Cyc_PrattProver_Node*_TB;struct _union_ShortestPathInfo_Current _TC;unsigned _TD;struct _union_ShortestPathInfo_Current _TE;struct _fat_ptr _TF;struct _fat_ptr _T10;struct Cyc_List_List*_T11;struct Cyc_List_List**_T12;struct Cyc_List_List*_T13;struct Cyc_List_List*_T14;void*_T15;struct Cyc_PrattProver_Node*_T16;struct Cyc_List_List*_T17;struct Cyc_List_List*_T18;struct Cyc_List_List*_T19;void*_T1A;struct Cyc_PrattProver_Node*_T1B;_T0= q;{
 struct Cyc_List_List*min=*_T0;
 if(min!=0)goto _TL113;
 return 0;_TL113: {
-struct Cyc_List_List*minprev=0;_T2= min;_T3= _T2->hd;_T4= (struct Cyc_PrattProver_Node*)_T3;{union Cyc_PrattProver_ShortestPathInfo _T1E=_T4->shortest_path_info;_T5= _T1E.Current;_T6= _T5.tag;if(_T6==3)goto _TL115;_throw_match();goto _TL116;_TL115: _TL116: _T7= _T1E.Current;_T1= _T7.val;}{
+struct Cyc_List_List*minprev=0;_T2= min;_T3= _T2->hd;_T4= (struct Cyc_PrattProver_Node*)_T3;{union Cyc_PrattProver_ShortestPathInfo _T1C=_T4->shortest_path_info;_T5= _T1C.Current;_T6= _T5.tag;if(_T6==3)goto _TL115;_throw_match();goto _TL116;_TL115: _TL116: _T7= _T1C.Current;_T1= _T7.val;}{
 int d=_T1;
 struct Cyc_List_List*xprev=min;_T8= min;{
 struct Cyc_List_List*x=_T8->tl;_TL11A: if(x!=0)goto _TL118;else{goto _TL119;}
 _TL118: _T9= x;_TA= _T9->hd;{struct Cyc_PrattProver_Node*n=(struct Cyc_PrattProver_Node*)_TA;_TB= n;{
-union Cyc_PrattProver_ShortestPathInfo _T1E=_TB->shortest_path_info;int _T1F;_TC= _T1E.Current;_TD= _TC.tag;if(_TD!=3)goto _TL11B;_TE= _T1E.Current;_T1F= _TE.val;{int dn=_T1F;
+union Cyc_PrattProver_ShortestPathInfo _T1C=_TB->shortest_path_info;int _T1D;_TC= _T1C.Current;_TD= _TC.tag;if(_TD!=3)goto _TL11B;_TE= _T1C.Current;_T1D= _TE.val;{int dn=_T1D;
 # 818
 if(dn >= d)goto _TL11D;
 min= x;
 d= dn;
-minprev= xprev;goto _TL11E;_TL11D: _TL11E: goto _LL0;}_TL11B: _T10= Cyc_Warn_impos;{
+minprev= xprev;goto _TL11E;_TL11D: _TL11E: goto _LL0;}_TL11B: _TF= 
 # 825
-int(*_T20)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T10;_TF= _T20;}_T11= _tag_fat("pratt_prover::extract_min!",sizeof(char),27U);_T12= _tag_fat(0U,sizeof(void*),0);_TF(_T11,_T12);_LL0:;}
+_tag_fat("pratt_prover::extract_min!",sizeof(char),27U);_T10= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TF,_T10);_LL0:;}
 # 827
-xprev= x;}_T13= x;
+xprev= x;}_T11= x;
 # 814
-x= _T13->tl;goto _TL11A;_TL119:;}
+x= _T11->tl;goto _TL11A;_TL119:;}
 # 830
-if(minprev!=0)goto _TL11F;_T14= q;_T15= min;
-*_T14= _T15->tl;_T16= min;_T17= _T16->hd;_T18= (struct Cyc_PrattProver_Node*)_T17;
-return _T18;
+if(minprev!=0)goto _TL11F;_T12= q;_T13= min;
+*_T12= _T13->tl;_T14= min;_T15= _T14->hd;_T16= (struct Cyc_PrattProver_Node*)_T15;
+return _T16;
 # 834
-_TL11F: _T19= minprev;_T1A= min;_T19->tl= _T1A->tl;_T1B= min;_T1C= _T1B->hd;_T1D= (struct Cyc_PrattProver_Node*)_T1C;
-return _T1D;}}}}
+_TL11F: _T17= minprev;_T18= min;_T17->tl= _T18->tl;_T19= min;_T1A= _T19->hd;_T1B= (struct Cyc_PrattProver_Node*)_T1A;
+return _T1B;}}}}
 # 841
 static void Cyc_PrattProver_relaxation(struct Cyc_PrattProver_Node*u,struct Cyc_List_List**q,long is_signed){int _T0;struct Cyc_PrattProver_Node*_T1;struct _union_ShortestPathInfo_Shortest _T2;unsigned _T3;struct _union_ShortestPathInfo_Shortest _T4;long _T5;struct Cyc_PrattProver_Node*_T6;struct Cyc_PrattProver_Node*_T7;struct Cyc_PrattProver_Distance*_T8;struct Cyc_PrattProver_Node*_T9;struct _union_ShortestPathInfo_Current _TA;unsigned _TB;struct _union_ShortestPathInfo_Current _TC;struct Cyc_PrattProver_Distance*_TD;long _TE;struct Cyc_PrattProver_Distance*_TF;struct Cyc_PrattProver_Node*_T10;union Cyc_PrattProver_ShortestPathInfo _T11;struct Cyc_PrattProver_Distance*_T12;long _T13;struct Cyc_List_List**_T14;struct Cyc_List_List*_T15;struct Cyc_PrattProver_Distance*_T16;struct Cyc_List_List**_T17;struct Cyc_PrattProver_Distance*_T18;struct Cyc_PrattProver_Node*_T19;union Cyc_PrattProver_ShortestPathInfo _T1A;struct Cyc_PrattProver_Distance*_T1B;
 struct Cyc_PrattProver_Distance*dists;
@@ -619,33 +619,33 @@ _T5->shortest_path_info= Cyc_PrattProver_infinity;goto _LL0;}_TL134: goto _LL0;_
 # 878
 node= _T6->next;goto _TL133;_TL132:;}}
 # 891
-static void Cyc_PrattProver_dijkstra(struct Cyc_PrattProver_Node*s,struct Cyc_PrattProver_Graph*g){struct Cyc_PrattProver_Node*_T0;union Cyc_PrattProver_ShortestPathInfo _T1;struct Cyc_PrattProver_Node*_T2;struct _union_ShortestPathInfo_Current _T3;unsigned _T4;struct _union_ShortestPathInfo_Current _T5;struct Cyc_PrattProver_Node*_T6;int(*_T7)(struct _fat_ptr,struct _fat_ptr);void*(*_T8)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T9;struct _fat_ptr _TA;struct Cyc_PrattProver_Node*_TB;struct Cyc_List_List**_TC;struct Cyc_List_List**_TD;struct Cyc_PrattProver_Node*_TE;union Cyc_PrattProver_ShortestPathInfo _TF;struct Cyc_PrattProver_Node*_T10;struct _union_ShortestPathInfo_Current _T11;unsigned _T12;struct _union_ShortestPathInfo_Current _T13;struct Cyc_PrattProver_Node*_T14;int(*_T15)(struct _fat_ptr,struct _fat_ptr);void*(*_T16)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T17;struct _fat_ptr _T18;struct Cyc_PrattProver_Node*_T19;struct Cyc_List_List**_T1A;struct Cyc_List_List**_T1B;
+static void Cyc_PrattProver_dijkstra(struct Cyc_PrattProver_Node*s,struct Cyc_PrattProver_Graph*g){struct Cyc_PrattProver_Node*_T0;union Cyc_PrattProver_ShortestPathInfo _T1;struct Cyc_PrattProver_Node*_T2;struct _union_ShortestPathInfo_Current _T3;unsigned _T4;struct _union_ShortestPathInfo_Current _T5;struct Cyc_PrattProver_Node*_T6;struct _fat_ptr _T7;struct _fat_ptr _T8;struct Cyc_PrattProver_Node*_T9;struct Cyc_List_List**_TA;struct Cyc_List_List**_TB;struct Cyc_PrattProver_Node*_TC;union Cyc_PrattProver_ShortestPathInfo _TD;struct Cyc_PrattProver_Node*_TE;struct _union_ShortestPathInfo_Current _TF;unsigned _T10;struct _union_ShortestPathInfo_Current _T11;struct Cyc_PrattProver_Node*_T12;struct _fat_ptr _T13;struct _fat_ptr _T14;struct Cyc_PrattProver_Node*_T15;struct Cyc_List_List**_T16;struct Cyc_List_List**_T17;
 # 896
 struct Cyc_List_List*q=0;
 # 898
-struct Cyc_PrattProver_Node*current_shortest_node=s;_T0= s;{union Cyc_PrattProver_ShortestPathInfo _T1C;_T1C.Current.tag= 3U;
-_T1C.Current.val= 0;_T1= _T1C;}_T0->shortest_path_info= _T1;
+struct Cyc_PrattProver_Node*current_shortest_node=s;_T0= s;{union Cyc_PrattProver_ShortestPathInfo _T18;_T18.Current.tag= 3U;
+_T18.Current.val= 0;_T1= _T18;}_T0->shortest_path_info= _T1;
 # 901
-_TL136: _T2= current_shortest_node;{union Cyc_PrattProver_ShortestPathInfo _T1C=_T2->shortest_path_info;int _T1D;_T3= _T1C.Current;_T4= _T3.tag;if(_T4!=3)goto _TL138;_T5= _T1C.Current;_T1D= _T5.val;{int d=_T1D;_T6= current_shortest_node;{struct _union_ShortestPathInfo_Shortest*_T1E=& _T6->shortest_path_info.Shortest;_T1E->tag= 2;_T1E->val= d;}goto _LL0;}_TL138: _T8= Cyc_Warn_impos;{
+_TL136: _T2= current_shortest_node;{union Cyc_PrattProver_ShortestPathInfo _T18=_T2->shortest_path_info;int _T19;_T3= _T18.Current;_T4= _T3.tag;if(_T4!=3)goto _TL138;_T5= _T18.Current;_T19= _T5.val;{int d=_T19;_T6= current_shortest_node;{struct _union_ShortestPathInfo_Shortest*_T1A=& _T6->shortest_path_info.Shortest;_T1A->tag= 2;_T1A->val= d;}goto _LL0;}_TL138: _T7= 
 # 906
-int(*_T1E)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T8;_T7= _T1E;}_T9= _tag_fat("pratt_prover oops -- node is not current!",sizeof(char),42U);_TA= _tag_fat(0U,sizeof(void*),0);_T7(_T9,_TA);_LL0:;}_TB= current_shortest_node;_TC= & q;
+_tag_fat("pratt_prover oops -- node is not current!",sizeof(char),42U);_T8= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T7,_T8);_LL0:;}_T9= current_shortest_node;_TA= & q;
 # 908
-Cyc_PrattProver_relaxation(_TB,_TC,0);_TD= & q;
-current_shortest_node= Cyc_PrattProver_extract_min(_TD);
+Cyc_PrattProver_relaxation(_T9,_TA,0);_TB= & q;
+current_shortest_node= Cyc_PrattProver_extract_min(_TB);
 # 900
 if(current_shortest_node!=0)goto _TL136;else{goto _TL137;}_TL137:
 # 912
  Cyc_PrattProver_set_shortest_dist_from_s(s,g,0);
 # 915
-current_shortest_node= s;_TE= s;{union Cyc_PrattProver_ShortestPathInfo _T1C;_T1C.Current.tag= 3U;
-_T1C.Current.val= 0;_TF= _T1C;}_TE->shortest_path_info= _TF;
+current_shortest_node= s;_TC= s;{union Cyc_PrattProver_ShortestPathInfo _T18;_T18.Current.tag= 3U;
+_T18.Current.val= 0;_TD= _T18;}_TC->shortest_path_info= _TD;
 # 918
-_TL13A: _T10= current_shortest_node;{union Cyc_PrattProver_ShortestPathInfo _T1C=_T10->shortest_path_info;int _T1D;_T11= _T1C.Current;_T12= _T11.tag;if(_T12!=3)goto _TL13C;_T13= _T1C.Current;_T1D= _T13.val;{int d=_T1D;_T14= current_shortest_node;{struct _union_ShortestPathInfo_Shortest*_T1E=& _T14->shortest_path_info.Shortest;_T1E->tag= 2;_T1E->val= d;}goto _LL5;}_TL13C: _T16= Cyc_Warn_impos;{
+_TL13A: _TE= current_shortest_node;{union Cyc_PrattProver_ShortestPathInfo _T18=_TE->shortest_path_info;int _T19;_TF= _T18.Current;_T10= _TF.tag;if(_T10!=3)goto _TL13C;_T11= _T18.Current;_T19= _T11.val;{int d=_T19;_T12= current_shortest_node;{struct _union_ShortestPathInfo_Shortest*_T1A=& _T12->shortest_path_info.Shortest;_T1A->tag= 2;_T1A->val= d;}goto _LL5;}_TL13C: _T13= 
 # 923
-int(*_T1E)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T16;_T15= _T1E;}_T17= _tag_fat("pratt_prover oops -- node is not current!",sizeof(char),42U);_T18= _tag_fat(0U,sizeof(void*),0);_T15(_T17,_T18);_LL5:;}_T19= current_shortest_node;_T1A= & q;
+_tag_fat("pratt_prover oops -- node is not current!",sizeof(char),42U);_T14= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T13,_T14);_LL5:;}_T15= current_shortest_node;_T16= & q;
 # 925
-Cyc_PrattProver_relaxation(_T19,_T1A,1);_T1B= & q;
-current_shortest_node= Cyc_PrattProver_extract_min(_T1B);
+Cyc_PrattProver_relaxation(_T15,_T16,1);_T17= & q;
+current_shortest_node= Cyc_PrattProver_extract_min(_T17);
 # 917
 if(current_shortest_node!=0)goto _TL13A;else{goto _TL13B;}_TL13B:
 # 929
@@ -780,7 +780,7 @@ second= temp;}goto _TL17B;_TL17D: _T4= first;
 # 1101
 return _T4;}}}
 # 1106
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_copy_graphs(struct Cyc_PrattProver_Graph*_gopt){struct Cyc_PrattProver_Graph*_T0;struct Cyc_PrattProver_Graph*_T1;struct Cyc_PrattProver_Graph*_T2;struct Cyc_PrattProver_Graph*_T3;struct Cyc_PrattProver_Graph*_T4;struct Cyc_PrattProver_Graph*_T5;struct Cyc_PrattProver_Node*_T6;struct Cyc_PrattProver_Node*_T7;struct Cyc_PrattProver_Node*_T8;struct Cyc_PrattProver_Node*_T9;void(*_TA)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*);void(*_TB)(struct Cyc_Hashtable_Table*,void*,void*);struct Cyc_PrattProver_Graph*_TC;struct Cyc_Hashtable_Table*_TD;struct Cyc_PrattProver_Node*_TE;void*_TF;struct Cyc_PrattProver_Node*_T10;struct Cyc_PrattProver_Node*_T11;struct Cyc_PrattProver_Graph*_T12;struct Cyc_PrattProver_Graph*_T13;struct Cyc_PrattProver_Node*_T14;struct Cyc_PrattProver_Graph*_T15;struct Cyc_PrattProver_Node*_T16;struct Cyc_PrattProver_Distance*_T17;struct Cyc_PrattProver_Node*_T18;struct Cyc_PrattProver_Graph*_T19;struct Cyc_PrattProver_Node*_T1A;struct Cyc_PrattProver_Distance*_T1B;struct Cyc_PrattProver_Node*_T1C;struct Cyc_PrattProver_Node*_T1D;struct Cyc_PrattProver_Graph*_T1E;struct Cyc_PrattProver_Graph*_T1F;
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_copy_graphs(struct Cyc_PrattProver_Graph*_gopt){struct Cyc_PrattProver_Graph*_T0;struct Cyc_PrattProver_Graph*_T1;struct Cyc_PrattProver_Graph*_T2;struct Cyc_PrattProver_Graph*_T3;struct Cyc_PrattProver_Graph*_T4;struct Cyc_PrattProver_Graph*_T5;struct Cyc_PrattProver_Node*_T6;struct Cyc_PrattProver_Node*_T7;struct Cyc_PrattProver_Node*_T8;struct Cyc_PrattProver_Node*_T9;struct Cyc_PrattProver_Graph*_TA;struct Cyc_Hashtable_Table*_TB;struct Cyc_PrattProver_Node*_TC;void*_TD;struct Cyc_PrattProver_Node*_TE;void*_TF;struct Cyc_PrattProver_Node*_T10;struct Cyc_PrattProver_Graph*_T11;struct Cyc_PrattProver_Graph*_T12;struct Cyc_PrattProver_Node*_T13;struct Cyc_PrattProver_Graph*_T14;struct Cyc_PrattProver_Node*_T15;struct Cyc_PrattProver_Distance*_T16;struct Cyc_PrattProver_Node*_T17;struct Cyc_PrattProver_Graph*_T18;struct Cyc_PrattProver_Node*_T19;struct Cyc_PrattProver_Distance*_T1A;struct Cyc_PrattProver_Node*_T1B;struct Cyc_PrattProver_Node*_T1C;struct Cyc_PrattProver_Graph*_T1D;struct Cyc_PrattProver_Graph*_T1E;
 struct Cyc_PrattProver_Graph*res=0;
 struct Cyc_PrattProver_Graph*gopt=_gopt;
 _TL181: if(gopt!=0)goto _TL17F;else{goto _TL180;}
@@ -788,51 +788,51 @@ _TL17F: Cyc_PrattProver_graphs_copied= Cyc_PrattProver_graphs_copied + 1;{
 struct Cyc_PrattProver_Graph*g=gopt;
 # 1113
 struct Cyc_PrattProver_Graph*newg;newg= _cycalloc(sizeof(struct Cyc_PrattProver_Graph));_T0= newg;
-_T0->next= res;_T1= newg;_T1->rows= 0;_T2= newg;({__typeof__(Cyc_PrattProver_empty_map(17U))_T20=Cyc_PrattProver_empty_map(17U);_T2->map= _T20;});_T3= newg;_T4= g;_T3->changed= _T4->changed;
+_T0->next= res;_T1= newg;_T1->rows= 0;_T2= newg;({__typeof__(Cyc_PrattProver_empty_map(17U))_T1F=Cyc_PrattProver_empty_map(17U);_T2->map= _T1F;});_T3= newg;_T4= g;_T3->changed= _T4->changed;
 res= newg;{
 # 1117
 struct Cyc_PrattProver_Node*newrs=0;_T5= g;{
 struct Cyc_PrattProver_Node*rs=_T5->rows;_TL185: if(rs!=0)goto _TL183;else{goto _TL184;}
-_TL183:{struct Cyc_PrattProver_Node*_T20=_cycalloc(sizeof(struct Cyc_PrattProver_Node));_T20->next= newrs;_T7= rs;_T20->rep= _T7->rep;_T8= rs;_T20->broken_as_signed= _T8->broken_as_signed;_T9= rs;_T20->broken_as_unsigned= _T9->broken_as_unsigned;_T20->unsigned_distances= 0;_T20->signed_distances= 0;_T20->signeddistFromS= 0;
-_T20->unsigneddistFromS= 0;_T20->shortest_path_info= Cyc_PrattProver_infinity;_T6= (struct Cyc_PrattProver_Node*)_T20;}
+_TL183:{struct Cyc_PrattProver_Node*_T1F=_cycalloc(sizeof(struct Cyc_PrattProver_Node));_T1F->next= newrs;_T7= rs;_T1F->rep= _T7->rep;_T8= rs;_T1F->broken_as_signed= _T8->broken_as_signed;_T9= rs;_T1F->broken_as_unsigned= _T9->broken_as_unsigned;_T1F->unsigned_distances= 0;_T1F->signed_distances= 0;_T1F->signeddistFromS= 0;
+_T1F->unsigneddistFromS= 0;_T1F->shortest_path_info= Cyc_PrattProver_infinity;_T6= (struct Cyc_PrattProver_Node*)_T1F;}
 # 1119
-newrs= _T6;_TB= Cyc_Hashtable_insert;{
+newrs= _T6;_TA= newg;_TB= _TA->map;_TC= rs;_TD= _TC->rep;_TE= newrs;_TF= (void*)_TE;
 # 1121
-void(*_T20)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*)=(void(*)(struct Cyc_Hashtable_Table*,void*,struct Cyc_PrattProver_Node*))_TB;_TA= _T20;}_TC= newg;_TD= _TC->map;_TE= rs;_TF= _TE->rep;_T10= newrs;_TA(_TD,_TF,_T10);_T11= rs;
+Cyc_Hashtable_insert(_TB,_TD,_TF);_T10= rs;
 # 1118
-rs= _T11->next;goto _TL185;_TL184:;}
+rs= _T10->next;goto _TL185;_TL184:;}
 # 1123
-newrs= Cyc_PrattProver_revnodes(newrs);_T12= newg;
-_T12->rows= newrs;_T13= g;{
+newrs= Cyc_PrattProver_revnodes(newrs);_T11= newg;
+_T11->rows= newrs;_T12= g;{
 # 1126
-struct Cyc_PrattProver_Node*rs=_T13->rows;_TL189: if(rs!=0)goto _TL187;else{goto _TL188;}
-_TL187: _T14= _check_null(newrs);_T15= newg;_T16= rs;_T17= _T16->unsigned_distances;({__typeof__(Cyc_PrattProver_copy_distances(_T15,_T17))_T20=Cyc_PrattProver_copy_distances(_T15,_T17);_T14->unsigned_distances= _T20;});_T18= newrs;_T19= newg;_T1A= rs;_T1B= _T1A->signed_distances;
-({__typeof__(Cyc_PrattProver_copy_distances(_T19,_T1B))_T20=Cyc_PrattProver_copy_distances(_T19,_T1B);_T18->signed_distances= _T20;});_T1C= rs;
+struct Cyc_PrattProver_Node*rs=_T12->rows;_TL189: if(rs!=0)goto _TL187;else{goto _TL188;}
+_TL187: _T13= _check_null(newrs);_T14= newg;_T15= rs;_T16= _T15->unsigned_distances;({__typeof__(Cyc_PrattProver_copy_distances(_T14,_T16))_T1F=Cyc_PrattProver_copy_distances(_T14,_T16);_T13->unsigned_distances= _T1F;});_T17= newrs;_T18= newg;_T19= rs;_T1A= _T19->signed_distances;
+({__typeof__(Cyc_PrattProver_copy_distances(_T18,_T1A))_T1F=Cyc_PrattProver_copy_distances(_T18,_T1A);_T17->signed_distances= _T1F;});_T1B= rs;
 # 1126
-rs= _T1C->next;_T1D= newrs;newrs= _T1D->next;goto _TL189;_TL188:;}}}_T1E= gopt;
+rs= _T1B->next;_T1C= newrs;newrs= _T1C->next;goto _TL189;_TL188:;}}}_T1D= gopt;
 # 1109
-gopt= _T1E->next;goto _TL181;_TL180: _T1F= res;
+gopt= _T1D->next;goto _TL181;_TL180: _T1E= res;
 # 1131
-return _T1F;}
+return _T1E;}
 # 1135
 static long Cyc_PrattProver_graphs_change=0;
 # 1140
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_app_graphs(void(*f)(void*,struct Cyc_PrattProver_Graph*),void*e,struct Cyc_PrattProver_Graph*gs){struct _handler_cons*_T0;int _T1;void*_T2;struct Cyc_PrattProver_Inconsistent_exn_struct*_T3;char*_T4;char*_T5;struct Cyc_PrattProver_Graph*_T6;struct Cyc_PrattProver_Graph*_T7;struct Cyc_PrattProver_Graph*_T8;struct Cyc_PrattProver_Graph*_T9;struct Cyc_PrattProver_Graph*_TA;
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_app_graphs(const struct _CycFn*f,void*e,struct Cyc_PrattProver_Graph*gs){struct _handler_cons*_T0;int _T1;void(*_T2)(void);void(*_T3)(const struct _CycFn*self,void*,void*);void*_T4;struct Cyc_PrattProver_Graph*_T5;void*_T6;void*_T7;struct Cyc_PrattProver_Inconsistent_exn_struct*_T8;char*_T9;char*_TA;struct Cyc_PrattProver_Graph*_TB;struct Cyc_PrattProver_Graph*_TC;struct Cyc_PrattProver_Graph*_TD;struct Cyc_PrattProver_Graph*_TE;struct Cyc_PrattProver_Graph*_TF;
 struct Cyc_PrattProver_Graph*prev=0;{
 struct Cyc_PrattProver_Graph*g=gs;_TL18D: if(g!=0)goto _TL18B;else{goto _TL18C;}
-_TL18B:{struct _handler_cons _TB;_T0= & _TB;_push_handler(_T0);{int _TC=0;_T1= setjmp(_TB.handler);if(!_T1)goto _TL18E;_TC= 1;goto _TL18F;_TL18E: _TL18F: if(_TC)goto _TL190;else{goto _TL192;}_TL192:
- f(e,g);
-prev= g;_pop_handler();goto _TL191;_TL190: _T2= Cyc_Core_get_exn_thrown();{void*_TD=(void*)_T2;void*_TE;_T3= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_TD;_T4= _T3->tag;_T5= Cyc_PrattProver_Inconsistent;if(_T4!=_T5)goto _TL193;
+_TL18B:{struct _handler_cons _T10;_T0= & _T10;_push_handler(_T0);{int _T11=0;_T1= setjmp(_T10.handler);if(!_T1)goto _TL18E;_T11= 1;goto _TL18F;_TL18E: _TL18F: if(_T11)goto _TL190;else{goto _TL192;}_TL192:{const struct _CycFn*_T12=f;_T2= _T12->call;_T3= (void(*)(const struct _CycFn*self,void*,void*))_T2;_T4= e;_T5= g;_T6= (void*)_T5;_T3(_T12,_T4,_T6);}
+# 1145
+prev= g;_pop_handler();goto _TL191;_TL190: _T7= Cyc_Core_get_exn_thrown();{void*_T12=(void*)_T7;void*_T13;_T8= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T12;_T9= _T8->tag;_TA= Cyc_PrattProver_Inconsistent;if(_T9!=_TA)goto _TL193;
 # 1148
 Cyc_PrattProver_graphs_change= 1;
-if(prev!=0)goto _TL195;_T6= g;
-gs= _T6->next;goto _TL196;
+if(prev!=0)goto _TL195;_TB= g;
+gs= _TB->next;goto _TL196;
 # 1152
-_TL195: _T7= prev;_T8= g;_T7->next= _T8->next;_TL196: goto _LL0;_TL193: _TE= _TD;{void*exn=_TE;_rethrow(exn);}_LL0:;}_TL191:;}}_T9= g;
+_TL195: _TC= prev;_TD= g;_TC->next= _TD->next;_TL196: goto _LL0;_TL193: _T13= _T12;{void*exn=_T13;_rethrow(exn);}_LL0:;}_TL191:;}}_TE= g;
 # 1142
-g= _T9->next;goto _TL18D;_TL18C:;}_TA= gs;
+g= _TE->next;goto _TL18D;_TL18C:;}_TF= gs;
 # 1157
-return _TA;}
+return _TF;}
 # 1160
 static long Cyc_PrattProver_is_relation(enum Cyc_Absyn_Primop p){enum Cyc_Absyn_Primop _T0;int _T1;_T0= p;_T1= (int)_T0;switch(_T1){case Cyc_Absyn_Gt: goto _LL4;case Cyc_Absyn_Lt: _LL4: goto _LL6;case Cyc_Absyn_Gte: _LL6: goto _LL8;case Cyc_Absyn_Lte: _LL8: goto _LLA;case Cyc_Absyn_UGt: _LLA: goto _LLC;case Cyc_Absyn_ULt: _LLC: goto _LLE;case Cyc_Absyn_UGte: _LLE: goto _LL10;case Cyc_Absyn_ULte: _LL10:
 # 1170
@@ -840,7 +840,7 @@ static long Cyc_PrattProver_is_relation(enum Cyc_Absyn_Primop p){enum Cyc_Absyn_
 # 1172
  return 0;};}
 # 1176
-static unsigned Cyc_PrattProver_eval_binop(enum Cyc_Absyn_Primop p,unsigned c1,unsigned c2){enum Cyc_Absyn_Primop _T0;int _T1;unsigned _T2;unsigned _T3;unsigned _T4;unsigned _T5;unsigned _T6;unsigned _T7;int _T8;unsigned _T9;int _TA;int _TB;unsigned _TC;unsigned _TD;int _TE;unsigned _TF;int _T10;int _T11;unsigned _T12;int _T13;unsigned _T14;int _T15;unsigned _T16;unsigned _T17;unsigned _T18;unsigned _T19;unsigned _T1A;unsigned _T1B;int(*_T1C)(struct _fat_ptr,struct _fat_ptr);void*(*_T1D)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T1E;struct Cyc_String_pa_PrintArg_struct _T1F;struct _fat_ptr _T20;struct _fat_ptr _T21;struct _fat_ptr _T22;_T0= p;_T1= (int)_T0;switch(_T1){case Cyc_Absyn_Plus: _T2= c1 + c2;
+static unsigned Cyc_PrattProver_eval_binop(enum Cyc_Absyn_Primop p,unsigned c1,unsigned c2){enum Cyc_Absyn_Primop _T0;int _T1;unsigned _T2;unsigned _T3;unsigned _T4;unsigned _T5;unsigned _T6;unsigned _T7;int _T8;unsigned _T9;int _TA;int _TB;unsigned _TC;unsigned _TD;int _TE;unsigned _TF;int _T10;int _T11;unsigned _T12;int _T13;unsigned _T14;int _T15;unsigned _T16;unsigned _T17;unsigned _T18;unsigned _T19;unsigned _T1A;unsigned _T1B;struct _fat_ptr _T1C;struct Cyc_String_pa_PrintArg_struct _T1D;struct _fat_ptr _T1E;struct _fat_ptr _T1F;struct _fat_ptr _T20;_T0= p;_T1= (int)_T0;switch(_T1){case Cyc_Absyn_Plus: _T2= c1 + c2;
 # 1182
 return _T2;case Cyc_Absyn_Times: _T3= c1 * c2;
 # 1184
@@ -868,13 +868,13 @@ return _T19;case Cyc_Absyn_Bitlshift: _T1A= c1 << c2;
 # 1206
 return _T1A;case Cyc_Absyn_Bitlrshift: _T1B= c1 >> c2;
 # 1208
-return _T1B;default: _T1D= Cyc_Warn_impos;{
+return _T1B;default:{struct Cyc_String_pa_PrintArg_struct _T21;_T21.tag= 0;
 # 1210
-int(*_T23)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T1D;_T1C= _T23;}{struct Cyc_String_pa_PrintArg_struct _T23;_T23.tag= 0;({__typeof__(Cyc_Absynpp_prim2string(p))_T24=Cyc_Absynpp_prim2string(p);_T23.f1= _T24;});_T1F= _T23;}{struct Cyc_String_pa_PrintArg_struct _T23=_T1F;void*_T24[1];_T24[0]= & _T23;_T20= _tag_fat("Invalid binop %s during constant evaluation",sizeof(char),44U);_T21= _tag_fat(_T24,sizeof(void*),1);_T1E= Cyc_aprintf(_T20,_T21);}_T22= _tag_fat(0U,sizeof(void*),0);_T1C(_T1E,_T22);}
+({__typeof__(Cyc_Absynpp_prim2string(p))_T22=Cyc_Absynpp_prim2string(p);_T21.f1= _T22;});_T1D= _T21;}{struct Cyc_String_pa_PrintArg_struct _T21=_T1D;void*_T22[1];_T22[0]= & _T21;_T1E= _tag_fat("Invalid binop %s during constant evaluation",sizeof(char),44U);_T1F= _tag_fat(_T22,sizeof(void*),1);_T1C= Cyc_aprintf(_T1E,_T1F);}_T20= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T1C,_T20);}
 # 1212
 return 0U;}
 # 1215
-static unsigned Cyc_PrattProver_eval_unop(enum Cyc_Absyn_Primop p,unsigned c){enum Cyc_Absyn_Primop _T0;int _T1;unsigned _T2;int _T3;int _T4;unsigned _T5;unsigned _T6;unsigned _T7;unsigned _T8;int(*_T9)(struct _fat_ptr,struct _fat_ptr);void*(*_TA)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TB;struct Cyc_String_pa_PrintArg_struct _TC;struct _fat_ptr _TD;struct _fat_ptr _TE;struct _fat_ptr _TF;_T0= p;_T1= (int)_T0;switch(_T1){case Cyc_Absyn_Not: _T2= c;_T3= (int)_T2;_T4= !_T3;_T5= (unsigned)_T4;
+static unsigned Cyc_PrattProver_eval_unop(enum Cyc_Absyn_Primop p,unsigned c){enum Cyc_Absyn_Primop _T0;int _T1;unsigned _T2;int _T3;int _T4;unsigned _T5;unsigned _T6;unsigned _T7;unsigned _T8;struct _fat_ptr _T9;struct Cyc_String_pa_PrintArg_struct _TA;struct _fat_ptr _TB;struct _fat_ptr _TC;struct _fat_ptr _TD;_T0= p;_T1= (int)_T0;switch(_T1){case Cyc_Absyn_Not: _T2= c;_T3= (int)_T2;_T4= !_T3;_T5= (unsigned)_T4;
 # 1218
 return _T5;case Cyc_Absyn_Bitnot: _T6= ~ c;
 # 1220
@@ -882,9 +882,9 @@ return _T6;case Cyc_Absyn_Plus: _T7= c;
 # 1222
 return _T7;case Cyc_Absyn_Minus: _T8= - c;
 # 1224
-return _T8;default: _TA= Cyc_Warn_impos;{
+return _T8;default:{struct Cyc_String_pa_PrintArg_struct _TE;_TE.tag= 0;
 # 1226
-int(*_T10)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TA;_T9= _T10;}{struct Cyc_String_pa_PrintArg_struct _T10;_T10.tag= 0;({__typeof__(Cyc_Absynpp_prim2string(p))_T11=Cyc_Absynpp_prim2string(p);_T10.f1= _T11;});_TC= _T10;}{struct Cyc_String_pa_PrintArg_struct _T10=_TC;void*_T11[1];_T11[0]= & _T10;_TD= _tag_fat("Invalid unop %s during constant evaluation",sizeof(char),43U);_TE= _tag_fat(_T11,sizeof(void*),1);_TB= Cyc_aprintf(_TD,_TE);}_TF= _tag_fat(0U,sizeof(void*),0);_T9(_TB,_TF);}
+({__typeof__(Cyc_Absynpp_prim2string(p))_TF=Cyc_Absynpp_prim2string(p);_TE.f1= _TF;});_TA= _TE;}{struct Cyc_String_pa_PrintArg_struct _TE=_TA;void*_TF[1];_TF[0]= & _TE;_TB= _tag_fat("Invalid unop %s during constant evaluation",sizeof(char),43U);_TC= _tag_fat(_TF,sizeof(void*),1);_T9= Cyc_aprintf(_TB,_TC);}_TD= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T9,_TD);}
 # 1228
 return 0U;}struct _tuple18{long f0;unsigned f1;};
 # 1231
@@ -1038,9 +1038,9 @@ return 1;_TL1EB:
 # 1421
 t2= s;goto loop;}default:
 # 1424
- return 0;};}}
+ return 0;};}}extern int Cyc_AssnDef_termcmp(void*,void*);void* __attribute__((weak )) Cyc_AssnDef_termcmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_AssnDef_termcmp(a0,a1));}const struct _CycFn Cyc_AssnDef_termcmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_AssnDef_termcmp__entry,(void(*)(void))Cyc_AssnDef_termcmp};
 # 1428
-static long Cyc_PrattProver_occurs(void*t1,void*t2){int(*_T0)(void*,void*);void*_T1;void*_T2;struct Cyc_Set_Set**_T3;long _T4;_T0= Cyc_AssnDef_termcmp;{
+static long Cyc_PrattProver_occurs(void*t1,void*t2){const struct _CycFn*_T0;void*_T1;void*_T2;struct Cyc_Set_Set**_T3;long _T4;_T0= & Cyc_AssnDef_termcmp__fn;{
 struct Cyc_Set_Set*seen=Cyc_Set_empty(_T0);_T1= t1;_T2= t2;_T3= & seen;_T4= 
 Cyc_PrattProver_occurs_i(_T1,_T2,_T3);return _T4;}}
 # 1433
@@ -1098,9 +1098,9 @@ void*t2=Cyc_AssnDef_subst_table(eq,t);
 if(t==t2)goto _TL20D;
 Cyc_PrattProver_add_eq(g,t,t2);goto _TL20E;_TL20D: _TL20E:;}_T21= rs2;
 # 1501
-rs2= _T21->next;goto _TL20C;_TL20B:;}}}
+rs2= _T21->next;goto _TL20C;_TL20B:;}}}static void Cyc_PrattProver_subst_close_graph(long,struct Cyc_PrattProver_Graph*);static void Cyc_PrattProver_subst_close_graph__entry(const struct _CycFn*self,void*a0,void*a1){Cyc_PrattProver_subst_close_graph((long)((long)a0),(struct Cyc_PrattProver_Graph*)a1);}static const struct _CycFn Cyc_PrattProver_subst_close_graph__fn={(void(*)(void))Cyc_PrattProver_subst_close_graph__entry,(void(*)(void))Cyc_PrattProver_subst_close_graph};
 # 1510
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_subst_close_graphs(struct Cyc_PrattProver_Graph*gs){struct Cyc_PrattProver_Graph*(*_T0)(void(*)(long,struct Cyc_PrattProver_Graph*),long,struct Cyc_PrattProver_Graph*);struct Cyc_PrattProver_Graph*_T1;struct Cyc_PrattProver_Graph*_T2;{struct Cyc_PrattProver_Graph*(*_T3)(void(*)(long,struct Cyc_PrattProver_Graph*),long,struct Cyc_PrattProver_Graph*)=(struct Cyc_PrattProver_Graph*(*)(void(*)(long,struct Cyc_PrattProver_Graph*),long,struct Cyc_PrattProver_Graph*))Cyc_PrattProver_app_graphs;_T0= _T3;}_T1= gs;_T2= _T0(Cyc_PrattProver_subst_close_graph,0,_T1);return _T2;}
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_subst_close_graphs(struct Cyc_PrattProver_Graph*gs){const struct _CycFn*_T0;long _T1;void*_T2;struct Cyc_PrattProver_Graph*_T3;struct Cyc_PrattProver_Graph*_T4;_T0= & Cyc_PrattProver_subst_close_graph__fn;_T1= (long)0;_T2= (void*)_T1;_T3= gs;_T4= Cyc_PrattProver_app_graphs(_T0,_T2,_T3);return _T4;}
 # 1512
 static long Cyc_PrattProver_address_disjoint(struct Cyc_PrattProver_Graph*,void*,void*);
 # 1515
@@ -1219,9 +1219,9 @@ ts= _T53->next;goto _TL25E;_TL25D:;}
 # 1683
 Found3: goto _LL0;}default: _LLB: goto _LL0;}_LL0:;}_T54= rs;
 # 1612
-rs= _T54->next;goto _TL23D;_TL23C:;}}
+rs= _T54->next;goto _TL23D;_TL23C:;}}static void Cyc_PrattProver_reduce_terms(int,struct Cyc_PrattProver_Graph*);static void Cyc_PrattProver_reduce_terms__entry(const struct _CycFn*self,void*a0,void*a1){Cyc_PrattProver_reduce_terms((int)((long)a0),(struct Cyc_PrattProver_Graph*)a1);}static const struct _CycFn Cyc_PrattProver_reduce_terms__fn={(void(*)(void))Cyc_PrattProver_reduce_terms__entry,(void(*)(void))Cyc_PrattProver_reduce_terms};
 # 1691
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_reduce_close_graphs(struct Cyc_PrattProver_Graph*gs){struct Cyc_PrattProver_Graph*(*_T0)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*);struct Cyc_PrattProver_Graph*_T1;struct Cyc_PrattProver_Graph*_T2;{struct Cyc_PrattProver_Graph*(*_T3)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*)=(struct Cyc_PrattProver_Graph*(*)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*))Cyc_PrattProver_app_graphs;_T0= _T3;}_T1= gs;_T2= _T0(Cyc_PrattProver_reduce_terms,0,_T1);return _T2;}struct _tuple19{long f0;void*f1;int f2;};
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_reduce_close_graphs(struct Cyc_PrattProver_Graph*gs){const struct _CycFn*_T0;long _T1;void*_T2;struct Cyc_PrattProver_Graph*_T3;struct Cyc_PrattProver_Graph*_T4;_T0= & Cyc_PrattProver_reduce_terms__fn;_T1= (long)0;_T2= (void*)_T1;_T3= gs;_T4= Cyc_PrattProver_app_graphs(_T0,_T2,_T3);return _T4;}struct _tuple19{long f0;void*f1;int f2;};
 # 1695
 static struct _tuple19 Cyc_PrattProver_break_term(struct Cyc_PrattProver_Graph*g,void*t,long is_signed){void*_T0;int*_T1;int _T2;void*_T3;struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T4;enum Cyc_Absyn_Primop _T5;void*_T6;struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T7;void*_T8;int*_T9;int _TA;void*_TB;void*_TC;void*_TD;unsigned _TE;int _TF;long _T10;struct Cyc_PrattProver_Node*_T11;struct Cyc_PrattProver_Graph*_T12;void*_T13;struct Cyc_PrattProver_Node*_T14;int*_T15;int _T16;unsigned _T17;int _T18;struct _tuple19 _T19;unsigned _T1A;struct Cyc_PrattProver_Node*_T1B;struct Cyc_PrattProver_Graph*_T1C;void*_T1D;struct Cyc_PrattProver_Node*_T1E;int*_T1F;int _T20;struct _tuple19 _T21;unsigned _T22;long _T23;struct Cyc_PrattProver_Graph*_T24;void*_T25;struct Cyc_PrattProver_Node*_T26;struct Cyc_PrattProver_Node*_T27;int*_T28;int _T29;unsigned _T2A;int _T2B;unsigned _T2C;unsigned _T2D;int _T2E;struct _tuple19 _T2F;unsigned _T30;struct Cyc_PrattProver_Graph*_T31;void*_T32;struct Cyc_PrattProver_Node*_T33;struct Cyc_PrattProver_Node*_T34;int*_T35;int _T36;unsigned _T37;int _T38;struct _tuple19 _T39;unsigned _T3A;struct _tuple19 _T3B;{unsigned _T3C;void*_T3D;_T0= t;_T1= (int*)_T0;_T2= *_T1;if(_T2!=4)goto _TL263;_T3= t;_T4= (struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T3;_T5= _T4->f1;if(_T5!=Cyc_Absyn_Plus)goto _TL265;_T6= t;_T7= (struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_T6;_T8= _T7->f3;_T9= (int*)_T8;_TA= *_T9;if(_TA!=0)goto _TL267;_TB= t;{struct Cyc_AssnDef_Binop_AssnDef_Term_struct*_T3E=(struct Cyc_AssnDef_Binop_AssnDef_Term_struct*)_TB;_TC= _T3E->f2;_T3D= (void*)_TC;_TD= _T3E->f3;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T3F=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_TD;_T3C= _T3F->f1;}}{void*t1=_T3D;unsigned c2=_T3C;_TE= c2;_TF= (int)_TE;
 # 1698
@@ -1277,10 +1277,10 @@ _T32->broken_as_signed= 1;_T33= rs;
 _T33->broken_as_unsigned= 1;_T34= g;_T35= t1;_T36= c1 - c2;_T37= 
 Cyc_AssnDef_uint(_T36);Cyc_PrattProver_add_eq(_T34,_T35,_T37);goto _LL9;}_TL28F: goto _LLC;_TL28D: goto _LLC;_TL28B: _LLC: goto _LL9;_LL9:;}goto _TL28A;_TL289: _TL28A:;}}_T38= rs;
 # 1740
-rs= _T38->next;goto _TL27A;_TL279:;}}
+rs= _T38->next;goto _TL27A;_TL279:;}}static void Cyc_PrattProver_break_term_in_graph(int,struct Cyc_PrattProver_Graph*);static void Cyc_PrattProver_break_term_in_graph__entry(const struct _CycFn*self,void*a0,void*a1){Cyc_PrattProver_break_term_in_graph((int)((long)a0),(struct Cyc_PrattProver_Graph*)a1);}static const struct _CycFn Cyc_PrattProver_break_term_in_graph__fn={(void(*)(void))Cyc_PrattProver_break_term_in_graph__entry,(void(*)(void))Cyc_PrattProver_break_term_in_graph};
 # 1779
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_break_term_in_graphs(struct Cyc_PrattProver_Graph*gs){struct Cyc_PrattProver_Graph*(*_T0)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*);struct Cyc_PrattProver_Graph*_T1;struct Cyc_PrattProver_Graph*_T2;{
-struct Cyc_PrattProver_Graph*(*_T3)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*)=(struct Cyc_PrattProver_Graph*(*)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*))Cyc_PrattProver_app_graphs;_T0= _T3;}_T1= gs;_T2= _T0(Cyc_PrattProver_break_term_in_graph,0,_T1);return _T2;}
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_break_term_in_graphs(struct Cyc_PrattProver_Graph*gs){const struct _CycFn*_T0;long _T1;void*_T2;struct Cyc_PrattProver_Graph*_T3;struct Cyc_PrattProver_Graph*_T4;_T0= & Cyc_PrattProver_break_term_in_graph__fn;_T1= (long)0;_T2= (void*)_T1;_T3= gs;_T4= 
+Cyc_PrattProver_app_graphs(_T0,_T2,_T3);return _T4;}
 # 1787
 static int Cyc_PrattProver_range_of_term(struct Cyc_PrattProver_Graph*g,struct Cyc_PrattProver_Node*t){struct Cyc_PrattProver_Graph*_T0;void*_T1;int*_T2;int _T3;int _T4;int _T5;int*_T6;int _T7;int*_T8;int _T9;int*_TA;int _TB;int _TC;_T0= g;_T1= 
 Cyc_AssnDef_zero();{struct Cyc_PrattProver_Node*zero_node=Cyc_PrattProver_term2node(_T0,_T1);
@@ -1324,14 +1324,14 @@ sds= _T1A->next;goto _TL2A8;_TL2A7:;}goto _TL29E;_TL29D: _TL29E: _T1B= rs;
 # 1819
 rs= _T1B->next;goto _TL29C;_TL29B:;}
 # 1836
-return;}
+return;}static void Cyc_PrattProver_associate_ud_sd_in_graph(int,struct Cyc_PrattProver_Graph*);static void Cyc_PrattProver_associate_ud_sd_in_graph__entry(const struct _CycFn*self,void*a0,void*a1){Cyc_PrattProver_associate_ud_sd_in_graph((int)((long)a0),(struct Cyc_PrattProver_Graph*)a1);}static const struct _CycFn Cyc_PrattProver_associate_ud_sd_in_graph__fn={(void(*)(void))Cyc_PrattProver_associate_ud_sd_in_graph__entry,(void(*)(void))Cyc_PrattProver_associate_ud_sd_in_graph};
 # 1839
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_associate_ud_sd_in_graphs(struct Cyc_PrattProver_Graph*gs){struct Cyc_PrattProver_Graph*(*_T0)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*);struct Cyc_PrattProver_Graph*_T1;struct Cyc_PrattProver_Graph*_T2;{
-struct Cyc_PrattProver_Graph*(*_T3)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*)=(struct Cyc_PrattProver_Graph*(*)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*))Cyc_PrattProver_app_graphs;_T0= _T3;}_T1= gs;_T2= _T0(Cyc_PrattProver_associate_ud_sd_in_graph,0,_T1);return _T2;}
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_associate_ud_sd_in_graphs(struct Cyc_PrattProver_Graph*gs){const struct _CycFn*_T0;long _T1;void*_T2;struct Cyc_PrattProver_Graph*_T3;struct Cyc_PrattProver_Graph*_T4;_T0= & Cyc_PrattProver_associate_ud_sd_in_graph__fn;_T1= (long)0;_T2= (void*)_T1;_T3= gs;_T4= 
+Cyc_PrattProver_app_graphs(_T0,_T2,_T3);return _T4;}
 # 1846
-static void Cyc_PrattProver_add_constraint(struct Cyc_PrattProver_Graph*g,void*t1,enum Cyc_AssnDef_Primreln p,void*t2){struct _tuple15 _T0;void*_T1;int*_T2;int _T3;void*_T4;int*_T5;int _T6;void*_T7;void*_T8;enum Cyc_AssnDef_Primreln _T9;int _TA;unsigned _TB;int _TC;unsigned _TD;int _TE;unsigned _TF;int _T10;unsigned _T11;int _T12;int(*_T13)(struct _fat_ptr,struct _fat_ptr);void*(*_T14)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T15;struct _fat_ptr _T16;struct Cyc_PrattProver_Inconsistent_exn_struct*_T17;struct Cyc_PrattProver_Inconsistent_exn_struct*_T18;void*_T19;enum Cyc_AssnDef_Primreln _T1A;int _T1B;struct Cyc_PrattProver_Inconsistent_exn_struct*_T1C;struct Cyc_PrattProver_Inconsistent_exn_struct*_T1D;struct Cyc_PrattProver_Graph*_T1E;void*_T1F;void*_T20;int _T21;struct Cyc_PrattProver_Graph*_T22;void*_T23;void*_T24;unsigned _T25;int _T26;int _T27;struct Cyc_PrattProver_Inconsistent_exn_struct*_T28;struct Cyc_PrattProver_Inconsistent_exn_struct*_T29;unsigned _T2A;int _T2B;unsigned _T2C;struct Cyc_PrattProver_Graph*_T2D;void*_T2E;void*_T2F;unsigned _T30;int _T31;int _T32;int(*_T33)(struct _fat_ptr,struct _fat_ptr);void*(*_T34)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T35;struct _fat_ptr _T36;void*_T37;int*_T38;int _T39;void*_T3A;enum Cyc_AssnDef_Primreln _T3B;int _T3C;struct Cyc_PrattProver_Inconsistent_exn_struct*_T3D;struct Cyc_PrattProver_Inconsistent_exn_struct*_T3E;struct Cyc_PrattProver_Graph*_T3F;void*_T40;void*_T41;unsigned _T42;int _T43;unsigned _T44;int _T45;unsigned _T46;struct Cyc_PrattProver_Inconsistent_exn_struct*_T47;struct Cyc_PrattProver_Inconsistent_exn_struct*_T48;struct Cyc_PrattProver_Graph*_T49;void*_T4A;void*_T4B;unsigned _T4C;int _T4D;int(*_T4E)(struct _fat_ptr,struct _fat_ptr);void*(*_T4F)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T50;struct _fat_ptr _T51;enum Cyc_AssnDef_Primreln _T52;int _T53;int(*_T54)(struct _fat_ptr,struct _fat_ptr);void*(*_T55)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T56;struct _fat_ptr _T57;
-Cyc_PrattProver_constraints_added= Cyc_PrattProver_constraints_added + 1;{struct _tuple15 _T58;
-_T58.f0= t1;_T58.f1= t2;_T0= _T58;}{struct _tuple15 _T58=_T0;unsigned _T59;unsigned _T5A;_T1= _T58.f0;_T2= (int*)_T1;_T3= *_T2;if(_T3!=0)goto _TL2AB;_T4= _T58.f1;_T5= (int*)_T4;_T6= *_T5;if(_T6!=0)goto _TL2AD;_T7= _T58.f0;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T5B=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T7;_T5A= _T5B->f1;}_T8= _T58.f1;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T5B=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T8;_T59= _T5B->f1;}{unsigned c1=_T5A;unsigned c2=_T59;_T9= p;_TA= (int)_T9;switch(_TA){case Cyc_AssnDef_ULt:
+static void Cyc_PrattProver_add_constraint(struct Cyc_PrattProver_Graph*g,void*t1,enum Cyc_AssnDef_Primreln p,void*t2){struct _tuple15 _T0;void*_T1;int*_T2;int _T3;void*_T4;int*_T5;int _T6;void*_T7;void*_T8;enum Cyc_AssnDef_Primreln _T9;int _TA;unsigned _TB;int _TC;unsigned _TD;int _TE;unsigned _TF;int _T10;unsigned _T11;int _T12;struct _fat_ptr _T13;struct _fat_ptr _T14;struct Cyc_PrattProver_Inconsistent_exn_struct*_T15;struct Cyc_PrattProver_Inconsistent_exn_struct*_T16;void*_T17;enum Cyc_AssnDef_Primreln _T18;int _T19;struct Cyc_PrattProver_Inconsistent_exn_struct*_T1A;struct Cyc_PrattProver_Inconsistent_exn_struct*_T1B;struct Cyc_PrattProver_Graph*_T1C;void*_T1D;void*_T1E;int _T1F;struct Cyc_PrattProver_Graph*_T20;void*_T21;void*_T22;unsigned _T23;int _T24;int _T25;struct Cyc_PrattProver_Inconsistent_exn_struct*_T26;struct Cyc_PrattProver_Inconsistent_exn_struct*_T27;unsigned _T28;int _T29;unsigned _T2A;struct Cyc_PrattProver_Graph*_T2B;void*_T2C;void*_T2D;unsigned _T2E;int _T2F;int _T30;struct _fat_ptr _T31;struct _fat_ptr _T32;void*_T33;int*_T34;int _T35;void*_T36;enum Cyc_AssnDef_Primreln _T37;int _T38;struct Cyc_PrattProver_Inconsistent_exn_struct*_T39;struct Cyc_PrattProver_Inconsistent_exn_struct*_T3A;struct Cyc_PrattProver_Graph*_T3B;void*_T3C;void*_T3D;unsigned _T3E;int _T3F;unsigned _T40;int _T41;unsigned _T42;struct Cyc_PrattProver_Inconsistent_exn_struct*_T43;struct Cyc_PrattProver_Inconsistent_exn_struct*_T44;struct Cyc_PrattProver_Graph*_T45;void*_T46;void*_T47;unsigned _T48;int _T49;struct _fat_ptr _T4A;struct _fat_ptr _T4B;enum Cyc_AssnDef_Primreln _T4C;int _T4D;struct _fat_ptr _T4E;struct _fat_ptr _T4F;
+Cyc_PrattProver_constraints_added= Cyc_PrattProver_constraints_added + 1;{struct _tuple15 _T50;
+_T50.f0= t1;_T50.f1= t2;_T0= _T50;}{struct _tuple15 _T50=_T0;unsigned _T51;unsigned _T52;_T1= _T50.f0;_T2= (int*)_T1;_T3= *_T2;if(_T3!=0)goto _TL2AB;_T4= _T50.f1;_T5= (int*)_T4;_T6= *_T5;if(_T6!=0)goto _TL2AD;_T7= _T50.f0;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T53=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T7;_T52= _T53->f1;}_T8= _T50.f1;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T53=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T8;_T51= _T53->f1;}{unsigned c1=_T52;unsigned c2=_T51;_T9= p;_TA= (int)_T9;switch(_TA){case Cyc_AssnDef_ULt:
 # 1852
  if(c1 >= c2)goto _TL2B0;
 return;_TL2B0: goto _LL9;case Cyc_AssnDef_ULte:
@@ -1343,46 +1343,46 @@ if(_TC >= _TE)goto _TL2B4;
 return;_TL2B4: goto _LL9;case Cyc_AssnDef_SLte: _TF= c1;_T10= (int)_TF;_T11= c2;_T12= (int)_T11;
 # 1864
 if(_T10 > _T12)goto _TL2B6;
-return;_TL2B6: goto _LL9;default: _T14= Cyc_Warn_impos;{
+return;_TL2B6: goto _LL9;default: _T13= 
 # 1868
-int(*_T5B)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T14;_T13= _T5B;}_T15= _tag_fat("Vcgen: found bad primop in add_constraint",sizeof(char),42U);_T16= _tag_fat(0U,sizeof(void*),0);_T13(_T15,_T16);}_LL9: _T17= & Cyc_PrattProver_inconsistent;_T18= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T17;_rethrow(_T18);}goto _TL2AE;_TL2AD: _T19= _T58.f0;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T5B=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T19;_T5A= _T5B->f1;}{unsigned c1=_T5A;_T1A= p;_T1B= (int)_T1A;switch(_T1B){case Cyc_AssnDef_ULt:
+_tag_fat("Vcgen: found bad primop in add_constraint",sizeof(char),42U);_T14= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T13,_T14);}_LL9: _T15= & Cyc_PrattProver_inconsistent;_T16= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T15;_rethrow(_T16);}goto _TL2AE;_TL2AD: _T17= _T50.f0;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T53=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T17;_T52= _T53->f1;}{unsigned c1=_T52;_T18= p;_T19= (int)_T18;switch(_T19){case Cyc_AssnDef_ULt:
 # 1915
- if(c1!=4294967295U)goto _TL2B9;_T1C= & Cyc_PrattProver_inconsistent;_T1D= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T1C;_rethrow(_T1D);goto _TL2BA;_TL2B9: _TL2BA:
+ if(c1!=4294967295U)goto _TL2B9;_T1A= & Cyc_PrattProver_inconsistent;_T1B= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T1A;_rethrow(_T1B);goto _TL2BA;_TL2B9: _TL2BA:
 # 1921
  c1= c1 + 1U;goto _LL23;case Cyc_AssnDef_ULte: _LL23:
 # 1928
- if(c1 <= 2147483647U)goto _TL2BB;_T1E= g;_T1F= 
-Cyc_AssnDef_zero();_T20= t2;_T21= Cyc_PrattProver_INT_MIN;Cyc_PrattProver_set_distance(_T1E,_T1F,_T20,_T21,0);goto _TL2BC;
+ if(c1 <= 2147483647U)goto _TL2BB;_T1C= g;_T1D= 
+Cyc_AssnDef_zero();_T1E= t2;_T1F= Cyc_PrattProver_INT_MIN;Cyc_PrattProver_set_distance(_T1C,_T1D,_T1E,_T1F,0);goto _TL2BC;
 # 1931
-_TL2BB: _T22= g;_T23= Cyc_AssnDef_zero();_T24= t2;_T25= c1;_T26= (int)_T25;_T27= - _T26;Cyc_PrattProver_set_distance(_T22,_T23,_T24,_T27,0);_TL2BC:
+_TL2BB: _T20= g;_T21= Cyc_AssnDef_zero();_T22= t2;_T23= c1;_T24= (int)_T23;_T25= - _T24;Cyc_PrattProver_set_distance(_T20,_T21,_T22,_T25,0);_TL2BC:
  return;case Cyc_AssnDef_SLt:
 # 1935
- if(c1!=2147483647U)goto _TL2BD;_T28= & Cyc_PrattProver_inconsistent;_T29= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T28;_rethrow(_T29);goto _TL2BE;_TL2BD: _TL2BE:
+ if(c1!=2147483647U)goto _TL2BD;_T26= & Cyc_PrattProver_inconsistent;_T27= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T26;_rethrow(_T27);goto _TL2BE;_TL2BD: _TL2BE:
 # 1941
- c1= c1 + 1U;goto _LL27;case Cyc_AssnDef_SLte: _LL27: _T2A= c1;_T2B= Cyc_PrattProver_INT_MIN;_T2C= (unsigned)_T2B;
+ c1= c1 + 1U;goto _LL27;case Cyc_AssnDef_SLte: _LL27: _T28= c1;_T29= Cyc_PrattProver_INT_MIN;_T2A= (unsigned)_T29;
 # 1946
-if(_T2A!=_T2C)goto _TL2BF;
-return;_TL2BF: _T2D= g;_T2E= 
-Cyc_AssnDef_zero();_T2F= t2;_T30= c1;_T31= (int)_T30;_T32= - _T31;Cyc_PrattProver_set_distance(_T2D,_T2E,_T2F,_T32,1);return Cyc_PrattProver_set_distance(_T2D,_T2E,_T2F,_T32,1);default: _T34= Cyc_Warn_impos;{
+if(_T28!=_T2A)goto _TL2BF;
+return;_TL2BF: _T2B= g;_T2C= 
+Cyc_AssnDef_zero();_T2D= t2;_T2E= c1;_T2F= (int)_T2E;_T30= - _T2F;Cyc_PrattProver_set_distance(_T2B,_T2C,_T2D,_T30,1);return Cyc_PrattProver_set_distance(_T2B,_T2C,_T2D,_T30,1);default: _T31= 
 # 1950
-int(*_T5B)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T34;_T33= _T5B;}_T35= _tag_fat("Vcgen: found bad primop in add_constraint",sizeof(char),42U);_T36= _tag_fat(0U,sizeof(void*),0);_T33(_T35,_T36);};}_TL2AE: goto _TL2AC;_TL2AB: _T37= _T58.f1;_T38= (int*)_T37;_T39= *_T38;if(_T39!=0)goto _TL2C1;_T3A= _T58.f1;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T5B=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T3A;_T5A= _T5B->f1;}{unsigned c2=_T5A;_T3B= p;_T3C= (int)_T3B;switch(_T3C){case Cyc_AssnDef_ULt:
+_tag_fat("Vcgen: found bad primop in add_constraint",sizeof(char),42U);_T32= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T31,_T32);};}_TL2AE: goto _TL2AC;_TL2AB: _T33= _T50.f1;_T34= (int*)_T33;_T35= *_T34;if(_T35!=0)goto _TL2C1;_T36= _T50.f1;{struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T53=(struct Cyc_AssnDef_Uint_AssnDef_Term_struct*)_T36;_T52= _T53->f1;}{unsigned c2=_T52;_T37= p;_T38= (int)_T37;switch(_T38){case Cyc_AssnDef_ULt:
 # 1879
- if(c2!=0U)goto _TL2C4;_T3D= & Cyc_PrattProver_inconsistent;_T3E= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T3D;_rethrow(_T3E);goto _TL2C5;_TL2C4: _TL2C5:
+ if(c2!=0U)goto _TL2C4;_T39= & Cyc_PrattProver_inconsistent;_T3A= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T39;_rethrow(_T3A);goto _TL2C5;_TL2C4: _TL2C5:
 # 1885
  c2= c2 - 1U;goto _LL18;case Cyc_AssnDef_ULte: _LL18:
 # 1890
- if(c2 > 2147483647U)goto _TL2C6;_T3F= g;_T40= t1;_T41= 
-Cyc_AssnDef_zero();_T42= c2;_T43= (int)_T42;Cyc_PrattProver_set_distance(_T3F,_T40,_T41,_T43,0);goto _TL2C7;_TL2C6: _TL2C7:
- return;case Cyc_AssnDef_SLt: _T44= c2;_T45= Cyc_PrattProver_INT_MIN;_T46= (unsigned)_T45;
+ if(c2 > 2147483647U)goto _TL2C6;_T3B= g;_T3C= t1;_T3D= 
+Cyc_AssnDef_zero();_T3E= c2;_T3F= (int)_T3E;Cyc_PrattProver_set_distance(_T3B,_T3C,_T3D,_T3F,0);goto _TL2C7;_TL2C6: _TL2C7:
+ return;case Cyc_AssnDef_SLt: _T40= c2;_T41= Cyc_PrattProver_INT_MIN;_T42= (unsigned)_T41;
 # 1895
-if(_T44!=_T46)goto _TL2C8;_T47= & Cyc_PrattProver_inconsistent;_T48= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T47;_rethrow(_T48);goto _TL2C9;_TL2C8: _TL2C9:
+if(_T40!=_T42)goto _TL2C8;_T43= & Cyc_PrattProver_inconsistent;_T44= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T43;_rethrow(_T44);goto _TL2C9;_TL2C8: _TL2C9:
 # 1901
- c2= c2 - 1U;goto _LL1C;case Cyc_AssnDef_SLte: _LL1C: _T49= g;_T4A= t1;_T4B= 
+ c2= c2 - 1U;goto _LL1C;case Cyc_AssnDef_SLte: _LL1C: _T45= g;_T46= t1;_T47= 
 # 1905
-Cyc_AssnDef_zero();_T4C= c2;_T4D= (int)_T4C;Cyc_PrattProver_set_distance(_T49,_T4A,_T4B,_T4D,1);
-return;default: _T4F= Cyc_Warn_impos;{
+Cyc_AssnDef_zero();_T48= c2;_T49= (int)_T48;Cyc_PrattProver_set_distance(_T45,_T46,_T47,_T49,1);
+return;default: _T4A= 
 # 1908
-int(*_T5B)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T4F;_T4E= _T5B;}_T50= _tag_fat("Vcgen: found bad primop in add_constraint",sizeof(char),42U);_T51= _tag_fat(0U,sizeof(void*),0);_T4E(_T50,_T51);};}goto _TL2C2;_TL2C1: goto _LL0;_TL2C2: _TL2AC: _LL0:;}_T52= p;_T53= (int)_T52;switch(_T53){case Cyc_AssnDef_ULt:
+_tag_fat("Vcgen: found bad primop in add_constraint",sizeof(char),42U);_T4B= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T4A,_T4B);};}goto _TL2C2;_TL2C1: goto _LL0;_TL2C2: _TL2AC: _LL0:;}_T4C= p;_T4D= (int)_T4C;switch(_T4D){case Cyc_AssnDef_ULt:
 # 1960
  Cyc_PrattProver_set_distance(g,t1,t2,-1,0);return Cyc_PrattProver_set_distance(g,t1,t2,-1,0);case Cyc_AssnDef_ULte:
 # 1963
@@ -1390,9 +1390,9 @@ int(*_T5B)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_
 # 1966
  Cyc_PrattProver_set_distance(g,t1,t2,-1,1);return Cyc_PrattProver_set_distance(g,t1,t2,-1,1);case Cyc_AssnDef_SLte:
 # 1969
- Cyc_PrattProver_set_distance(g,t1,t2,0,1);return Cyc_PrattProver_set_distance(g,t1,t2,0,1);default: _T55= Cyc_Warn_impos;{
+ Cyc_PrattProver_set_distance(g,t1,t2,0,1);return Cyc_PrattProver_set_distance(g,t1,t2,0,1);default: _T4E= 
 # 1971
-int(*_T58)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T55;_T54= _T58;}_T56= _tag_fat("Vcgen:found bad primop in add_constraint",sizeof(char),41U);_T57= _tag_fat(0U,sizeof(void*),0);_T54(_T56,_T57);};}
+_tag_fat("Vcgen:found bad primop in add_constraint",sizeof(char),41U);_T4F= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T4E,_T4F);};}
 # 1976
 static void Cyc_PrattProver_add_eq(struct Cyc_PrattProver_Graph*g,void*t1,void*t2){
 if(t1!=t2)goto _TL2CB;
@@ -1448,19 +1448,19 @@ struct _tuple21 _T8=*_T0;void*_T9;void*_TA;void*_TB;_TB= _T8.f0;_TA= _T8.f1;_T9=
 Cyc_AssnDef_zero();_T3= Cyc_PrattProver_term2node(_T1,_T2);_T4= Cyc_PrattProver_term2node(g,t);{int*dist=Cyc_PrattProver_lookup_dist(_T3,_T4,0);
 if(dist==0)goto _TL2DA;_T5= dist;_T6= *_T5;_T7= - 1;if(_T6 > _T7)goto _TL2DA;
 Cyc_PrattProver_add_constraint(g,bnd,5U,tnumelts);
-Cyc_PrattProver_add_constraint(g,bnd,3U,tnumelts);goto _TL2DB;_TL2DA: _TL2DB:;}}}}
+Cyc_PrattProver_add_constraint(g,bnd,3U,tnumelts);goto _TL2DB;_TL2DA: _TL2DB:;}}}}static void Cyc_PrattProver_add_ptr_info(struct _tuple21*,struct Cyc_PrattProver_Graph*);static void Cyc_PrattProver_add_ptr_info__entry(const struct _CycFn*self,void*a0,void*a1){Cyc_PrattProver_add_ptr_info((struct _tuple21*)a0,(struct Cyc_PrattProver_Graph*)a1);}static const struct _CycFn Cyc_PrattProver_add_ptr_info__fn={(void(*)(void))Cyc_PrattProver_add_ptr_info__entry,(void(*)(void))Cyc_PrattProver_add_ptr_info};
 # 2037
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_add_ptr_type_info(void*t,struct Cyc_PrattProver_Graph*gs){void*_T0;struct Cyc_Absyn_Exp*_T1;struct Cyc_Absyn_Exp*_T2;struct _tuple21 _T3;struct Cyc_PrattProver_Graph*(*_T4)(void(*)(struct _tuple21*,struct Cyc_PrattProver_Graph*),struct _tuple21*,struct Cyc_PrattProver_Graph*);struct _tuple21*_T5;struct Cyc_PrattProver_Graph*_T6;struct Cyc_PrattProver_Graph*_T7;_T0= 
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_add_ptr_type_info(void*t,struct Cyc_PrattProver_Graph*gs){void*_T0;struct Cyc_Absyn_Exp*_T1;struct Cyc_Absyn_Exp*_T2;struct _tuple21 _T3;const struct _CycFn*_T4;struct _tuple21*_T5;void*_T6;struct Cyc_PrattProver_Graph*_T7;struct Cyc_PrattProver_Graph*_T8;_T0= 
 Cyc_AssnDef_get_term_type(t);{void*type=_check_null(_T0);_T1= 
 Cyc_Tcutil_get_type_bound(type);_T2= _check_null(_T1);{struct Cyc_Absyn_Exp*e=Cyc_PrattProver_strip_cast(_T2);
 void*bnd=Cyc_AssnDef_cnst(e);
-void*tnumelts=Cyc_AssnDef_numelts_term(t);{struct _tuple21 _T8;
-_T8.f0= t;_T8.f1= tnumelts;_T8.f2= bnd;_T3= _T8;}{struct _tuple21 env=_T3;{
-struct Cyc_PrattProver_Graph*(*_T8)(void(*)(struct _tuple21*,struct Cyc_PrattProver_Graph*),struct _tuple21*,struct Cyc_PrattProver_Graph*)=(struct Cyc_PrattProver_Graph*(*)(void(*)(struct _tuple21*,struct Cyc_PrattProver_Graph*),struct _tuple21*,struct Cyc_PrattProver_Graph*))Cyc_PrattProver_app_graphs;_T4= _T8;}_T5= & env;_T6= gs;_T7= _T4(Cyc_PrattProver_add_ptr_info,_T5,_T6);return _T7;}}}}
+void*tnumelts=Cyc_AssnDef_numelts_term(t);{struct _tuple21 _T9;
+_T9.f0= t;_T9.f1= tnumelts;_T9.f2= bnd;_T3= _T9;}{struct _tuple21 env=_T3;_T4= & Cyc_PrattProver_add_ptr_info__fn;_T5= & env;_T6= (void*)_T5;_T7= gs;_T8= 
+Cyc_PrattProver_app_graphs(_T4,_T6,_T7);return _T8;}}}}static struct Cyc_PrattProver_Graph*Cyc_PrattProver_add_ptr_type_info(void*,struct Cyc_PrattProver_Graph*);static void*Cyc_PrattProver_add_ptr_type_info__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)Cyc_PrattProver_add_ptr_type_info(a0,(struct Cyc_PrattProver_Graph*)a1);}static const struct _CycFn Cyc_PrattProver_add_ptr_type_info__fn={(void(*)(void))Cyc_PrattProver_add_ptr_type_info__entry,(void(*)(void))Cyc_PrattProver_add_ptr_type_info};
 # 2050
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_add_type_assns(struct Cyc_PrattProver_Graph*gs){struct Cyc_PrattProver_Graph*_T0;int(*_T1)(void*,void*);struct Cyc_Set_Set*_T2;struct Cyc_PrattProver_Graph*(*_T3)(struct Cyc_PrattProver_Graph*(*)(void*,struct Cyc_PrattProver_Graph*),struct Cyc_Set_Set*,struct Cyc_PrattProver_Graph*);void*(*_T4)(void*(*)(void*,void*),struct Cyc_Set_Set*,void*);struct Cyc_Set_Set*_T5;struct Cyc_PrattProver_Graph*_T6;struct Cyc_PrattProver_Graph*_T7;_T0= gs;_T1= Cyc_AssnDef_termcmp;_T2= 
-Cyc_Set_empty(_T1);{struct Cyc_Set_Set*ptrs=Cyc_PrattProver_get_graph_pointer_terms(_T0,_T2);_T4= Cyc_Set_fold;{
-struct Cyc_PrattProver_Graph*(*_T8)(struct Cyc_PrattProver_Graph*(*)(void*,struct Cyc_PrattProver_Graph*),struct Cyc_Set_Set*,struct Cyc_PrattProver_Graph*)=(struct Cyc_PrattProver_Graph*(*)(struct Cyc_PrattProver_Graph*(*)(void*,struct Cyc_PrattProver_Graph*),struct Cyc_Set_Set*,struct Cyc_PrattProver_Graph*))_T4;_T3= _T8;}_T5= ptrs;_T6= gs;_T7= _T3(Cyc_PrattProver_add_ptr_type_info,_T5,_T6);return _T7;}}
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_add_type_assns(struct Cyc_PrattProver_Graph*gs){struct Cyc_PrattProver_Graph*_T0;const struct _CycFn*_T1;struct Cyc_Set_Set*_T2;const struct _CycFn*_T3;struct Cyc_Set_Set*_T4;struct Cyc_PrattProver_Graph*_T5;void*_T6;void*_T7;struct Cyc_PrattProver_Graph*_T8;_T0= gs;_T1= & Cyc_AssnDef_termcmp__fn;_T2= 
+Cyc_Set_empty(_T1);{struct Cyc_Set_Set*ptrs=Cyc_PrattProver_get_graph_pointer_terms(_T0,_T2);_T3= & Cyc_PrattProver_add_ptr_type_info__fn;_T4= ptrs;_T5= gs;_T6= (void*)_T5;_T7= Cyc_Set_fold(_T3,_T4,_T6);_T8= (struct Cyc_PrattProver_Graph*)_T7;
+return _T8;}}
 # 2056
 static void Cyc_PrattProver_add_numelts_info(int dummy,struct Cyc_PrattProver_Graph*g){struct Cyc_PrattProver_Graph*_T0;void*_T1;struct Cyc_PrattProver_Graph*_T2;struct Cyc_PrattProver_Node*_T3;int*_T4;int _T5;struct Cyc_AssnDef_Unop_AssnDef_Term_struct*_T6;enum Cyc_Absyn_Primop _T7;struct Cyc_AssnDef_Unop_AssnDef_Term_struct*_T8;void*_T9;int*_TA;int _TB;struct Cyc_AssnDef_Unop_AssnDef_Term_struct*_TC;void*_TD;struct Cyc_AssnDef_Offseti_AssnDef_Term_struct*_TE;void*_TF;int*_T10;int _T11;void*_T12;void*_T13;void*_T14;unsigned _T15;int*_T16;struct Cyc_PrattProver_Graph*_T17;int _T18;unsigned _T19;void*_T1A;struct Cyc_PrattProver_Node*_T1B;void*_T1C;struct Cyc_PrattProver_Node*_T1D;_T0= g;_T1= 
 Cyc_AssnDef_zero();{struct Cyc_PrattProver_Node*zeronode=Cyc_PrattProver_term2node(_T0,_T1);_T2= g;{
@@ -1488,17 +1488,17 @@ if(k > c)goto _TL2EE;_T17= g;_T18= c - k;_T19= (unsigned)_T18;_T1A=
 # 2082
 Cyc_AssnDef_uint(_T19);_T1B= n;_T1C= _T1B->rep;Cyc_PrattProver_add_constraint(_T17,_T1A,4U,_T1C);goto _TL2EF;_TL2EE: _TL2EF:;}goto _TL2ED;_TL2EC: _TL2ED:;}goto _TL2EB;_TL2EA: _TL2EB:;}goto _TL2E9;_TL2E8: _TL2E9: goto _LL0;}}_TL2E6: goto _LL3;_TL2E4: goto _LL3;_TL2E2: goto _LL3;_TL2E0: _LL3: goto _LL0;_LL0:;}_T1D= n;
 # 2059
-n= _T1D->next;goto _TL2DF;_TL2DE:;}}}
+n= _T1D->next;goto _TL2DF;_TL2DE:;}}}static void Cyc_PrattProver_add_numelts_info(int,struct Cyc_PrattProver_Graph*);static void Cyc_PrattProver_add_numelts_info__entry(const struct _CycFn*self,void*a0,void*a1){Cyc_PrattProver_add_numelts_info((int)((long)a0),(struct Cyc_PrattProver_Graph*)a1);}static const struct _CycFn Cyc_PrattProver_add_numelts_info__fn={(void(*)(void))Cyc_PrattProver_add_numelts_info__entry,(void(*)(void))Cyc_PrattProver_add_numelts_info};
 # 2094
-static struct Cyc_PrattProver_Graph*Cyc_PrattProver_add_numelts_info_graphs(struct Cyc_PrattProver_Graph*gs){struct Cyc_PrattProver_Graph*(*_T0)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*);struct Cyc_PrattProver_Graph*_T1;struct Cyc_PrattProver_Graph*_T2;{
-struct Cyc_PrattProver_Graph*(*_T3)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*)=(struct Cyc_PrattProver_Graph*(*)(void(*)(int,struct Cyc_PrattProver_Graph*),int,struct Cyc_PrattProver_Graph*))Cyc_PrattProver_app_graphs;_T0= _T3;}_T1= gs;_T2= _T0(Cyc_PrattProver_add_numelts_info,0,_T1);return _T2;}
+static struct Cyc_PrattProver_Graph*Cyc_PrattProver_add_numelts_info_graphs(struct Cyc_PrattProver_Graph*gs){const struct _CycFn*_T0;long _T1;void*_T2;struct Cyc_PrattProver_Graph*_T3;struct Cyc_PrattProver_Graph*_T4;_T0= & Cyc_PrattProver_add_numelts_info__fn;_T1= (long)0;_T2= (void*)_T1;_T3= gs;_T4= 
+Cyc_PrattProver_app_graphs(_T0,_T2,_T3);return _T4;}extern int Cyc_AssnDef_assncmp(void*,void*);void* __attribute__((weak )) Cyc_AssnDef_assncmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_AssnDef_assncmp(a0,a1));}const struct _CycFn Cyc_AssnDef_assncmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_AssnDef_assncmp__entry,(void(*)(void))Cyc_AssnDef_assncmp};
 # 2102
-struct Cyc_Set_Set*Cyc_PrattProver_filter_implies(struct Cyc_Set_Set*a1,struct Cyc_Set_Set*a2){int(*_T0)(void*,void*);struct Cyc_Set_Set*_T1;struct _handler_cons*_T2;int _T3;struct Cyc_List_List*_T4;void*_T5;int*_T6;int _T7;void*_T8;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T9;void*_TA;int*_TB;int _TC;void*_TD;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_TE;void*_TF;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T10;unsigned _T11;void*_T12;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T13;enum Cyc_AssnDef_Primreln _T14;void*_T15;void*_T16;void*_T17;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T18;enum Cyc_AssnDef_Primreln _T19;void*_T1A;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T1B;void*_T1C;int*_T1D;int _T1E;void*_T1F;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T20;void*_T21;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T22;unsigned _T23;void*_T24;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T25;enum Cyc_AssnDef_Primreln _T26;void*_T27;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T28;void*_T29;int*_T2A;int _T2B;void*_T2C;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T2D;void*_T2E;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T2F;unsigned _T30;void*_T31;void*_T32;long _T33;void*_T34;void*_T35;void*_T36;void*_T37;void*_T38;enum Cyc_AssnDef_Primreln _T39;int _T3A;struct Cyc_List_List*_T3B;void*_T3C;struct Cyc_PrattProver_Inconsistent_exn_struct*_T3D;char*_T3E;char*_T3F;int(*_T40)(void*,void*);struct Cyc_List_List*_T41;void*_T42;int*_T43;int _T44;void*_T45;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T46;void*_T47;int*_T48;int _T49;void*_T4A;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T4B;void*_T4C;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T4D;unsigned _T4E;void*_T4F;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T50;enum Cyc_AssnDef_Primreln _T51;void*_T52;void*_T53;void*_T54;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T55;enum Cyc_AssnDef_Primreln _T56;void*_T57;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T58;void*_T59;int*_T5A;int _T5B;void*_T5C;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T5D;void*_T5E;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T5F;unsigned _T60;void*_T61;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T62;enum Cyc_AssnDef_Primreln _T63;void*_T64;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T65;void*_T66;int*_T67;int _T68;void*_T69;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T6A;void*_T6B;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T6C;unsigned _T6D;void*_T6E;void*_T6F;long _T70;void*_T71;void*_T72;void*_T73;void*_T74;void*_T75;struct Cyc_List_List*_T76;struct Cyc_List_List*_T77;struct Cyc_PrattProver_Graph*_T78;struct _handler_cons*_T79;int _T7A;enum Cyc_AssnDef_Primreln _T7B;int _T7C;void*_T7D;struct Cyc_PrattProver_Inconsistent_exn_struct*_T7E;char*_T7F;char*_T80;struct Cyc_List_List*_T81;struct Cyc_Set_Set*_T82;
+struct Cyc_Set_Set*Cyc_PrattProver_filter_implies(struct Cyc_Set_Set*a1,struct Cyc_Set_Set*a2){const struct _CycFn*_T0;struct Cyc_Set_Set*_T1;struct _handler_cons*_T2;int _T3;struct Cyc_List_List*_T4;void*_T5;int*_T6;int _T7;void*_T8;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T9;void*_TA;int*_TB;int _TC;void*_TD;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_TE;void*_TF;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T10;unsigned _T11;void*_T12;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T13;enum Cyc_AssnDef_Primreln _T14;void*_T15;void*_T16;void*_T17;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T18;enum Cyc_AssnDef_Primreln _T19;void*_T1A;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T1B;void*_T1C;int*_T1D;int _T1E;void*_T1F;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T20;void*_T21;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T22;unsigned _T23;void*_T24;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T25;enum Cyc_AssnDef_Primreln _T26;void*_T27;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T28;void*_T29;int*_T2A;int _T2B;void*_T2C;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T2D;void*_T2E;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T2F;unsigned _T30;void*_T31;void*_T32;long _T33;void*_T34;void*_T35;void*_T36;void*_T37;void*_T38;enum Cyc_AssnDef_Primreln _T39;int _T3A;struct Cyc_List_List*_T3B;void*_T3C;struct Cyc_PrattProver_Inconsistent_exn_struct*_T3D;char*_T3E;char*_T3F;const struct _CycFn*_T40;struct Cyc_List_List*_T41;void*_T42;int*_T43;int _T44;void*_T45;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T46;void*_T47;int*_T48;int _T49;void*_T4A;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T4B;void*_T4C;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T4D;unsigned _T4E;void*_T4F;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T50;enum Cyc_AssnDef_Primreln _T51;void*_T52;void*_T53;void*_T54;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T55;enum Cyc_AssnDef_Primreln _T56;void*_T57;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T58;void*_T59;int*_T5A;int _T5B;void*_T5C;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T5D;void*_T5E;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T5F;unsigned _T60;void*_T61;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T62;enum Cyc_AssnDef_Primreln _T63;void*_T64;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T65;void*_T66;int*_T67;int _T68;void*_T69;struct Cyc_AssnDef_Prim_AssnDef_Assn_struct*_T6A;void*_T6B;struct Cyc_AssnDef_Uint_AssnDef_Term_struct*_T6C;unsigned _T6D;void*_T6E;void*_T6F;long _T70;void*_T71;void*_T72;void*_T73;void*_T74;void*_T75;struct Cyc_List_List*_T76;struct Cyc_List_List*_T77;struct Cyc_PrattProver_Graph*_T78;struct _handler_cons*_T79;int _T7A;enum Cyc_AssnDef_Primreln _T7B;int _T7C;void*_T7D;struct Cyc_PrattProver_Inconsistent_exn_struct*_T7E;char*_T7F;char*_T80;struct Cyc_List_List*_T81;struct Cyc_Set_Set*_T82;
 # 2104
 a2= Cyc_Set_diff(a2,a1);{
 struct Cyc_List_List*a2s=Cyc_Set_to_list(a2);
 # 2107
-if(a2s!=0)goto _TL2F0;_T0= Cyc_AssnDef_assncmp;_T1= 
+if(a2s!=0)goto _TL2F0;_T0= & Cyc_AssnDef_assncmp__fn;_T1= 
 Cyc_Set_empty(_T0);return _T1;_TL2F0: {
 struct Cyc_PrattProver_Graph*g=Cyc_PrattProver_true_graph();
 struct Cyc_List_List*a1s=Cyc_Set_to_list(a1);{struct _handler_cons _T83;_T2= & _T83;_push_handler(_T2);{int _T84=0;_T3= setjmp(_T83.handler);if(!_T3)goto _TL2F2;_T84= 1;goto _TL2F3;_TL2F2: _TL2F3: if(_T84)goto _TL2F4;else{goto _TL2F6;}_TL2F6:
@@ -1530,7 +1530,7 @@ Cyc_PrattProver_johnson(0,g);
 Cyc_PrattProver_add_type_assns(g);
 Cyc_PrattProver_add_numelts_info(0,g);_pop_handler();goto _TL2F5;_TL2F4: _T3C= Cyc_Core_get_exn_thrown();{void*_T85=(void*)_T3C;void*_T86;_T3D= (struct Cyc_PrattProver_Inconsistent_exn_struct*)_T85;_T3E= _T3D->tag;_T3F= Cyc_PrattProver_Inconsistent;if(_T3E!=_T3F)goto _TL315;
 # 2162
-return 0;_TL315: _T86= _T85;{void*exn=_T86;_rethrow(exn);};}_TL2F5:;}}_T40= Cyc_AssnDef_assncmp;{
+return 0;_TL315: _T86= _T85;{void*exn=_T86;_rethrow(exn);};}_TL2F5:;}}_T40= & Cyc_AssnDef_assncmp__fn;{
 # 2165
 struct Cyc_Set_Set*res=Cyc_Set_empty(_T40);
 _TL31A: if(a2s!=0)goto _TL318;else{goto _TL319;}

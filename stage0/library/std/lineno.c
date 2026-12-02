@@ -10,13 +10,13 @@ extern int Cyc_sscanf(struct _fat_ptr,struct _fat_ptr,struct _fat_ptr);
 extern struct Cyc___cycFILE*Cyc_file_open(struct _fat_ptr,struct _fat_ptr);
 extern void Cyc_file_close(struct Cyc___cycFILE*);struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};
 # 211 "./cyclone/library/std/list.h"
-extern struct Cyc_List_List*Cyc_List_merge_sort(int(*)(void*,void*),struct Cyc_List_List*);
+extern struct Cyc_List_List*Cyc_List_merge_sort(const struct _CycFn*,struct Cyc_List_List*);
 # 40 "./cyclone/library/std/string.h"
 extern unsigned long Cyc_strlen(struct _fat_ptr);
 # 107
 extern struct _fat_ptr Cyc_strdup(struct _fat_ptr);
 # 112
-extern struct _fat_ptr Cyc_substring(struct _fat_ptr,int,unsigned long);extern char Cyc_Lexing_Error[6U];struct Cyc_Lexing_Error_exn_struct{char*tag;struct _fat_ptr f1;};struct Cyc_Lexing_lexbuf{void(*refill_buff)(struct Cyc_Lexing_lexbuf*);void*refill_state;struct _fat_ptr lex_buffer;int lex_buffer_len;int lex_abs_pos;int lex_start_pos;int lex_curr_pos;int lex_last_pos;int lex_last_action;long lex_eof_reached;};
+extern struct _fat_ptr Cyc_substring(struct _fat_ptr,int,unsigned long);extern char Cyc_Lexing_Error[6U];struct Cyc_Lexing_Error_exn_struct{char*tag;struct _fat_ptr f1;};struct Cyc_Lexing_lexbuf{const struct _CycFn*refill_buff;void*refill_state;struct _fat_ptr lex_buffer;int lex_buffer_len;int lex_abs_pos;int lex_start_pos;int lex_curr_pos;int lex_last_pos;int lex_last_action;long lex_eof_reached;};
 # 78 "./cyclone/library/std/lexing.h"
 extern struct Cyc_Lexing_lexbuf*Cyc_Lexing_from_file(struct Cyc___cycFILE*);
 # 82
@@ -78,18 +78,18 @@ _TL16: _T33= lbuf;_T34= _T33->lex_last_action;return _T34;_TL17: goto _TL15;
 # 92
 _TL14: if(c!=256)goto _TL18;_T35= lbuf;_T35->lex_eof_reached= 0;goto _TL19;_TL18: _TL19: _TL15: goto _TL2;_TL4:;}
 # 96
-enum Cyc_Lineno_token_val Cyc_Lineno_token_rec(struct Cyc_Lexing_lexbuf*lexbuf,int lexstate){int _T0;int _T1;struct Cyc_Lexing_lexbuf*_T2;void(*_T3)(struct Cyc_Lexing_lexbuf*);enum Cyc_Lineno_token_val _T4;struct Cyc_Lexing_Error_exn_struct*_T5;void*_T6;
+enum Cyc_Lineno_token_val Cyc_Lineno_token_rec(struct Cyc_Lexing_lexbuf*lexbuf,int lexstate){int _T0;int _T1;struct Cyc_Lexing_lexbuf*_T2;void(*_T3)(void);void(*_T4)(const struct _CycFn*self,void*);struct Cyc_Lexing_lexbuf*_T5;void*_T6;enum Cyc_Lineno_token_val _T7;struct Cyc_Lexing_Error_exn_struct*_T8;void*_T9;
 lexstate= Cyc_Lineno_lex_engine(lexstate,lexbuf);_T0= lexstate;_T1= (int)_T0;switch(_T1){case 0:
 # 49 "cyclone/library/std/lineno.cyl"
  return 1U;case 1:
 # 50 "cyclone/library/std/lineno.cyl"
  return 0U;case 2:
 # 51 "cyclone/library/std/lineno.cyl"
- return 2U;default: _T2= lexbuf;_T3= _T2->refill_buff;
-_T3(lexbuf);_T4= 
-Cyc_Lineno_token_rec(lexbuf,lexstate);return _T4;}{struct Cyc_Lexing_Error_exn_struct*_T7=_cycalloc(sizeof(struct Cyc_Lexing_Error_exn_struct));_T7->tag= Cyc_Lexing_Error;
+ return 2U;default: _T2= lexbuf;{const struct _CycFn*_TA=_T2->refill_buff;_T3= _TA->call;_T4= (void(*)(const struct _CycFn*self,void*))_T3;_T5= lexbuf;_T6= (void*)_T5;_T4(_TA,_T6);}_T7= 
+# 53
+Cyc_Lineno_token_rec(lexbuf,lexstate);return _T7;}{struct Cyc_Lexing_Error_exn_struct*_TA=_cycalloc(sizeof(struct Cyc_Lexing_Error_exn_struct));_TA->tag= Cyc_Lexing_Error;
 # 55
-({__typeof__(_tag_fat("some action didn't return!",sizeof(char),27U))_T8=_tag_fat("some action didn't return!",sizeof(char),27U);_T7->f1= _T8;});_T5= (struct Cyc_Lexing_Error_exn_struct*)_T7;}_T6= (void*)_T5;_rethrow(_T6);}
+({__typeof__(_tag_fat("some action didn't return!",sizeof(char),27U))_TB=_tag_fat("some action didn't return!",sizeof(char),27U);_TA->f1= _TB;});_T8= (struct Cyc_Lexing_Error_exn_struct*)_TA;}_T9= (void*)_T8;_rethrow(_T9);}
 # 57
 enum Cyc_Lineno_token_val Cyc_Lineno_token(struct Cyc_Lexing_lexbuf*lexbuf){enum Cyc_Lineno_token_val _T0;_T0= Cyc_Lineno_token_rec(lexbuf,0);return _T0;}struct _tuple0{struct _fat_ptr f0;int f1;};
 # 64 "cyclone/library/std/lineno.cyl"
@@ -119,11 +119,11 @@ _T56->f0= fname;_T56->f1= number;_npop_handler(0);return _T56;}}}}}_pop_handler(
 return 0;;}_TL1E:;}}struct _tuple1{int f0;struct Cyc_Lineno_Pos*f1;};
 # 92
 int Cyc_Lineno_place_cmp(struct _tuple1*place1,struct _tuple1*place2){struct _tuple1*_T0;struct _tuple1 _T1;int _T2;struct _tuple1*_T3;struct _tuple1 _T4;int _T5;int _T6;_T0= place1;_T1= *_T0;_T2= _T1.f0;_T3= place2;_T4= *_T3;_T5= _T4.f0;_T6= 
-Cyc_Core_intcmp(_T2,_T5);return _T6;}
+Cyc_Core_intcmp(_T2,_T5);return _T6;}void* __attribute__((weak )) Cyc_Lineno_place_cmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Lineno_place_cmp((struct _tuple1*)a0,(struct _tuple1*)a1));}const struct _CycFn Cyc_Lineno_place_cmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Lineno_place_cmp__entry,(void(*)(void))Cyc_Lineno_place_cmp};
 # 97
-void Cyc_Lineno_poss_of_abss(struct _fat_ptr filename,struct Cyc_List_List*places){struct Cyc_List_List*(*_T0)(int(*)(struct _tuple1*,struct _tuple1*),struct Cyc_List_List*);struct Cyc_List_List*(*_T1)(int(*)(void*,void*),struct Cyc_List_List*);struct Cyc_List_List*_T2;struct _fat_ptr _T3;struct _fat_ptr _T4;struct _handler_cons*_T5;int _T6;enum Cyc_Lineno_token_val _T7;int _T8;int _T9;struct Cyc_List_List*_TA;void*_TB;struct _tuple1*_TC;struct _tuple1 _TD;int _TE;enum Cyc_Lineno_token_val _TF;int _T10;struct _tuple0*_T11;struct _tuple0 _T12;struct _tuple0*_T13;struct _tuple0 _T14;enum Cyc_Lineno_token_val _T15;int _T16;int _T17;struct Cyc_List_List*_T18;void*_T19;struct _tuple1*_T1A;struct _tuple1 _T1B;int _T1C;struct Cyc_List_List*_T1D;void*_T1E;struct _tuple1*_T1F;struct _tuple1 _T20;struct Cyc_Lineno_Pos*_T21;struct Cyc_Lineno_Pos*_T22;struct Cyc_Lineno_Pos*_T23;struct Cyc_Lineno_Pos*_T24;unsigned long _T25;int _T26;struct Cyc_List_List*_T27;void*_T28;struct _tuple1*_T29;struct _tuple1 _T2A;int _T2B;int _T2C;unsigned long _T2D;unsigned long _T2E;struct Cyc_Lineno_Pos*_T2F;int _T30;struct Cyc_Lineno_Pos*_T31;struct Cyc_List_List*_T32;void*_T33;_T1= Cyc_List_merge_sort;{
-struct Cyc_List_List*(*_T34)(int(*)(struct _tuple1*,struct _tuple1*),struct Cyc_List_List*)=(struct Cyc_List_List*(*)(int(*)(struct _tuple1*,struct _tuple1*),struct Cyc_List_List*))_T1;_T0= _T34;}_T2= places;places= _T0(Cyc_Lineno_place_cmp,_T2);_T3= filename;_T4= 
-_tag_fat("r",sizeof(char),2U);{struct Cyc___cycFILE*f=Cyc_file_open(_T3,_T4);{struct _handler_cons _T34;_T5= & _T34;_push_handler(_T5);{int _T35=0;_T6= setjmp(_T34.handler);if(!_T6)goto _TL3A;_T35= 1;goto _TL3B;_TL3A: _TL3B: if(_T35)goto _TL3C;else{goto _TL3E;}_TL3E:{
+void Cyc_Lineno_poss_of_abss(struct _fat_ptr filename,struct Cyc_List_List*places){const struct _CycFn*_T0;struct Cyc_List_List*_T1;struct _fat_ptr _T2;struct _fat_ptr _T3;struct _handler_cons*_T4;int _T5;enum Cyc_Lineno_token_val _T6;int _T7;int _T8;struct Cyc_List_List*_T9;void*_TA;struct _tuple1*_TB;struct _tuple1 _TC;int _TD;enum Cyc_Lineno_token_val _TE;int _TF;struct _tuple0*_T10;struct _tuple0 _T11;struct _tuple0*_T12;struct _tuple0 _T13;enum Cyc_Lineno_token_val _T14;int _T15;int _T16;struct Cyc_List_List*_T17;void*_T18;struct _tuple1*_T19;struct _tuple1 _T1A;int _T1B;struct Cyc_List_List*_T1C;void*_T1D;struct _tuple1*_T1E;struct _tuple1 _T1F;struct Cyc_Lineno_Pos*_T20;struct Cyc_Lineno_Pos*_T21;struct Cyc_Lineno_Pos*_T22;struct Cyc_Lineno_Pos*_T23;unsigned long _T24;int _T25;struct Cyc_List_List*_T26;void*_T27;struct _tuple1*_T28;struct _tuple1 _T29;int _T2A;int _T2B;unsigned long _T2C;unsigned long _T2D;struct Cyc_Lineno_Pos*_T2E;int _T2F;struct Cyc_Lineno_Pos*_T30;struct Cyc_List_List*_T31;void*_T32;_T0= & Cyc_Lineno_place_cmp__fn;_T1= places;
+places= Cyc_List_merge_sort(_T0,_T1);_T2= filename;_T3= 
+_tag_fat("r",sizeof(char),2U);{struct Cyc___cycFILE*f=Cyc_file_open(_T2,_T3);{struct _handler_cons _T33;_T4= & _T33;_push_handler(_T4);{int _T34=0;_T5= setjmp(_T33.handler);if(!_T5)goto _TL3A;_T34= 1;goto _TL3B;_TL3A: _TL3B: if(_T34)goto _TL3C;else{goto _TL3E;}_TL3E:{
 # 101
 struct Cyc_Lexing_lexbuf*lbuf=Cyc_Lexing_from_file(f);
 struct _fat_ptr source_file=filename;
@@ -137,32 +137,32 @@ _TL40: _TL42: if(1)goto _TL43;else{goto _TL44;}
 _TL43: next= Cyc_Lineno_token(lbuf);
 eol= Cyc_Lexing_lexeme_end(lbuf);
 # 113
-this_line= Cyc_Lexing_lexeme(lbuf);_T7= next;_T8= (int)_T7;
+this_line= Cyc_Lexing_lexeme(lbuf);_T6= next;_T7= (int)_T6;
 # 115
-if(_T8==2)goto _TL47;else{goto _TL48;}_TL48: _T9= eol;_TA= places;_TB= _TA->hd;_TC= (struct _tuple1*)_TB;_TD= *_TC;_TE= _TD.f0;if(_T9 > _TE)goto _TL47;else{goto _TL45;}
-_TL47: goto _TL44;_TL45: _TF= next;_T10= (int)_TF;
+if(_T7==2)goto _TL47;else{goto _TL48;}_TL48: _T8= eol;_T9= places;_TA= _T9->hd;_TB= (struct _tuple1*)_TA;_TC= *_TB;_TD= _TC.f0;if(_T8 > _TD)goto _TL47;else{goto _TL45;}
+_TL47: goto _TL44;_TL45: _TE= next;_TF= (int)_TE;
 # 118
-if(_T10!=0)goto _TL49;
+if(_TF!=0)goto _TL49;
 line= line + 1;goto _TL4A;
 # 121
 _TL49:{struct _tuple0*fno=Cyc_Lineno_parse_linedef(this_line);
 if(fno!=0)goto _TL4B;
 line= line + 1;goto _TL4C;
 # 127
-_TL4B: _T11= fno;_T12= *_T11;source_file= _T12.f0;_T13= fno;_T14= *_T13;
-line= _T14.f1;_TL4C:;}_TL4A: goto _TL42;_TL44:
+_TL4B: _T10= fno;_T11= *_T10;source_file= _T11.f0;_T12= fno;_T13= *_T12;
+line= _T13.f1;_TL4C:;}_TL4A: goto _TL42;_TL44:
 # 132
- _TL4D: if(places!=0)goto _TL50;else{goto _TL4F;}_TL50: _T15= next;_T16= (int)_T15;if(_T16==2)goto _TL4E;else{goto _TL51;}_TL51: _T17= eol;_T18= places;_T19= _T18->hd;_T1A= (struct _tuple1*)_T19;_T1B= *_T1A;_T1C= _T1B.f0;if(_T17 > _T1C)goto _TL4E;else{goto _TL4F;}
-_TL4E: _T1D= places;_T1E= _T1D->hd;_T1F= (struct _tuple1*)_T1E;_T20= *_T1F;{struct Cyc_Lineno_Pos*p=_T20.f1;_T21= p;
-({__typeof__(Cyc_strdup(source_file))_T36=Cyc_strdup(source_file);_T21->logical_file= _T36;});_T22= p;
-_T22->line= this_line;_T23= p;
-_T23->line_no= line;_T24= p;_T25= 
-Cyc_strlen(this_line);_T26= eol;_T27= places;_T28= _T27->hd;_T29= (struct _tuple1*)_T28;_T2A= *_T29;_T2B= _T2A.f0;_T2C= _T26 - _T2B;_T2D= (unsigned long)_T2C;_T2E= _T25 - _T2D;_T24->col= (int)_T2E;_T2F= p;_T30= _T2F->col;
-if(_T30 >= 0)goto _TL52;_T31= p;
-_T31->col= 0;goto _TL53;_TL52: _TL53: _T32= places;
-places= _T32->tl;}goto _TL4D;_TL4F:
+ _TL4D: if(places!=0)goto _TL50;else{goto _TL4F;}_TL50: _T14= next;_T15= (int)_T14;if(_T15==2)goto _TL4E;else{goto _TL51;}_TL51: _T16= eol;_T17= places;_T18= _T17->hd;_T19= (struct _tuple1*)_T18;_T1A= *_T19;_T1B= _T1A.f0;if(_T16 > _T1B)goto _TL4E;else{goto _TL4F;}
+_TL4E: _T1C= places;_T1D= _T1C->hd;_T1E= (struct _tuple1*)_T1D;_T1F= *_T1E;{struct Cyc_Lineno_Pos*p=_T1F.f1;_T20= p;
+({__typeof__(Cyc_strdup(source_file))_T35=Cyc_strdup(source_file);_T20->logical_file= _T35;});_T21= p;
+_T21->line= this_line;_T22= p;
+_T22->line_no= line;_T23= p;_T24= 
+Cyc_strlen(this_line);_T25= eol;_T26= places;_T27= _T26->hd;_T28= (struct _tuple1*)_T27;_T29= *_T28;_T2A= _T29.f0;_T2B= _T25 - _T2A;_T2C= (unsigned long)_T2B;_T2D= _T24 - _T2C;_T23->col= (int)_T2D;_T2E= p;_T2F= _T2E->col;
+if(_T2F >= 0)goto _TL52;_T30= p;
+_T30->col= 0;goto _TL53;_TL52: _TL53: _T31= places;
+places= _T31->tl;}goto _TL4D;_TL4F:
 # 142
- line= line + 1;goto _TL3F;_TL41:;}_pop_handler();goto _TL3D;_TL3C: _T33= Cyc_Core_get_exn_thrown();{void*_T36=(void*)_T33;void*_T37;_T37= _T36;{void*y=_T37;
+ line= line + 1;goto _TL3F;_TL41:;}_pop_handler();goto _TL3D;_TL3C: _T32= Cyc_Core_get_exn_thrown();{void*_T35=(void*)_T32;void*_T36;_T36= _T35;{void*y=_T36;
 # 146
 Cyc_file_close(f);_rethrow(y);};}_TL3D:;}}
 # 149

@@ -141,13 +141,17 @@ void _profile_free_region_cleanup(struct _RuntimeStack *handler) {
   _profile_free_region((struct _RegionHandle *)handler, NULL, NULL, 0);
 }
 
+static void _free_region_cleanup(struct _RuntimeStack *handler) {
+  _free_region((struct _RegionHandle *)handler);
+}
+
 void _push_region(struct _RegionHandle *r) {
   // errprintf("pushing region %x\n",(unsigned int)r);
   r->s.tag = LIFO_REGION;
 #ifdef CYC_REGION_PROFILE
   r->s.cleanup = _profile_free_region_cleanup;
 #else
-  r->s.cleanup = (void (*)(struct _RuntimeStack *))_free_region;
+  r->s.cleanup = _free_region_cleanup;
 #endif
   _push_frame((struct _RuntimeStack *)r);
 }
@@ -941,8 +945,9 @@ void Cyc_Core_free_rckey(struct Cyc_Core_DynamicRegion *k) {
 // for the dynamic region, and pass it along with env to the
 // body function pointer, returning the result.
 void *Cyc_Core_open_region(struct Cyc_Core_DynamicRegion *k, void *env,
-                           void *body(struct _RegionHandle *h, void *env)) {
-  return body(&k->h, env);
+                           const struct _CycFn *body) {
+  // `body` is a function value (doc/function-values.md).
+  return ((void *(*)(const struct _CycFn *, void *, void *))body->call)(body, &k->h, env);
 }
 
 // called before each profiled allocation to see if a GC has occurred

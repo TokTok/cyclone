@@ -87,6 +87,14 @@ namespace Toc {
 
     // Globals list
     stringptr_t ? globals;
+
+    // Function values (doc/function-values.md): the functions with a
+    // descriptor in this file.
+    list_t<qvar_t> fn_values;
+    // Whether a function pointer type becomes a C function pointer (in C
+    // declarations) instead of a function value.
+    bool c_fn_ptrs;
+    type_opt_t fn_value_type_cache;
   };
   typedef struct TocContext *toc_context_t;
 

@@ -486,7 +486,8 @@ static bool might_have_effect(exp_t e) {
 // for things like procedure calls or assignments where the result
 // isn't used, and in turn, that's important to avoid generating
 // temps of type "void".
-static exp_t lower_rhs(Toc::toc_context_t ctxt, env_t env, bool effect_only, bool has_target, exp_t e) {
+static exp_t lower_rhs_inner(Toc::toc_context_t ctxt, env_t env, bool effect_only, bool has_target,
+                             exp_t e) {
   exp_t res;
 
   if (e->topt != NULL && Unify::unify(e->topt, void_type))
@@ -740,6 +741,17 @@ static exp_t lower_rhs(Toc::toc_context_t ctxt, env_t env, bool effect_only, boo
     } else
       return res;
   }
+}
+
+// An expression is never the last expression of the statement expression
+// around it. The statements made by lowering it (from a conditional, say)
+// mustn't assign its result to the temporary of that statement expression.
+static exp_t lower_rhs(Toc::toc_context_t ctxt, env_t env, bool effect_only, bool has_target, exp_t e) {
+  let eopt = get_assign_last_exp(env);
+  set_assign_last_exp(env, NULL);
+  let res = lower_rhs_inner(ctxt, env, effect_only, has_target, e);
+  set_assign_last_exp(env, eopt);
+  return res;
 }
 
 // We have problems eliminating multi-dimensional array subscripts

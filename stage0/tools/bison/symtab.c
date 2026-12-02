@@ -83,7 +83,7 @@ Cyc_lastsymbol= bp;_TL10: _T19= Cyc_symtab;_T1A= hashval;_T1B= _check_fat_subscr
 # 128
 return _T1D;}
 # 133
-void Cyc_free_symtab (void){struct _fat_ptr _T0;int _T1;unsigned char*_T2;struct Cyc_bucket**_T3;struct Cyc_bucket*_T4;unsigned _T5;struct Cyc_bucket*_T6;struct _fat_ptr _T7;int _T8;unsigned char*_T9;struct Cyc_bucket**_TA;
+void Cyc_free_symtab (void){struct _fat_ptr _T0;int _T1;unsigned char*_T2;struct Cyc_bucket**_T3;struct Cyc_bucket*_T4;unsigned long long _T5;struct Cyc_bucket*_T6;struct _fat_ptr _T7;int _T8;unsigned char*_T9;struct Cyc_bucket**_TA;
 # 137
 register int i;
 register struct Cyc_bucket*bp;register struct Cyc_bucket*bptmp;
@@ -91,7 +91,7 @@ register struct Cyc_bucket*bp;register struct Cyc_bucket*bptmp;
 i= 0;_TL14: if(i < 1009)goto _TL12;else{goto _TL13;}
 # 142
 _TL12: _T0= Cyc_symtab;_T1= i;_T2= _check_fat_subscript(_T0,sizeof(struct Cyc_bucket*),_T1);_T3= (struct Cyc_bucket**)_T2;bp= *_T3;
-_TL15: _T4= bp;_T5= (unsigned)_T4;if(_T5)goto _TL16;else{goto _TL17;}
+_TL15: _T4= bp;_T5= (unsigned long long)_T4;if(_T5)goto _TL16;else{goto _TL17;}
 # 145
 _TL16: _T6= bp;bptmp= _T6->link;
 # 152

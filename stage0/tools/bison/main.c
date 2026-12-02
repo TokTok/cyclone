@@ -122,6 +122,5 @@ struct _fat_ptr buffer;{struct Cyc_Int_pa_PrintArg_struct _T5;_T5.tag= 1;
 _T5.f1= 32767U;_T1= _T5;}{struct Cyc_Int_pa_PrintArg_struct _T5=_T1;{struct Cyc_String_pa_PrintArg_struct _T6;_T6.tag= 0;_T6.f1= s;_T2= _T6;}{struct Cyc_String_pa_PrintArg_struct _T6=_T2;void*_T7[2];_T7[0]= & _T5;_T7[1]= & _T6;_T3= _tag_fat("limit of %d exceeded, too many %s",sizeof(char),34U);_T4= _tag_fat(_T7,sizeof(void*),2);_T0= Cyc_aprintf(_T3,_T4);}}buffer= _T0;
 Cyc_fatal(buffer);}
 # 188
-void Cyc_berror(struct _fat_ptr s){struct Cyc_String_pa_PrintArg_struct _T0;struct Cyc___cycFILE*_T1;struct _fat_ptr _T2;struct _fat_ptr _T3;int(*_T4)(void);void*(*_T5)(void);{struct Cyc_String_pa_PrintArg_struct _T6;_T6.tag= 0;
-_T6.f1= s;_T0= _T6;}{struct Cyc_String_pa_PrintArg_struct _T6=_T0;void*_T7[1];_T7[0]= & _T6;_T1= Cyc_stderr;_T2= _tag_fat("internal error, %s\n",sizeof(char),20U);_T3= _tag_fat(_T7,sizeof(void*),1);Cyc_fprintf(_T1,_T2,_T3);}_T5= abort;{
-int(*_T6)(void)=(int(*)(void))_T5;_T4= _T6;}_T4();}
+void Cyc_berror(struct _fat_ptr s){struct Cyc_String_pa_PrintArg_struct _T0;struct Cyc___cycFILE*_T1;struct _fat_ptr _T2;struct _fat_ptr _T3;{struct Cyc_String_pa_PrintArg_struct _T4;_T4.tag= 0;
+_T4.f1= s;_T0= _T4;}{struct Cyc_String_pa_PrintArg_struct _T4=_T0;void*_T5[1];_T5[0]= & _T4;_T1= Cyc_stderr;_T2= _tag_fat("internal error, %s\n",sizeof(char),20U);_T3= _tag_fat(_T5,sizeof(void*),1);Cyc_fprintf(_T1,_T2,_T3);}abort();}

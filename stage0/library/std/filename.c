@@ -49,14 +49,14 @@ int i;int j;
 struct _fat_ptr ans;
 int ans_sz;_T9= has_drive_name;
 if(!_T9)goto _TL1A;_TA= filename;_TB= 
-_get_fat_size(_TA,sizeof(char));_TC= _TB + 1U;ans_sz= (int)_TC;_TE= ans_sz;_TF= (unsigned)_TE;{unsigned _T43=_TF + 1U;_T11= _check_times(_T43,sizeof(char));{char*_T44=_cycalloc_atomic(_T11);{unsigned _T45=_T43;unsigned k;k= 0;_TL1F: if(k < _T45)goto _TL1D;else{goto _TL1E;}_TL1D: _T12= k;
+_get_fat_size(_TA,sizeof(char));_TC= _TB + 1U;ans_sz= (int)_TC;_TE= ans_sz;_TF= (unsigned)_TE;{unsigned _T43=_TF + 1U;_T11= _check_times(_T43,sizeof(char));{char*_T44=_cycalloc_atomic(_T11);{unsigned _T45=_T43 - 1U;unsigned k;k= 0;_TL1F: if(k < _T45)goto _TL1D;else{goto _TL1E;}_TL1D: _T12= k;
 _T44[_T12]= '\000';k= k + 1;goto _TL1F;_TL1E: _T44[_T45]= 0;}_T10= (char*)_T44;}_TD= _tag_fat(_T10,sizeof(char),_T43);}ans= _TD;_T13= ans;{struct _fat_ptr _T43=_fat_ptr_plus(_T13,sizeof(char),0);_T14= _T43.curr;_T15= (char*)_T14;{char _T44=*_T15;_T17= ans;{struct _fat_ptr _T45=_fat_ptr_plus(_T17,sizeof(char),1);_T18= _check_fat_subscript(_T45,sizeof(char),0U);_T19= (char*)_T18;{char _T46=*_T19;char _T47='/';_T1A= _get_fat_size(_T45,sizeof(char));if(_T1A!=1U)goto _TL20;if(_T46!=0)goto _TL20;if(_T47==0)goto _TL20;_throw_arraybounds();goto _TL21;_TL20: _TL21: _T1B= _T45.curr;_T1C= (char*)_T1B;*_T1C= _T47;_T16= *_T1C;}}{char _T45=_T16;_T1D= _get_fat_size(_T43,sizeof(char));if(_T1D!=1U)goto _TL22;if(_T44!=0)goto _TL22;if(_T45==0)goto _TL22;_throw_arraybounds();goto _TL23;_TL22: _TL23: _T1E= _T43.curr;_T1F= (char*)_T1E;*_T1F= _T45;}}}_T20= ans;{struct _fat_ptr _T43=_fat_ptr_plus(_T20,sizeof(char),2);_T21= _check_fat_subscript(_T43,sizeof(char),0U);_T22= (char*)_T21;{char _T44=*_T22;_T23= filename;_T24= _T23.curr;_T25= (const char*)_T24;_T26= 
 # 87
 _check_null(_T25);{char _T45=_T26[0];_T27= _get_fat_size(_T43,sizeof(char));if(_T27!=1U)goto _TL24;if(_T44!=0)goto _TL24;if(_T45==0)goto _TL24;_throw_arraybounds();goto _TL25;_TL24: _TL25: _T28= _T43.curr;_T29= (char*)_T28;*_T29= _T45;}}}
 i= 3;
 j= 2;goto _TL1B;
 # 91
-_TL1A: _T2A= filename;_T2B= _get_fat_size(_T2A,sizeof(char));ans_sz= (int)_T2B;_T2D= ans_sz;_T2E= (unsigned)_T2D;{unsigned _T43=_T2E + 1U;_T30= _check_times(_T43,sizeof(char));{char*_T44=_cycalloc_atomic(_T30);{unsigned _T45=_T43;unsigned k;k= 0;_TL29: if(k < _T45)goto _TL27;else{goto _TL28;}_TL27: _T31= k;
+_TL1A: _T2A= filename;_T2B= _get_fat_size(_T2A,sizeof(char));ans_sz= (int)_T2B;_T2D= ans_sz;_T2E= (unsigned)_T2D;{unsigned _T43=_T2E + 1U;_T30= _check_times(_T43,sizeof(char));{char*_T44=_cycalloc_atomic(_T30);{unsigned _T45=_T43 - 1U;unsigned k;k= 0;_TL29: if(k < _T45)goto _TL27;else{goto _TL28;}_TL27: _T31= k;
 _T44[_T31]= '\000';k= k + 1;goto _TL29;_TL28: _T44[_T45]= 0;}_T2F= (char*)_T44;}_T2C= _tag_fat(_T2F,sizeof(char),_T43);}ans= _T2C;
 i= 0;
 j= 0;_TL1B:

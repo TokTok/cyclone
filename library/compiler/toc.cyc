@@ -170,6 +170,10 @@ MAKE_STRING(val);
 MAKE_STRING(_handler_cons);
 MAKE_STRING(handler);
 MAKE_STRING(_RegionHandle);
+MAKE_STRING(_CycFn);
+MAKE_STRING(call);
+MAKE_STRING(code);
+MAKE_STRING(self);
 
 /* Some pre-allocated qvars -- use foo_e for exp that is var "foo".
    NB we must record all of these so that tovc knows about them;
@@ -246,6 +250,12 @@ static type_t fat_ptr_type(toc_context_t ctxt) {
   if (ctxt->fat_ptr_type_cache == NULL)
     ctxt->fat_ptr_type_cache = aggr_type(UnknownAggr(StructA, &_fat_ptr_pr, NULL), NULL);
   return (type_t)ctxt->fat_ptr_type_cache;
+}
+// `const struct _CycFn *`, the C type of a function value.
+static type_t fn_value_type(toc_context_t ctxt) {
+  if (ctxt->fn_value_type_cache == NULL)
+    ctxt->fn_value_type_cache = cstar_type(strct(_CycFn_sp), const_tqual(0));
+  return (type_t)ctxt->fn_value_type_cache;
 }
 static type_t rgn_type(toc_context_t ctxt) {
   if (ctxt->rgn_type_cache == NULL)
@@ -717,6 +727,15 @@ static type_t trans_type(toc_context_t ctxt, type_t t) {
     case &AppType(&DatatypeFieldCon(_), _):
       toc_impos("unresolved DatatypeFieldType");
     case &PointerType(PtrInfo(t2, tq, PtrAtts(_, _, bnds, ...))):
+      // A function pointer is a function value, except in C declarations.
+      switch (compress(t2)) {
+        case &FnType(_):
+          if (!ctxt->c_fn_ptrs)
+            return fn_value_type(ctxt);
+          break;
+        default:
+          break;
+      }
       // t2? maps to struct fat_ptr.
       // t2* and t2@ map to t2*.  Regions and zero-term are irrelevant.
       t2 = trans_type(ctxt, t2);
@@ -1702,6 +1721,383 @@ static raw_exp_t tagged_union_assignop(toc_context_t ctxt, exp_t e1, type_t e1_c
   return stmt_exp_r(s1);
 }
 
+// Convert `e` from one C type to another where one of them is erased (a type
+// variable is `void *` in C). An `int` goes through `long`, so it has the width
+// of a pointer and keeps its value both ways.
+static exp_t erasure_cast(type_t to, type_t from, exp_t e) {
+  if (Tcutil::typecmp(to, from) == 0)
+    return e;
+  if (Tcutil::is_integral_type(to) != Tcutil::is_integral_type(from))
+    e = set_type(cast_exp(slong_type, e, false, No_coercion, DL), slong_type);
+  return set_type(cast_exp(to, e, false, No_coercion, DL), to);
+}
+
+// The parameters and the return type of a C function type, or of a pointer to
+// one.
+static $(list_t<$(var_opt_t, tqual_t, type_t) @>, type_t) fn_params_and_return(type_t t) {
+  switch (compress(t)) {
+    case &PointerType(PtrInfo{elt, ...}):
+      return fn_params_and_return(elt);
+    case &FnType(FnInfo{_, _, _, ret, args, ...}):
+      return $(args, ret);
+    default:
+      toc_impos("fn_params_and_return: not a function type ", t);
+  }
+}
+
+// The function type of a function or a function pointer type.
+static type_t fn_type_of(type_t t) {
+  switch (compress(t)) {
+    case &PointerType(PtrInfo{elt, ...}):
+      return fn_type_of(elt);
+    case &FnType(_):
+      return t;
+    default:
+      toc_impos("fn_type_of: not a function type ", t);
+  }
+}
+
+// The type of the Cyclone varargs of a function type, or of a pointer to one.
+static type_t vararg_type(type_t t) {
+  switch (compress(t)) {
+    case &PointerType(PtrInfo{elt, ...}):
+      return vararg_type(elt);
+    case &FnType(FnInfo{_, _, _, _, _, _, &VarargInfo{_, _, vt, _}, ...}):
+      return vt;
+    default:
+      toc_impos("vararg_type: no Cyclone varargs in ", t);
+  }
+}
+
+// The C type of the Cyclone varargs that `f` takes, which is the erased type if
+// `f` is (an instantiation of) a polymorphic function.
+static type_t c_vararg_type(toc_context_t ctxt, exp_t f) {
+  switch (f->r) {
+    case &Instantiate_e(f2, _):
+      return c_vararg_type(ctxt, f2);
+    default:
+      return typ_to_c(ctxt, vararg_type((type_t)f->topt));
+  }
+}
+
+// A call to an instantiation of a polymorphic function calls the function
+// itself. A call through a pointer cast to the instantiated type would reach the
+// function through a pointer to the wrong type. If `e1` is such an
+// instantiation, make it the polymorphic function and return the instantiated
+// type.
+static type_opt_t uninstantiate(toc_context_t ctxt, exp_t e1) {
+  switch (e1->r) {
+    case &Instantiate_e(e2, _):
+      if (Tcutil::typecmp(typ_to_c(ctxt, fn_type_of((type_t)e1->topt)),
+                          typ_to_c(ctxt, fn_type_of((type_t)e2->topt))) == 0)
+        return NULL;
+      let inst = e1->topt;
+      *e1      = *e2;
+      return inst;
+    default:
+      return NULL;
+  }
+}
+
+// A call of `f` with `args`, which `f` takes as its own (erased) parameter
+// types. The result is converted back to `result_type`.
+static exp_t call_uninstantiated(toc_context_t ctxt, exp_t f, list_t<exp_t> args, type_t inst,
+                                 type_t result_type) {
+  let $(inst_params, _)   = fn_params_and_return(typ_to_c(ctxt, fn_type_of(inst)));
+  let $(params, ret_type) = fn_params_and_return((type_t)f->topt);
+  list_t<exp_t> new_args  = NULL;
+  for (; args != NULL; args = args->tl) {
+    exp_t arg = args->hd;
+    // C varargs past the parameters keep their own types.
+    if (params != NULL && inst_params != NULL) {
+      arg         = erasure_cast((*params->hd)[2], (*inst_params->hd)[2], arg);
+      params      = params->tl;
+      inst_params = inst_params->tl;
+    }
+    new_args = new List(arg, new_args);
+  }
+  let call = set_type(fncall_exp(f, List::imp_rev(new_args), DL), ret_type);
+  return is_void_type(result_type) ? call : erasure_cast(result_type, ret_type, call);
+}
+
+// Function values (doc/function-values.md).
+
+// The C type of `t` in C declarations, where a function pointer is a C function
+// pointer, not a function value.
+static type_t typ_to_c_raw(toc_context_t ctxt, type_t t) {
+  let saved       = ctxt->c_fn_ptrs;
+  ctxt->c_fn_ptrs = true;
+  let c           = typ_to_c(ctxt, t);
+  ctxt->c_fn_ptrs = saved;
+  return c;
+}
+
+static bool is_c_name(qvar_t q) {
+  switch ((*q)[0]) {
+    case {.C_n = _}:
+      return true;
+    default:
+      return false;
+  }
+}
+
+// Look through instantiations for the function that `e` names. Return the name,
+// the storage class and whether it's a C function, or NULL.
+static $(qvar_t, scope_t, bool) *named_function(exp_t e) {
+  switch (e->r) {
+    case &Instantiate_e(e2, _):
+      return named_function(e2);
+    case &NoInstantiate_e(e2):
+      return named_function(e2);
+    case &Var_e(&Funname_b(fd)):
+      if (fd->fn_vardecl != NULL)
+        toc_impos("an inner function used as a value: ", fd->name);
+      return new $(fd->name, fd->sc, fd->sc == ExternC || is_c_name(fd->name));
+    case &Var_e(&Global_b(vd)):
+      switch (compress(vd->type)) {
+        case &FnType(_):
+          return new $(vd->name, vd->sc, vd->sc == ExternC || is_c_name(vd->name));
+        default:
+          return NULL;
+      }
+    default:
+      return NULL;
+  }
+}
+
+static fn_info_t fn_type_info(type_t t) {
+  switch (compress(t)) {
+    case &FnType(i):
+      return i;
+    default:
+      toc_impos("fn_type_info: not a function type ", t);
+  }
+}
+
+static bool is_c_fn_ptr(type_t t) {
+  switch (compress(t)) {
+    case &PointerType(PtrInfo{elt, ...}):
+      switch (compress(elt)) {
+        case &FnType(_):
+          return true;
+        default:
+          return false;
+      }
+    default:
+      return false;
+  }
+}
+
+// The universal form of a C type: pointers and the integers that can stand for
+// a type variable become `void *`.
+static type_t universal_type(toc_context_t ctxt, type_t t) {
+  switch (compress(t)) {
+    case &PointerType(_):
+      return void_star_type(ctxt);
+    case &AppType(&IntCon(_, sz), _):
+      return (sz == Int_sz || sz == Long_sz) ? void_star_type(ctxt) : t;
+    default:
+      return t;
+  }
+}
+
+// `void (*)(void)`, the type the members of a descriptor are stored as.
+static type_t code_ptr_type() {
+  list_t<$(var_opt_t, tqual_t, type_t) @> args = new List(new $(NULL, empty_tqual(0), void_type), NULL);
+  return cstar_type(function_type(NULL, NULL, empty_tqual(0), void_type, args, false, NULL, NULL, NULL,
+                                  NULL, NULL, NULL, NULL, NULL),
+                    empty_tqual(0));
+}
+
+// The type of an entry point for the C function type `fn_c`: the descriptor,
+// then everything in universal form.
+static type_t entry_type(toc_context_t ctxt, type_t fn_c) {
+  let $(params, ret) = fn_params_and_return(fn_c);
+  list_t<$(var_opt_t, tqual_t, type_t) @> args =
+      new List(new $((var_opt_t)self_sp, empty_tqual(0), fn_value_type(ctxt)), NULL);
+  for (; params != NULL; params = params->tl)
+    args = new List(new $((*params->hd)[0], empty_tqual(0), universal_type(ctxt, (*params->hd)[2])), args);
+  let u_ret = is_void_type(ret) ? ret : universal_type(ctxt, ret);
+  return function_type(NULL, NULL, empty_tqual(0), u_ret, imp_rev(args), false, NULL, NULL, NULL, NULL,
+                       NULL, NULL, NULL, NULL);
+}
+
+static qvar_t suffixed(qvar_t q, string_t suffix) {
+  return new $((*q)[0], new (string_t) aprintf("%s%s", *(*q)[1], suffix));
+}
+
+// Declare the entry point and the descriptor of the function `name` with C type
+// `fn_c`. Both are weak, so the program has one descriptor per function and `==`
+// works across files. A static function gets static ones.
+static void declare_fn_value(toc_context_t ctxt, qvar_t name, scope_t sc, type_t fn_c) {
+  if (fn_type_info(fn_c).c_varargs)
+    toc_impos("a C varargs function used as a value: ", name);
+  let is_static = sc == Static;
+  let pub_sc    = is_static ? Static : Public;
+  let weak      = is_static ? NULL : new List((attribute_t)&Atts::Weak_att_val, NULL);
+
+  // A prototype of the function. Its definition may come later in the file.
+  let proto = new_vardecl(0, name, fn_c, NULL, NULL);
+  proto->sc = is_static ? Static : Extern;
+  ctxt->result_decls = new List(new_decl(new Var_d(proto), 0), ctxt->result_decls);
+
+  // The entry point converts its arguments and calls the function.
+  let entry_name     = suffixed(name, "__entry");
+  let entry_c        = entry_type(ctxt, fn_c);
+  let $(params, ret) = fn_params_and_return(fn_c);
+  let $(u_params, u_ret) = fn_params_and_return(entry_c);
+  u_params           = u_params->tl;  // self
+  list_t<exp_t> args = NULL;
+  for (int i = 0; params != NULL; params = params->tl, u_params = u_params->tl, ++i) {
+    let p_type = (*params->hd)[2];
+    let u_type = (*u_params->hd)[2];
+    let a_name = new (string_t) aprintf("a%d", i);
+    (*u_params->hd)[0] = a_name;
+    exp_t arg = set_type(var_exp(new $(Loc_n(), a_name), 0), u_type);
+    if (is_c_fn_ptr(p_type))
+      // A C function taking a function pointer gets the function itself.
+      arg = cast_it(p_type, set_type(aggrarrow_exp(cast_it(fn_value_type(ctxt), arg), code_sp, 0),
+                                     code_ptr_type()));
+    else
+      arg = erasure_cast(p_type, u_type, arg);
+    args = new List(arg, args);
+  }
+  let call = set_type(fncall_exp(set_type(var_exp(name, 0), cstar_type(fn_c, empty_tqual(0))),
+                                 imp_rev(args), 0),
+                      ret);
+  stmt_t body;
+  if (is_void_type(ret))
+    body = exp_stmt(call, 0);
+  else if (is_c_fn_ptr(ret))
+    toc_impos("a C function returning a function pointer used as a value: ", name);
+  else
+    body = return_stmt(erasure_cast(u_ret, ret, call), 0);
+  let entry_info = fn_type_info(entry_c);
+  entry_info.attributes = weak;
+  let entry = new Fndecl{.sc = pub_sc, .is_inline = false, .name = entry_name, .body = body,
+                         .i = entry_info, .cached_type = NULL, .param_vardecls = NULL,
+                         .fn_vardecl = NULL, .orig_scope = ExternC, .escapes = false};
+  ctxt->result_decls = new List(new_decl(new Fn_d(entry), 0), ctxt->result_decls);
+
+  // The descriptor.
+  let entry_ptr = set_type(var_exp(entry_name, 0), cstar_type(entry_c, empty_tqual(0)));
+  let code_ptr  = set_type(var_exp(name, 0), cstar_type(fn_c, empty_tqual(0)));
+  let init      = unresolvedmem_exp(NULL, list(new $(NULL, cast_it(code_ptr_type(), entry_ptr)),
+                                               new $(NULL, cast_it(code_ptr_type(), code_ptr))),
+                                    0);
+  let desc        = new_vardecl(0, suffixed(name, "__fn"), strct(_CycFn_sp), init, NULL);
+  desc->sc        = pub_sc;
+  desc->tq        = const_tqual(0);
+  desc->attributes = weak;
+  ctxt->result_decls = new List(new_decl(new Var_d(desc), 0), ctxt->result_decls);
+}
+
+// Return the address of the descriptor of the function `f`. `fn_type` is the
+// Cyclone function type of `f`.
+static exp_t fn_value(toc_context_t ctxt, $(qvar_t, scope_t, bool) @f, type_t fn_type) {
+  let &$(name, sc, is_c) = f;
+  bool declared = false;
+  for (let fs = ctxt->fn_values; fs != NULL; fs = fs->tl)
+    if (qvar_cmp(fs->hd, name) == 0)
+      declared = true;
+  if (!declared) {
+    let fn_c = is_c ? typ_to_c_raw(ctxt, fn_type) : typ_to_c(ctxt, fn_type);
+    declare_fn_value(ctxt, name, sc, fn_c);
+    ctxt->fn_values = new List(name, ctxt->fn_values);
+  }
+  let desc = set_type(var_exp(suffixed(name, "__fn"), 0), strct(_CycFn_sp));
+  return set_type(address_exp(desc, 0), fn_value_type(ctxt));
+}
+
+// A call of the function value `f` (already translated) through its entry
+// point. `fn_type` is the Cyclone function type at the call. The arguments
+// convert from the parameter types of `fn_type` to the universal form, and the
+// result converts back to `result_type`.
+static exp_t call_fn_value(toc_context_t ctxt, exp_t f, list_t<exp_t> args, type_t fn_type,
+                           type_t result_type) {
+  let fn_c           = typ_to_c(ctxt, fn_type);
+  let entry_c        = entry_type(ctxt, fn_c);
+  let $(params, _)   = fn_params_and_return(fn_c);
+  let $(u_params, u_ret) = fn_params_and_return(entry_c);
+  u_params           = u_params->tl;  // self
+
+  // Evaluate `f` once.
+  qvar_opt_t tmp = NULL;
+  exp_t self;
+  switch (f->r) {
+    case &Var_e(_):
+      self = f;
+      break;
+    default:
+      tmp  = temp_var(ctxt);
+      self = set_type(var_exp((qvar_t)tmp, 0), fn_value_type(ctxt));
+      break;
+  }
+  list_t<exp_t> u_args = NULL;
+  for (; args != NULL; args = args->tl) {
+    if (params == NULL || u_params == NULL)
+      toc_impos("call_fn_value: too many arguments");
+    u_args   = new List(erasure_cast((*u_params->hd)[2], (*params->hd)[2], args->hd), u_args);
+    params   = params->tl;
+    u_params = u_params->tl;
+  }
+  let entry = cast_it(cstar_type(entry_c, empty_tqual(0)),
+                      set_type(aggrarrow_exp(self, call_sp, 0), code_ptr_type()));
+  let call  = set_type(fncall_exp(entry, new List(deep_copy(self), imp_rev(u_args)), 0), u_ret);
+  exp_t res = is_void_type(result_type) ? call : erasure_cast(result_type, u_ret, call);
+  if (tmp == NULL)
+    return res;
+  return set_type(stmt_exp(declare_stmt((qvar_t)tmp, fn_value_type(ctxt), f, exp_stmt(res, 0), 0), 0),
+                  result_type);
+}
+
+// Translate the callee of a direct call of the named function `e1`: it stays
+// the function itself (instantiation aside), with its own C type.
+static void direct_callee_to_c(toc_context_t ctxt, exp_t e1, bool is_c) {
+  switch (e1->r) {
+    case &Instantiate_e(e2, _):
+      fallthru(e2);
+    case &NoInstantiate_e(e2):
+      *e1 = *e2;
+      direct_callee_to_c(ctxt, e1, is_c);
+      return;
+    default:
+      break;
+  }
+  let fn_type = fn_type_of((type_t)e1->topt);
+  let fn_c    = is_c ? typ_to_c_raw(ctxt, fn_type) : typ_to_c(ctxt, fn_type);
+  e1->topt    = cstar_type(fn_c, empty_tqual(0));
+}
+
+// Translate the arguments of a direct call of a function with C type `fn_ptr_c`.
+// If a C function takes a C function pointer, a named function stays itself and
+// a function value passes `code`.
+static void args_to_c(env_t nv, list_t<exp_t> args, type_t fn_ptr_c) {
+  let $(params, _) = fn_params_and_return(fn_ptr_c);
+  for (; args != NULL; args = args->tl) {
+    exp_t arg = args->hd;
+    if (params != NULL && is_c_fn_ptr((*params->hd)[2])) {
+      let p_type = (*params->hd)[2];
+      let f      = named_function(arg);
+      if (f != NULL) {
+        let &$(_, _, is_c) = (_ @)f;
+        direct_callee_to_c(nv->ctxt, arg, is_c);
+      } else {
+        exp_to_c(nv, arg);
+        let code = set_type(aggrarrow_exp(deep_copy(arg), code_sp, 0), code_ptr_type());
+        arg->r   = code->r;
+        arg->topt = code->topt;
+      }
+      let c  = cast_it(p_type, deep_copy(arg));
+      arg->r = c->r;
+      arg->topt = p_type;
+    } else
+      exp_to_c(nv, arg);
+    if (params != NULL)
+      params = params->tl;
+  }
+}
+
 void exp_to_c(env_t nv, exp_t e) {
   if (e->topt == NULL)
     Warn::impos_loc2(e->loc, "exp_to_c: no type for ", e);
@@ -1740,6 +2136,12 @@ void exp_to_c(env_t nv, exp_t e) {
     case &Const_e(_):
       break;
     case &Var_e(_):
+      // A function used as a value is the address of its descriptor.
+      let f = named_function(e);
+      if (f != NULL) {
+        e->r    = fn_value(nv->ctxt, (_ @)f, fn_type_of(old_typ))->r;
+        e->topt = fn_value_type(nv->ctxt);
+      }
       break;
     case &Assert_e(e1, static_only, do_check):
       if (static_only || !do_check)
@@ -2088,12 +2490,25 @@ void exp_to_c(env_t nv, exp_t e) {
       exp_to_c(nv, e2);
       break;
     case &FnCall_e(e1, es, NULL, _):
-      type_t e1_typ = (type_t)e1->topt;
-      exp_to_c(nv, e1);
+      type_t e1_typ       = (type_t)e1->topt;
       did_inserted_checks = true;
-      if (do_null_check(e))
-        e1->r = fncall_exp_dl(_check_null_e, deep_copy(e1))->r;
-      List::iter_c(exp_to_c, nv, es);
+      let f               = named_function(e1);
+      if (f != NULL) {
+        // A direct call of a function by name.
+        let inst         = uninstantiate(nv->ctxt, e1);
+        let &$(_, _, is_c) = (_ @)f;
+        direct_callee_to_c(nv->ctxt, e1, is_c);
+        args_to_c(nv, es, (type_t)e1->topt);
+        if (inst != NULL)
+          e->r = call_uninstantiated(nv->ctxt, e1, es, (type_t)inst, (type_t)e->topt)->r;
+      } else {
+        // A call of a function value.
+        exp_to_c(nv, e1);
+        if (do_null_check(e))
+          e1->r = fncall_exp_dl(_check_null_e, deep_copy(e1))->r;
+        List::iter_c(exp_to_c, nv, es);
+        e->r = call_fn_value(nv->ctxt, e1, es, fn_type_of(e1_typ), (type_t)e->topt)->r;
+      }
       break;
     case &FnCall_e(e1, es, &VarargCallInfo{num_varargs, injectors, vai}, _):
       // if vai->inject:
@@ -2105,10 +2520,13 @@ void exp_to_c(env_t nv, exp_t e) {
       //    t argv[num_varargs] = {es[n-num_varargs+1], ..., es[n]};
       // e1(es[0], ..., es[n-num_varargs], tag_fat(argv, sizeof(t),
       // num_varargs));
+      let f    = named_function(e1);
+      let inst = f != NULL ? uninstantiate(nv->ctxt, e1) : NULL;
       TOC_RGN(nv, r) {
         let $(argv, argvexp)  = temp_var_and_exp(nv->ctxt);
         exp_t num_varargs_exp = set_type(signed_int_exp(num_varargs, DL), sint_type);
-        type_t cva_type       = typ_to_c(nv->ctxt, vai->type);
+        type_t inst_cva_type  = typ_to_c(nv->ctxt, vai->type);
+        type_t cva_type       = c_vararg_type(nv->ctxt, e1);
         type_t arr_type       = array_type(cva_type, mt_tq, num_varargs_exp, false_type, DL);
 
         int num_args     = List::length(es);
@@ -2129,16 +2547,26 @@ void exp_to_c(env_t nv, exp_t e) {
             new_args);
         new_args = imp_rev(new_args);
         // make the function call
-        type_t e1_typ = (type_t)e1->topt;
-        exp_to_c(nv, e1);
+        type_t e1_typ       = (type_t)e1->topt;
         did_inserted_checks = true;
-        if (do_null_check(e))
-          e1->r = fncall_exp_dl(_check_null_e, deep_copy(e1))->r;
+        exp_t call;
+        if (f != NULL) {
+          let &$(_, _, is_c) = (_ @)f;
+          direct_callee_to_c(nv->ctxt, e1, is_c);
+          call = inst != NULL
+                     ? call_uninstantiated(nv->ctxt, e1, new_args, (type_t)inst, (type_t)e->topt)
+                     : set_type(fncall_exp(e1, new_args, DL), (type_t)e->topt);
+        } else {
+          exp_to_c(nv, e1);
+          if (do_null_check(e))
+            e1->r = fncall_exp_dl(_check_null_e, deep_copy(e1))->r;
+          call = call_fn_value(nv->ctxt, e1, new_args, fn_type_of(e1_typ), (type_t)e->topt);
+        }
         if (num_varargs == 0) {
-          e->r = fncall_exp(e1, new_args, DL)->r;
+          e->r = call->r;
           break;
         }
-        stmt_t s = exp_stmt(set_type(fncall_exp(e1, new_args, DL), typ_to_c(nv->ctxt, (type_t)e->topt)), DL);
+        stmt_t s = exp_stmt(call, DL);
 
         // make the declarations and prepend them
         if (vai->inject) {
@@ -2204,7 +2632,7 @@ void exp_to_c(env_t nv, exp_t e) {
           list_t<exp_t> array_args = NULL;
           for (; es != NULL; es = es->tl) {
             exp_to_c(nv, es->hd);
-            array_args = new List(es->hd, array_args);
+            array_args = new List(erasure_cast(cva_type, inst_cva_type, es->hd), array_args);
           }
           let init = set_type(array_exp(imp_rev(array_args), DL), arr_type);
           s        = declare_stmt(argv, arr_type, init, s, DL);
@@ -2437,6 +2865,12 @@ void exp_to_c(env_t nv, exp_t e) {
       break;
 
     case &Address_e(e1):  // FIX: support & e as malloc-and-initialize?
+      // So is the address of a function.
+      let f = named_function(e1);
+      if (f != NULL) {
+        e->r = fn_value(nv->ctxt, (_ @)f, fn_type_of((type_t)e1->topt))->r;
+        break;
+      }
       set_lhs(nv, true);
       exp_to_c(nv, e1);
       set_lhs(nv, false);
@@ -4689,6 +5123,8 @@ static void decls_to_c(env_t nv, list_t<decl_t> ds, bool cinclude) {
     switch (d->r) {
       case &Var_d(vd):
         let c_name = vd->name;
+        // C declarations keep C function pointers.
+        let c_decl = vd->sc == ExternC || cinclude;
         // strip any namespace from an extern C declaration
         if (vd->sc == ExternC)
           c_name = new $(Abs_n(NULL, true), (*c_name)[1]);
@@ -4702,7 +5138,7 @@ static void decls_to_c(env_t nv, list_t<decl_t> ds, bool cinclude) {
         }
         vd->name     = c_name;
         vd->sc       = scope_to_c(vd->sc);
-        vd->type     = trans_type(ctxt, vd->type);
+        vd->type     = c_decl ? typ_to_c_raw(ctxt, vd->type) : trans_type(ctxt, vd->type);
         ctxt->result_decls = new List(d, ctxt->result_decls);
         break;
       case &Fn_d(fd):
@@ -4790,7 +5226,10 @@ toc_context_t Toc_Ctx_create() {
     .aqualt_type_cache = NULL,
     .aliasable_qual_exp_cache = NULL,
     .get_exn_thrown_exp_cache = NULL,
-    .globals = NULL
+    .globals = NULL,
+    .fn_values = NULL,
+    .c_fn_ptrs = false,
+    .fn_value_type_cache = NULL
   };
 
   //  let RealNewDynamicRegion{dyn} = real_new_rckey();

@@ -10,7 +10,7 @@ extern struct _fat_ptr Cyc_rlhs;
 # 32 "cyclone/tools/bison/derives.cyc"
 struct _fat_ptr Cyc_derives;
 # 35
-void Cyc_set_derives (void){struct _fat_ptr _T0;int _T1;struct Cyc_shorts_tag**_T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;int _T6;struct _fat_ptr _T7;int _T8;struct Cyc_shorts_tag*_T9;unsigned _TA;unsigned _TB;unsigned _TC;struct _fat_ptr _TD;int _TE;unsigned char*_TF;short*_T10;short _T11;struct _fat_ptr _T12;unsigned char*_T13;struct Cyc_shorts_tag*_T14;struct _fat_ptr _T15;int _T16;unsigned char*_T17;struct Cyc_shorts_tag**_T18;struct _fat_ptr _T19;unsigned char*_T1A;struct Cyc_shorts_tag*_T1B;int _T1C;struct _fat_ptr _T1D;unsigned char*_T1E;struct Cyc_shorts_tag**_T1F;int _T20;struct _fat_ptr _T21;unsigned char*_T22;struct _fat_ptr*_T23;struct _fat_ptr _T24;int _T25;struct _fat_ptr*_T26;unsigned _T27;unsigned _T28;struct _fat_ptr _T29;struct _fat_ptr _T2A;int _T2B;struct _fat_ptr _T2C;int _T2D;short*_T2E;unsigned _T2F;unsigned _T30;struct _fat_ptr _T31;int _T32;unsigned char*_T33;struct _fat_ptr*_T34;struct _fat_ptr _T35;int _T36;unsigned char*_T37;struct Cyc_shorts_tag**_T38;struct Cyc_shorts_tag*_T39;unsigned _T3A;struct _fat_ptr*_T3B;struct _fat_ptr _T3C;unsigned char*_T3D;short*_T3E;struct Cyc_shorts_tag*_T3F;struct Cyc_shorts_tag*_T40;struct _fat_ptr*_T41;struct _fat_ptr _T42;unsigned char*_T43;short*_T44;struct _fat_ptr _T45;int _T46;
+void Cyc_set_derives (void){struct _fat_ptr _T0;int _T1;struct Cyc_shorts_tag**_T2;unsigned _T3;unsigned _T4;struct _fat_ptr _T5;int _T6;struct _fat_ptr _T7;int _T8;struct Cyc_shorts_tag*_T9;unsigned _TA;unsigned _TB;unsigned _TC;struct _fat_ptr _TD;int _TE;unsigned char*_TF;short*_T10;short _T11;struct _fat_ptr _T12;unsigned char*_T13;struct Cyc_shorts_tag*_T14;struct _fat_ptr _T15;int _T16;unsigned char*_T17;struct Cyc_shorts_tag**_T18;struct _fat_ptr _T19;unsigned char*_T1A;struct Cyc_shorts_tag*_T1B;int _T1C;struct _fat_ptr _T1D;unsigned char*_T1E;struct Cyc_shorts_tag**_T1F;int _T20;struct _fat_ptr _T21;unsigned char*_T22;struct _fat_ptr*_T23;struct _fat_ptr _T24;int _T25;struct _fat_ptr*_T26;unsigned _T27;unsigned _T28;struct _fat_ptr _T29;struct _fat_ptr _T2A;int _T2B;struct _fat_ptr _T2C;int _T2D;short*_T2E;unsigned _T2F;unsigned _T30;struct _fat_ptr _T31;int _T32;unsigned char*_T33;struct _fat_ptr*_T34;struct _fat_ptr _T35;int _T36;unsigned char*_T37;struct Cyc_shorts_tag**_T38;struct Cyc_shorts_tag*_T39;unsigned long long _T3A;struct _fat_ptr*_T3B;struct _fat_ptr _T3C;unsigned char*_T3D;short*_T3E;struct Cyc_shorts_tag*_T3F;struct Cyc_shorts_tag*_T40;struct _fat_ptr*_T41;struct _fat_ptr _T42;unsigned char*_T43;short*_T44;struct _fat_ptr _T45;int _T46;
 # 38
 register int i;
 register int lhs;
@@ -45,7 +45,7 @@ i= Cyc_ntokens;_TL19: if(i < Cyc_nsyms)goto _TL17;else{goto _TL18;}
 # 69
 _TL17: _T31= Cyc_derives;_T32= i;_T33= _check_fat_subscript(_T31,sizeof(struct _fat_ptr),_T32);_T34= (struct _fat_ptr*)_T33;*_T34= q;_T35= dset;_T36= i;_T37= _check_fat_subscript(_T35,sizeof(struct Cyc_shorts_tag*),_T36);_T38= (struct Cyc_shorts_tag**)_T37;
 p1= *_T38;
-_TL1A: _T39= p1;_T3A= (unsigned)_T39;if(_T3A)goto _TL1B;else{goto _TL1C;}
+_TL1A: _T39= p1;_T3A= (unsigned long long)_T39;if(_T3A)goto _TL1B;else{goto _TL1C;}
 # 73
 _TL1B: _T3B= & q;_T3C= _fat_ptr_inplace_plus_post(_T3B,sizeof(short),1);_T3D= _check_fat_subscript(_T3C,sizeof(short),0U);_T3E= (short*)_T3D;_T3F= p1;*_T3E= _T3F->value;_T40= p1;
 p1= _T40->next;goto _TL1A;_TL1C: _T41= & q;_T42= 

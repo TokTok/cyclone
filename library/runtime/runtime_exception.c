@@ -72,7 +72,7 @@ void _pop_handler() {
 }
 
 // FIX: would be better to support a real closure here
-static int (*uncaught_fun)() = NULL;
+static const struct _CycFn *uncaught_fun = NULL;  // a function value
 struct _handler_cons top_handler;
 static int in_uncaught_fun = 0;  // avoid infinite exception chain
 
@@ -82,7 +82,7 @@ const char *Cyc_Core_get_exn_filename() { return _exn_filename; }
 int Cyc_Core_get_exn_lineno() { return _exn_lineno; }
 const char *Cyc_Core_get_exn_name(void *x) { return *(char **)x; }
 
-void Cyc_Core_set_uncaught_exn_fun(int f()) { uncaught_fun = f; }
+void Cyc_Core_set_uncaught_exn_fun(const struct _CycFn *f) { uncaught_fun = f; }
 
 // Called by main to set the topmost exception handler
 void _set_top_handler() {
@@ -120,7 +120,7 @@ void *_throw_fn(void *e, const char *filename, unsigned lineno) {
   if (my_handler->handler == top_handler.handler && !in_uncaught_fun) {
     in_uncaught_fun = 1;
     if (uncaught_fun)
-      uncaught_fun();
+      ((void *(*)(const struct _CycFn *))uncaught_fun->call)(uncaught_fun);
   }
   longjmp(my_handler->handler, 1);
   return NULL;  // unreached

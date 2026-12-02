@@ -78,8 +78,8 @@ extern struct Cyc___cycFILE*Cyc_stderr;struct Cyc_String_pa_PrintArg_struct{int 
 # 75
 extern struct _fat_ptr Cyc_aprintf(struct _fat_ptr,struct _fat_ptr);
 # 100
-extern int Cyc_fprintf(struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr);struct Cyc_Dict_T;struct Cyc_Dict_Dict{int(*rel)(void*,void*);struct _RegionHandle*r;const struct Cyc_Dict_T*t;};struct Cyc_Set_Set;struct Cyc_Xarray_Xarray{struct _fat_ptr elmts;int num_elmts;};struct Cyc_Toc_TocState{struct Cyc_List_List**tuple_types;struct Cyc_List_List**anon_aggr_types;struct Cyc_Dict_Dict*aggrs_so_far;struct Cyc_List_List**abs_struct_types;struct Cyc_Set_Set**datatypes_so_far;struct Cyc_Dict_Dict*xdatatypes_so_far;struct Cyc_Dict_Dict*qvar_tags;struct Cyc_Xarray_Xarray*temp_labels;};struct Cyc_Toc_TocStateWrap{struct Cyc_Core_DynamicRegion*dyn;struct Cyc_Toc_TocState*state;};struct Cyc_Toc_TocContext{struct Cyc_List_List*result_decls;struct Cyc_Hashtable_Table**pop_tables;struct Cyc_Hashtable_Table**fn_pop_table;int tuple_type_counter;int temp_var_counter;int fresh_label_counter;struct Cyc_Toc_TocStateWrap*toc_state;struct Cyc_List_List*tagged_union_cache;void*void_star_type_cache;void*fat_ptr_type_cache;void*rgn_type_cache;void*aqualt_type_cache;struct Cyc_Absyn_Exp*aliasable_qual_exp_cache;struct Cyc_Absyn_Exp*get_exn_thrown_exp_cache;struct _fat_ptr globals;};
-# 122 "cyclone/library/compiler/toc.h"
+extern int Cyc_fprintf(struct Cyc___cycFILE*,struct _fat_ptr,struct _fat_ptr);struct Cyc_Dict_T;struct Cyc_Dict_Dict{const struct _CycFn*rel;struct _RegionHandle*r;const struct Cyc_Dict_T*t;};struct Cyc_Set_Set;struct Cyc_Xarray_Xarray{struct _fat_ptr elmts;int num_elmts;};struct Cyc_Toc_TocState{struct Cyc_List_List**tuple_types;struct Cyc_List_List**anon_aggr_types;struct Cyc_Dict_Dict*aggrs_so_far;struct Cyc_List_List**abs_struct_types;struct Cyc_Set_Set**datatypes_so_far;struct Cyc_Dict_Dict*xdatatypes_so_far;struct Cyc_Dict_Dict*qvar_tags;struct Cyc_Xarray_Xarray*temp_labels;};struct Cyc_Toc_TocStateWrap{struct Cyc_Core_DynamicRegion*dyn;struct Cyc_Toc_TocState*state;};struct Cyc_Toc_TocContext{struct Cyc_List_List*result_decls;struct Cyc_Hashtable_Table**pop_tables;struct Cyc_Hashtable_Table**fn_pop_table;int tuple_type_counter;int temp_var_counter;int fresh_label_counter;struct Cyc_Toc_TocStateWrap*toc_state;struct Cyc_List_List*tagged_union_cache;void*void_star_type_cache;void*fat_ptr_type_cache;void*rgn_type_cache;void*aqualt_type_cache;struct Cyc_Absyn_Exp*aliasable_qual_exp_cache;struct Cyc_Absyn_Exp*get_exn_thrown_exp_cache;struct _fat_ptr globals;struct Cyc_List_List*fn_values;long c_fn_ptrs;void*fn_value_type_cache;};
+# 130 "cyclone/library/compiler/toc.h"
 struct _tuple0*Cyc_Toc_temp_var(struct Cyc_Toc_TocContext*);
 # 63 "cyclone/library/compiler/absynpp.h"
 struct _fat_ptr Cyc_Absynpp_typ2string(void*);
@@ -240,36 +240,36 @@ static void Cyc_Lower_lower_cond(struct Cyc_Toc_TocContext*,struct Cyc_Lower_Env
 static struct _fat_ptr*Cyc_Lower_lower_true(struct Cyc_Toc_TocContext*,struct Cyc_Lower_Env*,struct Cyc_Absyn_Exp*,struct _fat_ptr*,unsigned);
 static struct Cyc_Absyn_Fndecl*Cyc_Lower_lower_fn(struct Cyc_Toc_TocContext*,struct Cyc_Absyn_Fndecl*);struct _tuple15{struct _fat_ptr*f0;struct _fat_ptr*f1;struct _fat_ptr*f2;};
 # 245
-static long Cyc_Lower_lower_stmt(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,struct Cyc_Absyn_Stmt*s){struct Cyc_Absyn_Stmt*_T0;int*_T1;unsigned _T2;struct Cyc_Lower_Env*_T3;struct Cyc_Absyn_Exp*_T4;struct Cyc_Absyn_Exp*_T5;struct Cyc_Lower_Env*_T6;struct Cyc_Absyn_Exp*_T7;struct Cyc_Absyn_Stmt*_T8;unsigned _T9;struct Cyc_Absyn_Stmt*_TA;struct Cyc_Lower_Env*_TB;struct Cyc_Absyn_Stmt*_TC;unsigned _TD;struct Cyc_Absyn_Stmt*_TE;struct _tuple13 _TF;struct Cyc_Toc_TocContext*_T10;struct Cyc_Lower_Env*_T11;struct Cyc_Absyn_Exp*_T12;struct _fat_ptr*_T13;struct Cyc_Absyn_Stmt*_T14;unsigned _T15;struct Cyc_Lower_Env*_T16;struct _fat_ptr*_T17;struct Cyc_Absyn_Stmt*_T18;unsigned _T19;long _T1A;struct Cyc_Lower_Env*_T1B;struct Cyc_Absyn_Stmt*_T1C;struct Cyc_Lower_Env*_T1D;struct _fat_ptr*_T1E;struct Cyc_Absyn_Stmt*_T1F;unsigned _T20;long _T21;long _T22;struct _tuple9 _T23;struct _tuple15 _T24;struct Cyc_Lower_Env*_T25;struct _fat_ptr*_T26;struct Cyc_Absyn_Exp*_T27;unsigned _T28;struct Cyc_Toc_TocContext*_T29;struct Cyc_Lower_Env*_T2A;struct Cyc_Absyn_Exp*_T2B;struct _fat_ptr*_T2C;struct _fat_ptr*_T2D;struct Cyc_Absyn_Stmt*_T2E;unsigned _T2F;struct Cyc_Lower_Env*_T30;struct _fat_ptr*_T31;struct Cyc_Absyn_Stmt*_T32;unsigned _T33;struct Cyc_Toc_TocContext*_T34;struct Cyc_Lower_Env*_T35;struct Cyc_Absyn_Stmt*_T36;struct Cyc_Absyn_Stmt*_T37;struct Cyc_Absyn_Stmt*_T38;struct Cyc_Lower_Env*_T39;struct _fat_ptr*_T3A;struct _fat_ptr*_T3B;struct Cyc_Absyn_Stmt*_T3C;struct Cyc_Lower_Env*_T3D;struct _fat_ptr*_T3E;struct _fat_ptr*_T3F;struct Cyc_Absyn_Stmt*_T40;struct Cyc_Lower_Env*_T41;struct Cyc_Absyn_Stmt*_T42;struct _tuple9 _T43;struct _tuple9 _T44;struct _tuple15 _T45;struct Cyc_Lower_Env*_T46;struct _fat_ptr*_T47;struct Cyc_Absyn_Exp*_T48;unsigned _T49;struct Cyc_Toc_TocContext*_T4A;struct Cyc_Lower_Env*_T4B;struct Cyc_Absyn_Exp*_T4C;struct _fat_ptr*_T4D;struct _fat_ptr*_T4E;struct Cyc_Absyn_Stmt*_T4F;unsigned _T50;struct Cyc_Lower_Env*_T51;struct _fat_ptr*_T52;struct Cyc_Absyn_Stmt*_T53;unsigned _T54;struct Cyc_Toc_TocContext*_T55;struct Cyc_Lower_Env*_T56;struct Cyc_Absyn_Stmt*_T57;struct _fat_ptr*_T58;struct Cyc_Absyn_Exp*_T59;struct Cyc_Absyn_Exp*_T5A;unsigned _T5B;struct Cyc_Absyn_Stmt*_T5C;struct Cyc_Absyn_Stmt*_T5D;struct Cyc_Absyn_Stmt*_T5E;struct Cyc_Absyn_Stmt*_T5F;struct Cyc_Absyn_Stmt*_T60;struct Cyc_List_List*_T61;void*_T62;struct Cyc_List_List*_T63;struct Cyc_Absyn_Switch_clause*_T64;struct Cyc_Absyn_Switch_clause*_T65;struct Cyc_Absyn_Switch_clause*_T66;struct Cyc_Absyn_Switch_clause*_T67;struct Cyc_Absyn_Switch_clause*_T68;struct Cyc_List_List*_T69;struct Cyc_List_List*_T6A;struct Cyc_Lower_Env*_T6B;struct Cyc_Absyn_Exp*_T6C;struct Cyc_List_List*_T6D;struct Cyc_Absyn_Stmt*_T6E;unsigned _T6F;struct Cyc_Absyn_Stmt*_T70;struct Cyc_Absyn_Decl*_T71;int*_T72;unsigned _T73;struct Cyc_Absyn_Vardecl*_T74;struct Cyc_Absyn_Vardecl*_T75;struct Cyc_Absyn_Vardecl*_T76;enum Cyc_Absyn_Scope _T77;int _T78;struct Cyc_Absyn_Vardecl*_T79;struct Cyc_Absyn_Exp*_T7A;struct Cyc_Absyn_Vardecl*_T7B;struct Cyc_Absyn_Vardecl*_T7C;struct Cyc_List_List*_T7D;struct Cyc_Lower_Env*_T7E;struct Cyc_Absyn_Decl*_T7F;struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T80;struct Cyc_Absyn_Decl*_T81;struct Cyc_Absyn_Stmt*_T82;struct Cyc_Absyn_Stmt*_T83;long _T84;struct Cyc_Absyn_Decl*_T85;struct Cyc_Absyn_Fndecl*_T86;enum Cyc_Absyn_Scope _T87;int _T88;struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T89;struct Cyc_List_List*_T8A;struct Cyc_Lower_Env*_T8B;struct Cyc_Absyn_Decl*_T8C;struct Cyc_Absyn_Decl*_T8D;struct Cyc_Absyn_Decl*_T8E;struct Cyc_Absyn_Stmt*_T8F;struct Cyc_Absyn_Stmt*_T90;long _T91;int(*_T92)(struct _fat_ptr,struct _fat_ptr);void*(*_T93)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T94;struct _fat_ptr _T95;int(*_T96)(struct _fat_ptr,struct _fat_ptr);void*(*_T97)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T98;struct _fat_ptr _T99;int(*_T9A)(struct _fat_ptr,struct _fat_ptr);void*(*_T9B)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T9C;struct _fat_ptr _T9D;int(*_T9E)(struct _fat_ptr,struct _fat_ptr);void*(*_T9F)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TA0;struct _fat_ptr _TA1;int(*_TA2)(struct _fat_ptr,struct _fat_ptr);void*(*_TA3)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TA4;struct _fat_ptr _TA5;int(*_TA6)(struct _fat_ptr,struct _fat_ptr);void*(*_TA7)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TA8;struct _fat_ptr _TA9;int(*_TAA)(struct _fat_ptr,struct _fat_ptr);void*(*_TAB)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TAC;struct _fat_ptr _TAD;int(*_TAE)(struct _fat_ptr,struct _fat_ptr);void*(*_TAF)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TB0;struct _fat_ptr _TB1;int(*_TB2)(struct _fat_ptr,struct _fat_ptr);void*(*_TB3)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TB4;struct _fat_ptr _TB5;int(*_TB6)(struct _fat_ptr,struct _fat_ptr);void*(*_TB7)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TB8;struct _fat_ptr _TB9;int(*_TBA)(struct _fat_ptr,struct _fat_ptr);void*(*_TBB)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TBC;struct _fat_ptr _TBD;int(*_TBE)(struct _fat_ptr,struct _fat_ptr);void*(*_TBF)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TC0;struct _fat_ptr _TC1;int(*_TC2)(struct _fat_ptr,struct _fat_ptr);void*(*_TC3)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TC4;struct _fat_ptr _TC5;int(*_TC6)(struct _fat_ptr,struct _fat_ptr);void*(*_TC7)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TC8;struct _fat_ptr _TC9;int(*_TCA)(struct _fat_ptr,struct _fat_ptr);void*(*_TCB)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TCC;struct _fat_ptr _TCD;struct Cyc_Lower_Env*_TCE;struct _fat_ptr*_TCF;struct Cyc_Absyn_Stmt*_TD0;unsigned _TD1;long _TD2;struct _tuple9 _TD3;struct _tuple13 _TD4;struct Cyc_Lower_Env*_TD5;struct _fat_ptr*_TD6;struct Cyc_Absyn_Stmt*_TD7;unsigned _TD8;struct Cyc_Toc_TocContext*_TD9;struct Cyc_Lower_Env*_TDA;struct Cyc_Absyn_Stmt*_TDB;struct Cyc_Toc_TocContext*_TDC;struct Cyc_Lower_Env*_TDD;struct Cyc_Absyn_Exp*_TDE;struct _fat_ptr*_TDF;struct _fat_ptr*_TE0;struct Cyc_Absyn_Stmt*_TE1;unsigned _TE2;int(*_TE3)(struct _fat_ptr,struct _fat_ptr);void*(*_TE4)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TE5;struct _fat_ptr _TE6;int(*_TE7)(struct _fat_ptr,struct _fat_ptr);void*(*_TE8)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TE9;struct _fat_ptr _TEA;
+static long Cyc_Lower_lower_stmt(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,struct Cyc_Absyn_Stmt*s){struct Cyc_Absyn_Stmt*_T0;int*_T1;unsigned _T2;struct Cyc_Lower_Env*_T3;struct Cyc_Absyn_Exp*_T4;struct Cyc_Absyn_Exp*_T5;struct Cyc_Lower_Env*_T6;struct Cyc_Absyn_Exp*_T7;struct Cyc_Absyn_Stmt*_T8;unsigned _T9;struct Cyc_Absyn_Stmt*_TA;struct Cyc_Lower_Env*_TB;struct Cyc_Absyn_Stmt*_TC;unsigned _TD;struct Cyc_Absyn_Stmt*_TE;struct _tuple13 _TF;struct Cyc_Toc_TocContext*_T10;struct Cyc_Lower_Env*_T11;struct Cyc_Absyn_Exp*_T12;struct _fat_ptr*_T13;struct Cyc_Absyn_Stmt*_T14;unsigned _T15;struct Cyc_Lower_Env*_T16;struct _fat_ptr*_T17;struct Cyc_Absyn_Stmt*_T18;unsigned _T19;long _T1A;struct Cyc_Lower_Env*_T1B;struct Cyc_Absyn_Stmt*_T1C;struct Cyc_Lower_Env*_T1D;struct _fat_ptr*_T1E;struct Cyc_Absyn_Stmt*_T1F;unsigned _T20;long _T21;long _T22;struct _tuple9 _T23;struct _tuple15 _T24;struct Cyc_Lower_Env*_T25;struct _fat_ptr*_T26;struct Cyc_Absyn_Exp*_T27;unsigned _T28;struct Cyc_Toc_TocContext*_T29;struct Cyc_Lower_Env*_T2A;struct Cyc_Absyn_Exp*_T2B;struct _fat_ptr*_T2C;struct _fat_ptr*_T2D;struct Cyc_Absyn_Stmt*_T2E;unsigned _T2F;struct Cyc_Lower_Env*_T30;struct _fat_ptr*_T31;struct Cyc_Absyn_Stmt*_T32;unsigned _T33;struct Cyc_Toc_TocContext*_T34;struct Cyc_Lower_Env*_T35;struct Cyc_Absyn_Stmt*_T36;struct Cyc_Absyn_Stmt*_T37;struct Cyc_Absyn_Stmt*_T38;struct Cyc_Lower_Env*_T39;struct _fat_ptr*_T3A;struct _fat_ptr*_T3B;struct Cyc_Absyn_Stmt*_T3C;struct Cyc_Lower_Env*_T3D;struct _fat_ptr*_T3E;struct _fat_ptr*_T3F;struct Cyc_Absyn_Stmt*_T40;struct Cyc_Lower_Env*_T41;struct Cyc_Absyn_Stmt*_T42;struct _tuple9 _T43;struct _tuple9 _T44;struct _tuple15 _T45;struct Cyc_Lower_Env*_T46;struct _fat_ptr*_T47;struct Cyc_Absyn_Exp*_T48;unsigned _T49;struct Cyc_Toc_TocContext*_T4A;struct Cyc_Lower_Env*_T4B;struct Cyc_Absyn_Exp*_T4C;struct _fat_ptr*_T4D;struct _fat_ptr*_T4E;struct Cyc_Absyn_Stmt*_T4F;unsigned _T50;struct Cyc_Lower_Env*_T51;struct _fat_ptr*_T52;struct Cyc_Absyn_Stmt*_T53;unsigned _T54;struct Cyc_Toc_TocContext*_T55;struct Cyc_Lower_Env*_T56;struct Cyc_Absyn_Stmt*_T57;struct _fat_ptr*_T58;struct Cyc_Absyn_Exp*_T59;struct Cyc_Absyn_Exp*_T5A;unsigned _T5B;struct Cyc_Absyn_Stmt*_T5C;struct Cyc_Absyn_Stmt*_T5D;struct Cyc_Absyn_Stmt*_T5E;struct Cyc_Absyn_Stmt*_T5F;struct Cyc_Absyn_Stmt*_T60;struct Cyc_List_List*_T61;void*_T62;struct Cyc_List_List*_T63;struct Cyc_Absyn_Switch_clause*_T64;struct Cyc_Absyn_Switch_clause*_T65;struct Cyc_Absyn_Switch_clause*_T66;struct Cyc_Absyn_Switch_clause*_T67;struct Cyc_Absyn_Switch_clause*_T68;struct Cyc_List_List*_T69;struct Cyc_List_List*_T6A;struct Cyc_Lower_Env*_T6B;struct Cyc_Absyn_Exp*_T6C;struct Cyc_List_List*_T6D;struct Cyc_Absyn_Stmt*_T6E;unsigned _T6F;struct Cyc_Absyn_Stmt*_T70;struct Cyc_Absyn_Decl*_T71;int*_T72;unsigned _T73;struct Cyc_Absyn_Vardecl*_T74;struct Cyc_Absyn_Vardecl*_T75;struct Cyc_Absyn_Vardecl*_T76;enum Cyc_Absyn_Scope _T77;int _T78;struct Cyc_Absyn_Vardecl*_T79;struct Cyc_Absyn_Exp*_T7A;struct Cyc_Absyn_Vardecl*_T7B;struct Cyc_Absyn_Vardecl*_T7C;struct Cyc_List_List*_T7D;struct Cyc_Lower_Env*_T7E;struct Cyc_Absyn_Decl*_T7F;struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T80;struct Cyc_Absyn_Decl*_T81;struct Cyc_Absyn_Stmt*_T82;struct Cyc_Absyn_Stmt*_T83;long _T84;struct Cyc_Absyn_Decl*_T85;struct Cyc_Absyn_Fndecl*_T86;enum Cyc_Absyn_Scope _T87;int _T88;struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T89;struct Cyc_List_List*_T8A;struct Cyc_Lower_Env*_T8B;struct Cyc_Absyn_Decl*_T8C;struct Cyc_Absyn_Decl*_T8D;struct Cyc_Absyn_Decl*_T8E;struct Cyc_Absyn_Stmt*_T8F;struct Cyc_Absyn_Stmt*_T90;long _T91;struct _fat_ptr _T92;struct _fat_ptr _T93;struct _fat_ptr _T94;struct _fat_ptr _T95;struct _fat_ptr _T96;struct _fat_ptr _T97;struct _fat_ptr _T98;struct _fat_ptr _T99;struct _fat_ptr _T9A;struct _fat_ptr _T9B;struct _fat_ptr _T9C;struct _fat_ptr _T9D;struct _fat_ptr _T9E;struct _fat_ptr _T9F;struct _fat_ptr _TA0;struct _fat_ptr _TA1;struct _fat_ptr _TA2;struct _fat_ptr _TA3;struct _fat_ptr _TA4;struct _fat_ptr _TA5;struct _fat_ptr _TA6;struct _fat_ptr _TA7;struct _fat_ptr _TA8;struct _fat_ptr _TA9;struct _fat_ptr _TAA;struct _fat_ptr _TAB;struct _fat_ptr _TAC;struct _fat_ptr _TAD;struct _fat_ptr _TAE;struct _fat_ptr _TAF;struct Cyc_Lower_Env*_TB0;struct _fat_ptr*_TB1;struct Cyc_Absyn_Stmt*_TB2;unsigned _TB3;long _TB4;struct _tuple9 _TB5;struct _tuple13 _TB6;struct Cyc_Lower_Env*_TB7;struct _fat_ptr*_TB8;struct Cyc_Absyn_Stmt*_TB9;unsigned _TBA;struct Cyc_Toc_TocContext*_TBB;struct Cyc_Lower_Env*_TBC;struct Cyc_Absyn_Stmt*_TBD;struct Cyc_Toc_TocContext*_TBE;struct Cyc_Lower_Env*_TBF;struct Cyc_Absyn_Exp*_TC0;struct _fat_ptr*_TC1;struct _fat_ptr*_TC2;struct Cyc_Absyn_Stmt*_TC3;unsigned _TC4;struct _fat_ptr _TC5;struct _fat_ptr _TC6;struct _fat_ptr _TC7;struct _fat_ptr _TC8;
 # 250
 LOOP: _T0= s;{
-void*_TEB=_T0->r;struct Cyc_Absyn_Decl*_TEC;struct Cyc_List_List*_TED;struct Cyc_Absyn_Exp*_TEE;struct Cyc_Absyn_Exp*_TEF;struct _fat_ptr*_TF0;struct Cyc_Absyn_Stmt*_TF1;struct Cyc_Absyn_Stmt*_TF2;struct Cyc_Absyn_Exp*_TF3;_T1= (int*)_TEB;_T2= *_T1;switch(_T2){case 0:
+void*_TC9=_T0->r;struct Cyc_Absyn_Decl*_TCA;struct Cyc_List_List*_TCB;struct Cyc_Absyn_Exp*_TCC;struct Cyc_Absyn_Exp*_TCD;struct _fat_ptr*_TCE;struct Cyc_Absyn_Stmt*_TCF;struct Cyc_Absyn_Stmt*_TD0;struct Cyc_Absyn_Exp*_TD1;_T1= (int*)_TC9;_T2= *_T1;switch(_T2){case 0:
 # 253
- return 1;case 1:{struct Cyc_Absyn_Exp_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Exp_s_Absyn_Raw_stmt_struct*)_TEB;_TF3= _TF4->f1;}{struct Cyc_Absyn_Exp*e=_TF3;{
+ return 1;case 1:{struct Cyc_Absyn_Exp_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Exp_s_Absyn_Raw_stmt_struct*)_TC9;_TD1= _TD2->f1;}{struct Cyc_Absyn_Exp*e=_TD1;{
 # 255
-struct Cyc_Absyn_Exp*_TF4=Cyc_Lower_get_assign_last_exp(env);struct Cyc_Absyn_Exp*_TF5;if(_TF4!=0)goto _TL20;
+struct Cyc_Absyn_Exp*_TD2=Cyc_Lower_get_assign_last_exp(env);struct Cyc_Absyn_Exp*_TD3;if(_TD2!=0)goto _TL20;
 # 257
-Cyc_Lower_lower_rhs(ctxt,env,1,0,e);goto _LL21;_TL20: _TF5= _TF4;{struct Cyc_Absyn_Exp*v=_TF5;
+Cyc_Lower_lower_rhs(ctxt,env,1,0,e);goto _LL21;_TL20: _TD3= _TD2;{struct Cyc_Absyn_Exp*v=_TD3;
 # 260
 Cyc_Lower_set_assign_last_exp(env,0);_T3= env;_T4= v;_T5= 
 Cyc_Lower_lower_rhs(ctxt,env,0,1,e);Cyc_Lower_emit_assign(_T3,_T4,_T5,0U);goto _LL21;}_LL21:;}
 # 264
-return 1;}case 2:{struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*)_TEB;_TF2= _TF4->f1;_TF1= _TF4->f2;}{struct Cyc_Absyn_Stmt*s1=_TF2;struct Cyc_Absyn_Stmt*s2=_TF1;
+return 1;}case 2:{struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Seq_s_Absyn_Raw_stmt_struct*)_TC9;_TD0= _TD2->f1;_TCF= _TD2->f2;}{struct Cyc_Absyn_Stmt*s1=_TD0;struct Cyc_Absyn_Stmt*s2=_TCF;
 # 266
 struct Cyc_Absyn_Exp*eopt=Cyc_Lower_get_assign_last_exp(env);
 Cyc_Lower_set_assign_last_exp(env,0);
 Cyc_Lower_lower_stmt(ctxt,env,s1);
 Cyc_Lower_set_assign_last_exp(env,eopt);
-s= s2;goto LOOP;}case 3:{struct Cyc_Absyn_Return_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Return_s_Absyn_Raw_stmt_struct*)_TEB;_TF3= _TF4->f1;}{struct Cyc_Absyn_Exp*e=_TF3;
+s= s2;goto LOOP;}case 3:{struct Cyc_Absyn_Return_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Return_s_Absyn_Raw_stmt_struct*)_TC9;_TD1= _TD2->f1;}{struct Cyc_Absyn_Exp*e=_TD1;
 # 273
 if(e==0)goto _TL22;{
 struct Cyc_Absyn_Exp*v=Cyc_Lower_lower_rhs(ctxt,env,0,0,e);_T6= env;_T7= v;_T8= s;_T9= _T8->loc;_TA= 
 Cyc_Absyn_return_stmt(_T7,_T9);Cyc_Lower_emit_stmt(_T6,_TA);}goto _TL23;
 # 277
 _TL22: _TB= env;_TC= s;_TD= _TC->loc;_TE= Cyc_Absyn_return_stmt(0,_TD);Cyc_Lower_emit_stmt(_TB,_TE);_TL23:
- return 0;}case 4:{struct Cyc_Absyn_IfThenElse_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_IfThenElse_s_Absyn_Raw_stmt_struct*)_TEB;_TF3= _TF4->f1;_TF2= _TF4->f2;_TF1= _TF4->f3;}{struct Cyc_Absyn_Exp*e=_TF3;struct Cyc_Absyn_Stmt*s1=_TF2;struct Cyc_Absyn_Stmt*s2=_TF1;{struct _tuple13 _TF4;
+ return 0;}case 4:{struct Cyc_Absyn_IfThenElse_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_IfThenElse_s_Absyn_Raw_stmt_struct*)_TC9;_TD1= _TD2->f1;_TD0= _TD2->f2;_TCF= _TD2->f3;}{struct Cyc_Absyn_Exp*e=_TD1;struct Cyc_Absyn_Stmt*s1=_TD0;struct Cyc_Absyn_Stmt*s2=_TCF;{struct _tuple13 _TD2;
 # 280
-({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f0= _TF5;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f1= _TF5;});_TF= _TF4;}{struct _tuple13 _TF4=_TF;struct _fat_ptr*_TF5;struct _fat_ptr*_TF6;_TF6= _TF4.f0;_TF5= _TF4.f1;{struct _fat_ptr*f_lab=_TF6;struct _fat_ptr*j_lab=_TF5;_T10= ctxt;_T11= env;_T12= e;_T13= f_lab;_T14= s;_T15= _T14->loc;{
+({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f0= _TD3;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f1= _TD3;});_TF= _TD2;}{struct _tuple13 _TD2=_TF;struct _fat_ptr*_TD3;struct _fat_ptr*_TD4;_TD4= _TD2.f0;_TD3= _TD2.f1;{struct _fat_ptr*f_lab=_TD4;struct _fat_ptr*j_lab=_TD3;_T10= ctxt;_T11= env;_T12= e;_T13= f_lab;_T14= s;_T15= _T14->loc;{
 struct _fat_ptr*t_lab_opt=Cyc_Lower_lower_true(_T10,_T11,_T12,_T13,_T15);
 if(t_lab_opt==0)goto _TL24;_T16= env;_T17= t_lab_opt;_T18= s1;_T19= _T18->loc;
 Cyc_Lower_emit_label(_T16,_T17,_T19);goto _TL25;_TL24: _TL25: {
@@ -282,13 +282,13 @@ if(_T21)goto _TL2A;else{goto _TL2B;}_TL2B: _T22= b;if(_T22)goto _TL2A;else{goto 
 _TL2A: Cyc_Lower_emit_label(env,j_lab,0U);
 return 1;_TL28:
 # 293
- return 0;}}}}}}case 5:{struct Cyc_Absyn_While_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_While_s_Absyn_Raw_stmt_struct*)_TEB;_T23= _TF4->f1;_TF3= _T23.f0;_TF2= _TF4->f2;}{struct Cyc_Absyn_Exp*e=_TF3;struct Cyc_Absyn_Stmt*s1=_TF2;{struct _tuple15 _TF4;
+ return 0;}}}}}}case 5:{struct Cyc_Absyn_While_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_While_s_Absyn_Raw_stmt_struct*)_TC9;_T23= _TD2->f1;_TD1= _T23.f0;_TD0= _TD2->f2;}{struct Cyc_Absyn_Exp*e=_TD1;struct Cyc_Absyn_Stmt*s1=_TD0;{struct _tuple15 _TD2;
 # 295
-({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f0= _TF5;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f1= _TF5;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f2= _TF5;});_T24= _TF4;}{struct _tuple15 _TF4=_T24;struct _fat_ptr*_TF5;struct _fat_ptr*_TF6;struct _fat_ptr*_TF7;_TF7= _TF4.f0;_TF6= _TF4.f1;_TF5= _TF4.f2;{struct _fat_ptr*c_lab=_TF7;struct _fat_ptr*t_lab=_TF6;struct _fat_ptr*b_lab=_TF5;_T25= env;_T26= c_lab;_T27= e;_T28= _T27->loc;
+({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f0= _TD3;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f1= _TD3;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f2= _TD3;});_T24= _TD2;}{struct _tuple15 _TD2=_T24;struct _fat_ptr*_TD3;struct _fat_ptr*_TD4;struct _fat_ptr*_TD5;_TD5= _TD2.f0;_TD4= _TD2.f1;_TD3= _TD2.f2;{struct _fat_ptr*c_lab=_TD5;struct _fat_ptr*t_lab=_TD4;struct _fat_ptr*b_lab=_TD3;_T25= env;_T26= c_lab;_T27= e;_T28= _T27->loc;
 Cyc_Lower_emit_label(_T25,_T26,_T28);_T29= ctxt;_T2A= env;_T2B= e;_T2C= t_lab;_T2D= b_lab;_T2E= s;_T2F= _T2E->loc;
 Cyc_Lower_lower_cond(_T29,_T2A,_T2B,_T2C,_T2D,_T2F);_T30= env;_T31= t_lab;_T32= s1;_T33= _T32->loc;
 Cyc_Lower_emit_label(_T30,_T31,_T33);{
-struct _tuple13 _TF8=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TF9;struct _fat_ptr*_TFA;_TFA= _TF8.f0;_TF9= _TF8.f1;{struct _fat_ptr*old_c_lab=_TFA;struct _fat_ptr*old_b_lab=_TF9;_T34= ctxt;_T35= 
+struct _tuple13 _TD6=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TD7;struct _fat_ptr*_TD8;_TD8= _TD6.f0;_TD7= _TD6.f1;{struct _fat_ptr*old_c_lab=_TD8;struct _fat_ptr*old_b_lab=_TD7;_T34= ctxt;_T35= 
 Cyc_Lower_set_loop_labels(env,c_lab,b_lab);_T36= s1;_T37= Cyc_Absyn_goto_stmt(c_lab,0U);_T38= Cyc_Absyn_seq_stmt(_T36,_T37,0U);Cyc_Lower_lower_stmt(_T34,_T35,_T38);
 Cyc_Lower_emit_label(env,b_lab,0U);
 Cyc_Lower_set_loop_labels(env,old_c_lab,old_b_lab);
@@ -298,18 +298,18 @@ Cyc_Lower_get_break_label(env);_T3B= _check_null(_T3A);_T3C= Cyc_Absyn_goto_stmt
 return 0;case 7: _T3D= env;_T3E= 
 # 308
 Cyc_Lower_get_continue_label(env);_T3F= _check_null(_T3E);_T40= Cyc_Absyn_goto_stmt(_T3F,0U);Cyc_Lower_emit_stmt(_T3D,_T40);
-return 0;case 8:{struct Cyc_Absyn_Goto_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Goto_s_Absyn_Raw_stmt_struct*)_TEB;_TF0= _TF4->f1;}{struct _fat_ptr*x=_TF0;_T41= env;_T42= 
+return 0;case 8:{struct Cyc_Absyn_Goto_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Goto_s_Absyn_Raw_stmt_struct*)_TC9;_TCE= _TD2->f1;}{struct _fat_ptr*x=_TCE;_T41= env;_T42= 
 # 311
 Cyc_Absyn_goto_stmt(x,0U);Cyc_Lower_emit_stmt(_T41,_T42);
-return 0;}case 9:{struct Cyc_Absyn_For_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_For_s_Absyn_Raw_stmt_struct*)_TEB;_TF3= _TF4->f1;_T43= _TF4->f2;_TEF= _T43.f0;_T44= _TF4->f3;_TEE= _T44.f0;_TF2= _TF4->f4;}{struct Cyc_Absyn_Exp*e1=_TF3;struct Cyc_Absyn_Exp*e2=_TEF;struct Cyc_Absyn_Exp*e3=_TEE;struct Cyc_Absyn_Stmt*s1=_TF2;
+return 0;}case 9:{struct Cyc_Absyn_For_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_For_s_Absyn_Raw_stmt_struct*)_TC9;_TD1= _TD2->f1;_T43= _TD2->f2;_TCD= _T43.f0;_T44= _TD2->f3;_TCC= _T44.f0;_TD0= _TD2->f4;}{struct Cyc_Absyn_Exp*e1=_TD1;struct Cyc_Absyn_Exp*e2=_TCD;struct Cyc_Absyn_Exp*e3=_TCC;struct Cyc_Absyn_Stmt*s1=_TD0;
 # 314
-Cyc_Lower_lower_rhs(ctxt,env,1,0,e1);{struct _tuple15 _TF4;
-({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f0= _TF5;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f1= _TF5;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f2= _TF5;});_T45= _TF4;}{struct _tuple15 _TF4=_T45;struct _fat_ptr*_TF5;struct _fat_ptr*_TF6;struct _fat_ptr*_TF7;_TF7= _TF4.f0;_TF6= _TF4.f1;_TF5= _TF4.f2;{struct _fat_ptr*c_lab=_TF7;struct _fat_ptr*t_lab=_TF6;struct _fat_ptr*b_lab=_TF5;
+Cyc_Lower_lower_rhs(ctxt,env,1,0,e1);{struct _tuple15 _TD2;
+({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f0= _TD3;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f1= _TD3;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f2= _TD3;});_T45= _TD2;}{struct _tuple15 _TD2=_T45;struct _fat_ptr*_TD3;struct _fat_ptr*_TD4;struct _fat_ptr*_TD5;_TD5= _TD2.f0;_TD4= _TD2.f1;_TD3= _TD2.f2;{struct _fat_ptr*c_lab=_TD5;struct _fat_ptr*t_lab=_TD4;struct _fat_ptr*b_lab=_TD3;
 struct _fat_ptr*l_lab=Cyc_Lower_new_label(ctxt,env);_T46= env;_T47= l_lab;_T48= e2;_T49= _T48->loc;
 Cyc_Lower_emit_label(_T46,_T47,_T49);_T4A= ctxt;_T4B= env;_T4C= e2;_T4D= t_lab;_T4E= b_lab;_T4F= s;_T50= _T4F->loc;
 Cyc_Lower_lower_cond(_T4A,_T4B,_T4C,_T4D,_T4E,_T50);_T51= env;_T52= t_lab;_T53= s1;_T54= _T53->loc;
 Cyc_Lower_emit_label(_T51,_T52,_T54);{
-struct _tuple13 _TF8=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TF9;struct _fat_ptr*_TFA;_TFA= _TF8.f0;_TF9= _TF8.f1;{struct _fat_ptr*old_c_lab=_TFA;struct _fat_ptr*old_b_lab=_TF9;_T55= ctxt;_T56= 
+struct _tuple13 _TD6=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TD7;struct _fat_ptr*_TD8;_TD8= _TD6.f0;_TD7= _TD6.f1;{struct _fat_ptr*old_c_lab=_TD8;struct _fat_ptr*old_b_lab=_TD7;_T55= ctxt;_T56= 
 # 322
 Cyc_Lower_set_loop_labels(env,c_lab,b_lab);_T57= s1;_T58= c_lab;_T59= e3;_T5A= e3;_T5B= _T5A->loc;_T5C= 
 # 324
@@ -321,22 +321,22 @@ Cyc_Lower_lower_stmt(_T55,_T56,_T60);
 # 326
 Cyc_Lower_set_loop_labels(env,old_c_lab,old_b_lab);
 Cyc_Lower_emit_label(env,b_lab,0U);
-return 1;}}}}}case 10:{struct Cyc_Absyn_Switch_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Switch_s_Absyn_Raw_stmt_struct*)_TEB;_TF3= _TF4->f1;_TED= _TF4->f2;}{struct Cyc_Absyn_Exp*e=_TF3;struct Cyc_List_List*scs=_TED;
+return 1;}}}}}case 10:{struct Cyc_Absyn_Switch_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Switch_s_Absyn_Raw_stmt_struct*)_TC9;_TD1= _TD2->f1;_TCB= _TD2->f2;}{struct Cyc_Absyn_Exp*e=_TD1;struct Cyc_List_List*scs=_TCB;
 # 330
 struct _fat_ptr*b_lab=Cyc_Lower_new_label(ctxt,env);
 struct Cyc_Absyn_Exp*v=Cyc_Lower_lower_rhs(ctxt,env,0,0,e);
 struct Cyc_List_List*prev=Cyc_Lower_prev_stmts(env);
-struct _tuple13 _TF4=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TF5;struct _fat_ptr*_TF6;_TF6= _TF4.f0;_TF5= _TF4.f1;{struct _fat_ptr*old_c_lab=_TF6;struct _fat_ptr*old_b_lab=_TF5;
+struct _tuple13 _TD2=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TD3;struct _fat_ptr*_TD4;_TD4= _TD2.f0;_TD3= _TD2.f1;{struct _fat_ptr*old_c_lab=_TD4;struct _fat_ptr*old_b_lab=_TD3;
 env= Cyc_Lower_set_loop_labels(env,old_c_lab,b_lab);{
 struct Cyc_List_List*newscs=0;
 _TL2F: if(scs!=0)goto _TL2D;else{goto _TL2E;}
-_TL2D: _T61= scs;_T62= _T61->hd;{struct Cyc_Absyn_Switch_clause*_TF7=(struct Cyc_Absyn_Switch_clause*)_T62;unsigned _TF8;struct Cyc_Absyn_Stmt*_TF9;struct Cyc_Absyn_Exp*_TFA;struct Cyc_Core_Opt*_TFB;struct Cyc_Absyn_Pat*_TFC;{struct Cyc_Absyn_Switch_clause _TFD=*_TF7;_TFC= _TFD.pattern;_TFB= _TFD.pat_vars;_TFA= _TFD.where_clause;_TF9= _TFD.body;_TF8= _TFD.loc;}{struct Cyc_Absyn_Pat*pat=_TFC;struct Cyc_Core_Opt*pvs=_TFB;struct Cyc_Absyn_Exp*w=_TFA;struct Cyc_Absyn_Stmt*body=_TF9;unsigned loc=_TF8;
+_TL2D: _T61= scs;_T62= _T61->hd;{struct Cyc_Absyn_Switch_clause*_TD5=(struct Cyc_Absyn_Switch_clause*)_T62;unsigned _TD6;struct Cyc_Absyn_Stmt*_TD7;struct Cyc_Absyn_Exp*_TD8;struct Cyc_Core_Opt*_TD9;struct Cyc_Absyn_Pat*_TDA;{struct Cyc_Absyn_Switch_clause _TDB=*_TD5;_TDA= _TDB.pattern;_TD9= _TDB.pat_vars;_TD8= _TDB.where_clause;_TD7= _TDB.body;_TD6= _TDB.loc;}{struct Cyc_Absyn_Pat*pat=_TDA;struct Cyc_Core_Opt*pvs=_TD9;struct Cyc_Absyn_Exp*w=_TD8;struct Cyc_Absyn_Stmt*body=_TD7;unsigned loc=_TD6;
 Cyc_Lower_set_prev_stmts(env,0);
 Cyc_Lower_lower_stmt(ctxt,env,body);_T63= 
 Cyc_Lower_prev_stmts(env);{struct Cyc_Absyn_Stmt*new_body=Cyc_Lower_rev_seq_stmts(_T63);
 # 343
-struct Cyc_Absyn_Switch_clause*newsc;newsc= _cycalloc(sizeof(struct Cyc_Absyn_Switch_clause));_T64= newsc;_T64->pattern= pat;_T65= newsc;_T65->pat_vars= pvs;_T66= newsc;_T66->where_clause= w;_T67= newsc;_T67->body= new_body;_T68= newsc;_T68->loc= loc;{struct Cyc_List_List*_TFD=_cycalloc(sizeof(struct Cyc_List_List));
-_TFD->hd= newsc;_TFD->tl= newscs;_T69= (struct Cyc_List_List*)_TFD;}newscs= _T69;}}}_T6A= scs;
+struct Cyc_Absyn_Switch_clause*newsc;newsc= _cycalloc(sizeof(struct Cyc_Absyn_Switch_clause));_T64= newsc;_T64->pattern= pat;_T65= newsc;_T65->pat_vars= pvs;_T66= newsc;_T66->where_clause= w;_T67= newsc;_T67->body= new_body;_T68= newsc;_T68->loc= loc;{struct Cyc_List_List*_TDB=_cycalloc(sizeof(struct Cyc_List_List));
+_TDB->hd= newsc;_TDB->tl= newscs;_T69= (struct Cyc_List_List*)_TDB;}newscs= _T69;}}}_T6A= scs;
 # 336
 scs= _T6A->tl;goto _TL2F;_TL2E:
 # 346
@@ -344,81 +344,81 @@ scs= _T6A->tl;goto _TL2F;_TL2E:
 Cyc_Lower_set_loop_labels(env,old_c_lab,old_b_lab);_T6B= env;_T6C= v;_T6D= 
 Cyc_List_imp_rev(newscs);_T6E= s;_T6F= _T6E->loc;_T70= Cyc_Absyn_switch_stmt(_T6C,_T6D,_T6F);Cyc_Lower_emit_stmt(_T6B,_T70);
 Cyc_Lower_emit_label(env,b_lab,0U);
-return 1;}}}case 12:{struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*)_TEB;_TEC= _TF4->f1;_TF2= _TF4->f2;}{struct Cyc_Absyn_Decl*d=_TEC;struct Cyc_Absyn_Stmt*s1=_TF2;_T71= d;{
+return 1;}}}case 12:{struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Decl_s_Absyn_Raw_stmt_struct*)_TC9;_TCA= _TD2->f1;_TD0= _TD2->f2;}{struct Cyc_Absyn_Decl*d=_TCA;struct Cyc_Absyn_Stmt*s1=_TD0;_T71= d;{
 # 352
-void*_TF4=_T71->r;struct Cyc_Absyn_Fndecl*_TF5;struct Cyc_Absyn_Vardecl*_TF6;_T72= (int*)_TF4;_T73= *_T72;switch(_T73){case 0:{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_TF7=(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_TF4;_TF6= _TF7->f1;}{struct Cyc_Absyn_Vardecl*vd=_TF6;
+void*_TD2=_T71->r;struct Cyc_Absyn_Fndecl*_TD3;struct Cyc_Absyn_Vardecl*_TD4;_T72= (int*)_TD2;_T73= *_T72;switch(_T73){case 0:{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_TD5=(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_TD2;_TD4= _TD5->f1;}{struct Cyc_Absyn_Vardecl*vd=_TD4;
 # 354
 struct Cyc_Absyn_Vardecl*newvd;newvd= _cycalloc(sizeof(struct Cyc_Absyn_Vardecl));_T74= newvd;_T75= vd;*_T74= *_T75;_T76= vd;_T77= _T76->sc;_T78= (int)_T77;
 # 357
 if(_T78==0)goto _TL31;_T79= newvd;_T7A= _T79->initializer;
 if(_T7A==0)goto _TL33;_T7B= newvd;{
 struct Cyc_Absyn_Exp*e=_T7B->initializer;_T7C= newvd;
-({__typeof__(Cyc_Lower_lower_rhs(ctxt,env,0,1,e))_TF7=Cyc_Lower_lower_rhs(ctxt,env,0,1,e);_T7C->initializer= _TF7;});}goto _TL34;_TL33: _TL34: goto _TL32;_TL31: _TL32: {
+({__typeof__(Cyc_Lower_lower_rhs(ctxt,env,0,1,e))_TD5=Cyc_Lower_lower_rhs(ctxt,env,0,1,e);_T7C->initializer= _TD5;});}goto _TL34;_TL33: _TL34: goto _TL32;_TL31: _TL32: {
 # 362
 struct Cyc_List_List*p=Cyc_Lower_prev_stmts(env);
 Cyc_Lower_set_prev_stmts(env,0);{
 long a=Cyc_Lower_lower_stmt(ctxt,env,s1);_T7D= 
 Cyc_Lower_prev_stmts(env);{struct Cyc_Absyn_Stmt*body=Cyc_Lower_rev_seq_stmts(_T7D);
-Cyc_Lower_set_prev_stmts(env,p);_T7E= env;{struct Cyc_Absyn_Decl*_TF7=_cycalloc(sizeof(struct Cyc_Absyn_Decl));{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_TF8=_cycalloc(sizeof(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct));_TF8->tag= 0;
-_TF8->f1= newvd;_T80= (struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_TF8;}_TF7->r= (void*)_T80;_T81= d;_TF7->loc= _T81->loc;_T7F= (struct Cyc_Absyn_Decl*)_TF7;}_T82= body;_T83= Cyc_Absyn_decl_stmt(_T7F,_T82,0U);Cyc_Lower_emit_stmt(_T7E,_T83);_T84= a;
-return _T84;}}}}case 1:{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_TF7=(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_TF4;_TF5= _TF7->f1;}{struct Cyc_Absyn_Fndecl*fd=_TF5;_T85= d;{
+Cyc_Lower_set_prev_stmts(env,p);_T7E= env;{struct Cyc_Absyn_Decl*_TD5=_cycalloc(sizeof(struct Cyc_Absyn_Decl));{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_TD6=_cycalloc(sizeof(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct));_TD6->tag= 0;
+_TD6->f1= newvd;_T80= (struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_TD6;}_TD5->r= (void*)_T80;_T81= d;_TD5->loc= _T81->loc;_T7F= (struct Cyc_Absyn_Decl*)_TD5;}_T82= body;_T83= Cyc_Absyn_decl_stmt(_T7F,_T82,0U);Cyc_Lower_emit_stmt(_T7E,_T83);_T84= a;
+return _T84;}}}}case 1:{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_TD5=(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_TD2;_TD3= _TD5->f1;}{struct Cyc_Absyn_Fndecl*fd=_TD3;_T85= d;{
 # 370
 void*fn_r=_T85->r;_T86= fd;_T87= _T86->orig_scope;_T88= (int)_T87;
-if(_T88==4)goto _TL35;{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_TF7=_cycalloc(sizeof(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct));_TF7->tag= 1;
-({__typeof__(Cyc_Lower_lower_fn(ctxt,fd))_TF8=Cyc_Lower_lower_fn(ctxt,fd);_TF7->f1= _TF8;});_T89= (struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_TF7;}fn_r= (void*)_T89;goto _TL36;_TL35: _TL36: {
+if(_T88==4)goto _TL35;{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_TD5=_cycalloc(sizeof(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct));_TD5->tag= 1;
+({__typeof__(Cyc_Lower_lower_fn(ctxt,fd))_TD6=Cyc_Lower_lower_fn(ctxt,fd);_TD5->f1= _TD6;});_T89= (struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_TD5;}fn_r= (void*)_T89;goto _TL36;_TL35: _TL36: {
 struct Cyc_List_List*p=Cyc_Lower_prev_stmts(env);
 Cyc_Lower_set_prev_stmts(env,0);{
 long a=Cyc_Lower_lower_stmt(ctxt,env,s1);_T8A= 
 Cyc_Lower_prev_stmts(env);{struct Cyc_Absyn_Stmt*body=Cyc_Lower_rev_seq_stmts(_T8A);
-Cyc_Lower_set_prev_stmts(env,p);_T8B= env;{struct Cyc_Absyn_Decl*_TF7=_cycalloc(sizeof(struct Cyc_Absyn_Decl));_T8D= d;
-_TF7->r= _T8D->r;_T8E= d;_TF7->loc= _T8E->loc;_T8C= (struct Cyc_Absyn_Decl*)_TF7;}_T8F= body;_T90= Cyc_Absyn_decl_stmt(_T8C,_T8F,0U);Cyc_Lower_emit_stmt(_T8B,_T90);_T91= a;
-return _T91;}}}}}case 5: _T93= Cyc_Warn_impos;{
+Cyc_Lower_set_prev_stmts(env,p);_T8B= env;{struct Cyc_Absyn_Decl*_TD5=_cycalloc(sizeof(struct Cyc_Absyn_Decl));_T8D= d;
+_TD5->r= _T8D->r;_T8E= d;_TD5->loc= _T8E->loc;_T8C= (struct Cyc_Absyn_Decl*)_TD5;}_T8F= body;_T90= Cyc_Absyn_decl_stmt(_T8C,_T8F,0U);Cyc_Lower_emit_stmt(_T8B,_T90);_T91= a;
+return _T91;}}}}}case 5: _T92= 
 # 384
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T93;_T92= _TF7;}_T94= _tag_fat("Aggregate decl in lower_stmt",sizeof(char),29U);_T95= _tag_fat(0U,sizeof(void*),0);_T92(_T94,_T95);case 7: _T97= Cyc_Warn_impos;{
+_tag_fat("Aggregate decl in lower_stmt",sizeof(char),29U);_T93= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T92,_T93);case 7: _T94= 
 # 386
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T97;_T96= _TF7;}_T98= _tag_fat("Enum decl in lower_stmt",sizeof(char),24U);_T99= _tag_fat(0U,sizeof(void*),0);_T96(_T98,_T99);case 10: _T9B= Cyc_Warn_impos;{
+_tag_fat("Enum decl in lower_stmt",sizeof(char),24U);_T95= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T94,_T95);case 10: _T96= 
 # 388
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T9B;_T9A= _TF7;}_T9C= _tag_fat("Using decl in lower",sizeof(char),20U);_T9D= _tag_fat(0U,sizeof(void*),0);_T9A(_T9C,_T9D);case 11: _T9F= Cyc_Warn_impos;{
+_tag_fat("Using decl in lower",sizeof(char),20U);_T97= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T96,_T97);case 11: _T98= 
 # 390
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T9F;_T9E= _TF7;}_TA0= _tag_fat("Extern-C decl in lower",sizeof(char),23U);_TA1= _tag_fat(0U,sizeof(void*),0);_T9E(_TA0,_TA1);case 12: _TA3= Cyc_Warn_impos;{
+_tag_fat("Extern-C decl in lower",sizeof(char),23U);_T99= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T98,_T99);case 12: _T9A= 
 # 392
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TA3;_TA2= _TF7;}_TA4= _tag_fat("Extern-C include in lower",sizeof(char),26U);_TA5= _tag_fat(0U,sizeof(void*),0);_TA2(_TA4,_TA5);case 13: _TA7= Cyc_Warn_impos;{
+_tag_fat("Extern-C include in lower",sizeof(char),26U);_T9B= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T9A,_T9B);case 13: _T9C= 
 # 394
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TA7;_TA6= _TF7;}_TA8= _tag_fat("Porton in lower",sizeof(char),16U);_TA9= _tag_fat(0U,sizeof(void*),0);_TA6(_TA8,_TA9);case 14: _TAB= Cyc_Warn_impos;{
+_tag_fat("Porton in lower",sizeof(char),16U);_T9D= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T9C,_T9D);case 14: _T9E= 
 # 396
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TAB;_TAA= _TF7;}_TAC= _tag_fat("Portoff in lower",sizeof(char),17U);_TAD= _tag_fat(0U,sizeof(void*),0);_TAA(_TAC,_TAD);case 15: _TAF= Cyc_Warn_impos;{
+_tag_fat("Portoff in lower",sizeof(char),17U);_T9F= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_T9E,_T9F);case 15: _TA0= 
 # 398
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TAF;_TAE= _TF7;}_TB0= _tag_fat("Tempeston in lower",sizeof(char),19U);_TB1= _tag_fat(0U,sizeof(void*),0);_TAE(_TB0,_TB1);case 16: _TB3= Cyc_Warn_impos;{
+_tag_fat("Tempeston in lower",sizeof(char),19U);_TA1= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TA0,_TA1);case 16: _TA2= 
 # 400
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TB3;_TB2= _TF7;}_TB4= _tag_fat("Tempestoff in lower",sizeof(char),20U);_TB5= _tag_fat(0U,sizeof(void*),0);_TB2(_TB4,_TB5);case 6: _TB7= Cyc_Warn_impos;{
+_tag_fat("Tempestoff in lower",sizeof(char),20U);_TA3= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TA2,_TA3);case 6: _TA4= 
 # 402
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TB7;_TB6= _TF7;}_TB8= _tag_fat("Datatype_d in lower",sizeof(char),20U);_TB9= _tag_fat(0U,sizeof(void*),0);_TB6(_TB8,_TB9);case 2: _TBB= Cyc_Warn_impos;{
+_tag_fat("Datatype_d in lower",sizeof(char),20U);_TA5= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TA4,_TA5);case 2: _TA6= 
 # 404
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TBB;_TBA= _TF7;}_TBC= _tag_fat("Let_d in lower",sizeof(char),15U);_TBD= _tag_fat(0U,sizeof(void*),0);_TBA(_TBC,_TBD);case 3: _TBF= Cyc_Warn_impos;{
+_tag_fat("Let_d in lower",sizeof(char),15U);_TA7= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TA6,_TA7);case 3: _TA8= 
 # 406
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TBF;_TBE= _TF7;}_TC0= _tag_fat("Letv_d in lower",sizeof(char),16U);_TC1= _tag_fat(0U,sizeof(void*),0);_TBE(_TC0,_TC1);case 4: _TC3= Cyc_Warn_impos;{
+_tag_fat("Letv_d in lower",sizeof(char),16U);_TA9= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TA8,_TA9);case 4: _TAA= 
 # 408
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TC3;_TC2= _TF7;}_TC4= _tag_fat("Region_d in lower",sizeof(char),18U);_TC5= _tag_fat(0U,sizeof(void*),0);_TC2(_TC4,_TC5);case 8: _TC7= Cyc_Warn_impos;{
+_tag_fat("Region_d in lower",sizeof(char),18U);_TAB= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TAA,_TAB);case 8: _TAC= 
 # 410
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TC7;_TC6= _TF7;}_TC8= _tag_fat("Typedef_d in lower",sizeof(char),19U);_TC9= _tag_fat(0U,sizeof(void*),0);_TC6(_TC8,_TC9);default: _TCB= Cyc_Warn_impos;{
+_tag_fat("Typedef_d in lower",sizeof(char),19U);_TAD= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TAC,_TAD);default: _TAE= 
 # 412
-int(*_TF7)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TCB;_TCA= _TF7;}_TCC= _tag_fat("Namespace_d in lower",sizeof(char),21U);_TCD= _tag_fat(0U,sizeof(void*),0);_TCA(_TCC,_TCD);};}goto _LL0;}case 13:{struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*)_TEB;_TF0= _TF4->f1;_TF2= _TF4->f2;}{struct _fat_ptr*x=_TF0;struct Cyc_Absyn_Stmt*s1=_TF2;_TCE= env;_TCF= x;_TD0= s;_TD1= _TD0->loc;
+_tag_fat("Namespace_d in lower",sizeof(char),21U);_TAF= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TAE,_TAF);};}goto _LL0;}case 13:{struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Label_s_Absyn_Raw_stmt_struct*)_TC9;_TCE= _TD2->f1;_TD0= _TD2->f2;}{struct _fat_ptr*x=_TCE;struct Cyc_Absyn_Stmt*s1=_TD0;_TB0= env;_TB1= x;_TB2= s;_TB3= _TB2->loc;
 # 416
-Cyc_Lower_emit_label(_TCE,_TCF,_TD1);_TD2= 
-Cyc_Lower_lower_stmt(ctxt,env,s1);return _TD2;}case 14:{struct Cyc_Absyn_Do_s_Absyn_Raw_stmt_struct*_TF4=(struct Cyc_Absyn_Do_s_Absyn_Raw_stmt_struct*)_TEB;_TF2= _TF4->f1;_TD3= _TF4->f2;_TF3= _TD3.f0;}{struct Cyc_Absyn_Stmt*s1=_TF2;struct Cyc_Absyn_Exp*e=_TF3;{struct _tuple13 _TF4;
+Cyc_Lower_emit_label(_TB0,_TB1,_TB3);_TB4= 
+Cyc_Lower_lower_stmt(ctxt,env,s1);return _TB4;}case 14:{struct Cyc_Absyn_Do_s_Absyn_Raw_stmt_struct*_TD2=(struct Cyc_Absyn_Do_s_Absyn_Raw_stmt_struct*)_TC9;_TD0= _TD2->f1;_TB5= _TD2->f2;_TD1= _TB5.f0;}{struct Cyc_Absyn_Stmt*s1=_TD0;struct Cyc_Absyn_Exp*e=_TD1;{struct _tuple13 _TD2;
 # 419
-({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f0= _TF5;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TF5=Cyc_Lower_new_label(ctxt,env);_TF4.f1= _TF5;});_TD4= _TF4;}{struct _tuple13 _TF4=_TD4;struct _fat_ptr*_TF5;struct _fat_ptr*_TF6;_TF6= _TF4.f0;_TF5= _TF4.f1;{struct _fat_ptr*c_lab=_TF6;struct _fat_ptr*b_lab=_TF5;_TD5= env;_TD6= c_lab;_TD7= s1;_TD8= _TD7->loc;
-Cyc_Lower_emit_label(_TD5,_TD6,_TD8);{
-struct _tuple13 _TF7=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TF8;struct _fat_ptr*_TF9;_TF9= _TF7.f0;_TF8= _TF7.f1;{struct _fat_ptr*old_c_lab=_TF9;struct _fat_ptr*old_b_lab=_TF8;_TD9= ctxt;_TDA= 
-Cyc_Lower_set_loop_labels(env,c_lab,b_lab);_TDB= s1;Cyc_Lower_lower_stmt(_TD9,_TDA,_TDB);
-Cyc_Lower_set_loop_labels(env,old_c_lab,old_b_lab);_TDC= ctxt;_TDD= env;_TDE= e;_TDF= c_lab;_TE0= b_lab;_TE1= s;_TE2= _TE1->loc;
-Cyc_Lower_lower_cond(_TDC,_TDD,_TDE,_TDF,_TE0,_TE2);
+({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f0= _TD3;});({__typeof__(Cyc_Lower_new_label(ctxt,env))_TD3=Cyc_Lower_new_label(ctxt,env);_TD2.f1= _TD3;});_TB6= _TD2;}{struct _tuple13 _TD2=_TB6;struct _fat_ptr*_TD3;struct _fat_ptr*_TD4;_TD4= _TD2.f0;_TD3= _TD2.f1;{struct _fat_ptr*c_lab=_TD4;struct _fat_ptr*b_lab=_TD3;_TB7= env;_TB8= c_lab;_TB9= s1;_TBA= _TB9->loc;
+Cyc_Lower_emit_label(_TB7,_TB8,_TBA);{
+struct _tuple13 _TD5=Cyc_Lower_get_loop_labels(env);struct _fat_ptr*_TD6;struct _fat_ptr*_TD7;_TD7= _TD5.f0;_TD6= _TD5.f1;{struct _fat_ptr*old_c_lab=_TD7;struct _fat_ptr*old_b_lab=_TD6;_TBB= ctxt;_TBC= 
+Cyc_Lower_set_loop_labels(env,c_lab,b_lab);_TBD= s1;Cyc_Lower_lower_stmt(_TBB,_TBC,_TBD);
+Cyc_Lower_set_loop_labels(env,old_c_lab,old_b_lab);_TBE= ctxt;_TBF= env;_TC0= e;_TC1= c_lab;_TC2= b_lab;_TC3= s;_TC4= _TC3->loc;
+Cyc_Lower_lower_cond(_TBE,_TBF,_TC0,_TC1,_TC2,_TC4);
 Cyc_Lower_emit_label(env,b_lab,0U);
-return 1;}}}}}case 11: _TE4= Cyc_Warn_impos;{
+return 1;}}}}}case 11: _TC5= 
 # 428
-int(*_TF4)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TE4;_TE3= _TF4;}_TE5= _tag_fat("fallthru in lower.cyc",sizeof(char),22U);_TE6= _tag_fat(0U,sizeof(void*),0);_TE3(_TE5,_TE6);default: _TE8= Cyc_Warn_impos;{
+_tag_fat("fallthru in lower.cyc",sizeof(char),22U);_TC6= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TC5,_TC6);default: _TC7= 
 # 430
-int(*_TF4)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TE8;_TE7= _TF4;}_TE9= _tag_fat("try-catch in lower.cyc",sizeof(char),23U);_TEA= _tag_fat(0U,sizeof(void*),0);_TE7(_TE9,_TEA);}_LL0:;}}
+_tag_fat("try-catch in lower.cyc",sizeof(char),23U);_TC8= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TC7,_TC8);}_LL0:;}}
 # 437
 static long Cyc_Lower_is_temp(struct _tuple0*qv){struct _tuple0*_T0;struct _tuple0 _T1;struct _fat_ptr*_T2;int _T3;struct _fat_ptr _T4;unsigned _T5;struct _fat_ptr _T6;unsigned char*_T7;const char*_T8;const char*_T9;char _TA;int _TB;struct _fat_ptr _TC;unsigned char*_TD;const char*_TE;char _TF;int _T10;struct _fat_ptr _T11;unsigned char*_T12;const char*_T13;char _T14;int _T15;struct _fat_ptr _T16;unsigned char*_T17;const char*_T18;char _T19;int _T1A;_T0= qv;_T1= *_T0;_T2= _T1.f1;{
 struct _fat_ptr v=*_T2;_T4= v;_T5= 
@@ -453,359 +453,367 @@ void*_T3=_T0->r;_T1= (int*)_T3;_T2= *_T1;switch(_T2){case 4: goto _LL4;case 10: 
 # 478
  return 0;};}}struct _tuple16{struct Cyc_List_List*f0;struct Cyc_Absyn_Exp*f1;};
 # 489
-static struct Cyc_Absyn_Exp*Cyc_Lower_lower_rhs(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,long effect_only,long has_target,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;void*_T1;struct Cyc_Absyn_Exp*_T2;void*_T3;void*_T4;long _T5;struct Cyc_Absyn_Exp*_T6;int*_T7;unsigned _T8;struct Cyc_Absyn_Exp*_T9;struct Cyc_Absyn_Exp*_TA;unsigned _TB;struct Cyc_Absyn_Exp*_TC;struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_TD;void*_TE;int*_TF;int _T10;struct Cyc_Absyn_Exp*_T11;void*_T12;long _T13;long _T14;struct Cyc_Absyn_Exp*_T15;enum Cyc_Absyn_Primop _T16;struct Cyc_List_List*_T17;struct Cyc_Absyn_Exp*_T18;unsigned _T19;struct Cyc_Lower_Env*_T1A;struct Cyc_Absyn_Exp*_T1B;struct Cyc_Absyn_PrimopOpt*_T1C;enum Cyc_Absyn_Primop _T1D;struct Cyc_Absyn_Exp*_T1E;struct Cyc_Absyn_Exp*_T1F;struct Cyc_Absyn_Exp*_T20;struct Cyc_Absyn_Exp*_T21;unsigned _T22;struct Cyc_Lower_Env*_T23;struct Cyc_Absyn_Exp*_T24;struct Cyc_Absyn_Exp*_T25;struct Cyc_Absyn_Exp*_T26;unsigned _T27;enum Cyc_Absyn_Incrementor _T28;int _T29;long _T2A;struct Cyc_Lower_Env*_T2B;struct Cyc_Absyn_Exp*_T2C;struct Cyc_Absyn_Exp*_T2D;struct Cyc_Absyn_Exp*_T2E;struct Cyc_Absyn_Exp*_T2F;unsigned _T30;struct Cyc_Absyn_Exp*_T31;struct Cyc_Absyn_Exp*_T32;unsigned _T33;struct Cyc_Lower_Env*_T34;struct Cyc_Absyn_Exp*_T35;struct Cyc_Absyn_Exp*_T36;struct Cyc_Absyn_Exp*_T37;struct Cyc_Absyn_Exp*_T38;unsigned _T39;struct Cyc_Absyn_Exp*_T3A;struct Cyc_Absyn_Exp*_T3B;unsigned _T3C;long _T3D;struct Cyc_Lower_Env*_T3E;struct Cyc_Absyn_Exp*_T3F;struct Cyc_Absyn_Exp*_T40;int _T41;struct Cyc_Absyn_Exp*_T42;struct Cyc_Absyn_Exp*_T43;unsigned _T44;struct Cyc_Absyn_Exp*_T45;struct Cyc_Absyn_Exp*_T46;unsigned _T47;struct Cyc_Lower_Env*_T48;struct Cyc_Absyn_Exp*_T49;struct Cyc_Absyn_Exp*_T4A;int _T4B;struct Cyc_Absyn_Exp*_T4C;struct Cyc_Absyn_Exp*_T4D;unsigned _T4E;struct Cyc_Absyn_Exp*_T4F;struct Cyc_Absyn_Exp*_T50;unsigned _T51;long _T52;struct Cyc_Toc_TocContext*_T53;struct Cyc_Lower_Env*_T54;struct Cyc_Absyn_Exp*_T55;struct Cyc_Absyn_Stmt*_T56;struct Cyc_Absyn_Stmt*_T57;struct Cyc_Absyn_Exp*_T58;unsigned _T59;struct Cyc_Absyn_Stmt*_T5A;struct Cyc_Absyn_Exp*_T5B;struct Cyc_Toc_TocContext*_T5C;struct Cyc_Lower_Env*_T5D;struct Cyc_Absyn_Exp*_T5E;struct Cyc_Absyn_Stmt*_T5F;struct Cyc_Absyn_Exp*_T60;struct Cyc_Absyn_Exp*_T61;struct Cyc_Absyn_Stmt*_T62;struct Cyc_Absyn_Exp*_T63;unsigned _T64;struct Cyc_Absyn_Stmt*_T65;struct Cyc_Absyn_Exp*_T66;long _T67;struct Cyc_Toc_TocContext*_T68;struct Cyc_Lower_Env*_T69;struct Cyc_Absyn_Exp*_T6A;struct Cyc_Absyn_Stmt*_T6B;struct Cyc_Absyn_Exp*_T6C;struct Cyc_Absyn_Stmt*_T6D;struct Cyc_Absyn_Exp*_T6E;unsigned _T6F;struct Cyc_Absyn_Stmt*_T70;struct Cyc_Absyn_Exp*_T71;struct Cyc_Toc_TocContext*_T72;struct Cyc_Lower_Env*_T73;struct Cyc_Absyn_Exp*_T74;struct Cyc_Absyn_Stmt*_T75;struct Cyc_Absyn_Exp*_T76;struct Cyc_Absyn_Exp*_T77;struct Cyc_Absyn_Stmt*_T78;struct Cyc_Absyn_Exp*_T79;unsigned _T7A;struct Cyc_Absyn_Stmt*_T7B;struct Cyc_Absyn_Exp*_T7C;long _T7D;struct Cyc_Toc_TocContext*_T7E;struct Cyc_Lower_Env*_T7F;struct Cyc_Absyn_Exp*_T80;struct Cyc_Absyn_Exp*_T81;struct Cyc_Absyn_Stmt*_T82;struct Cyc_Absyn_Stmt*_T83;struct Cyc_Absyn_Exp*_T84;unsigned _T85;struct Cyc_Absyn_Stmt*_T86;struct Cyc_Absyn_Exp*_T87;struct Cyc_Toc_TocContext*_T88;struct Cyc_Lower_Env*_T89;struct Cyc_Absyn_Exp*_T8A;struct Cyc_Absyn_Exp*_T8B;struct Cyc_Absyn_Exp*_T8C;struct Cyc_Absyn_Stmt*_T8D;struct Cyc_Absyn_Exp*_T8E;struct Cyc_Absyn_Exp*_T8F;struct Cyc_Absyn_Stmt*_T90;struct Cyc_Absyn_Exp*_T91;unsigned _T92;struct Cyc_Absyn_Stmt*_T93;struct Cyc_Absyn_Exp*_T94;long _T95;struct Cyc_Absyn_Exp*_T96;struct Cyc_Absyn_Exp*_T97;int*_T98;unsigned _T99;struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T9A;void*_T9B;int*_T9C;int _T9D;void*_T9E;struct _tuple0*_T9F;struct _fat_ptr*_TA0;struct _fat_ptr _TA1;struct _fat_ptr _TA2;int _TA3;long _TA4;struct Cyc_Absyn_Exp*_TA5;struct Cyc_List_List*_TA6;struct Cyc_Absyn_Exp*_TA7;unsigned _TA8;void*_TA9;void*_TAA;struct Cyc_Absyn_Exp*_TAB;long _TAC;enum Cyc_Absyn_Coercion _TAD;struct Cyc_Absyn_Exp*_TAE;unsigned _TAF;struct Cyc_Absyn_Exp*_TB0;struct Cyc_Absyn_Exp*_TB1;unsigned _TB2;void*_TB3;struct Cyc_Absyn_Exp*_TB4;void*_TB5;struct Cyc_Absyn_Exp*_TB6;struct Cyc_Absyn_Exp*_TB7;unsigned _TB8;struct Cyc_Absyn_Exp*_TB9;struct _fat_ptr*_TBA;struct Cyc_Absyn_Exp*_TBB;unsigned _TBC;struct Cyc_Absyn_Exp*_TBD;struct _fat_ptr*_TBE;struct Cyc_Absyn_Exp*_TBF;unsigned _TC0;struct Cyc_Absyn_Exp*_TC1;void*_TC2;struct Cyc_Absyn_Exp*_TC3;long _TC4;struct Cyc_Absyn_Exp*_TC5;struct Cyc_Absyn_Exp*_TC6;struct Cyc_Absyn_Exp*_TC7;struct Cyc_List_List*_TC8;void*_TC9;struct _tuple16*_TCA;struct Cyc_List_List*_TCB;struct _tuple16*_TCC;struct Cyc_List_List*_TCD;struct Cyc_Core_Opt*_TCE;struct Cyc_List_List*_TCF;struct Cyc_Absyn_Exp*_TD0;unsigned _TD1;struct Cyc_Absyn_Exp*_TD2;struct Cyc_String_pa_PrintArg_struct _TD3;int(*_TD4)(struct _fat_ptr,struct _fat_ptr);void*(*_TD5)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TD6;struct _fat_ptr _TD7;int(*_TD8)(struct _fat_ptr,struct _fat_ptr);void*(*_TD9)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TDA;struct _fat_ptr _TDB;int(*_TDC)(struct _fat_ptr,struct _fat_ptr);void*(*_TDD)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TDE;struct _fat_ptr _TDF;void*_TE0;int(*_TE1)(struct _fat_ptr,struct _fat_ptr);void*(*_TE2)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TE3;struct _fat_ptr _TE4;struct Cyc_String_pa_PrintArg_struct _TE5;int(*_TE6)(struct _fat_ptr,struct _fat_ptr);void*(*_TE7)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TE8;struct _fat_ptr _TE9;struct Cyc_String_pa_PrintArg_struct _TEA;int(*_TEB)(struct _fat_ptr,struct _fat_ptr);void*(*_TEC)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TED;struct _fat_ptr _TEE;struct Cyc_String_pa_PrintArg_struct _TEF;int(*_TF0)(struct _fat_ptr,struct _fat_ptr);void*(*_TF1)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TF2;struct _fat_ptr _TF3;struct Cyc_String_pa_PrintArg_struct _TF4;int(*_TF5)(struct _fat_ptr,struct _fat_ptr);void*(*_TF6)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TF7;struct _fat_ptr _TF8;struct Cyc_String_pa_PrintArg_struct _TF9;int(*_TFA)(struct _fat_ptr,struct _fat_ptr);void*(*_TFB)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _TFC;struct _fat_ptr _TFD;struct Cyc_String_pa_PrintArg_struct _TFE;int(*_TFF)(struct _fat_ptr,struct _fat_ptr);void*(*_T100)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T101;struct _fat_ptr _T102;struct Cyc_String_pa_PrintArg_struct _T103;int(*_T104)(struct _fat_ptr,struct _fat_ptr);void*(*_T105)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T106;struct _fat_ptr _T107;struct Cyc_String_pa_PrintArg_struct _T108;int(*_T109)(struct _fat_ptr,struct _fat_ptr);void*(*_T10A)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T10B;struct _fat_ptr _T10C;struct Cyc_String_pa_PrintArg_struct _T10D;int(*_T10E)(struct _fat_ptr,struct _fat_ptr);void*(*_T10F)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T110;struct _fat_ptr _T111;struct Cyc_String_pa_PrintArg_struct _T112;int(*_T113)(struct _fat_ptr,struct _fat_ptr);void*(*_T114)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T115;struct _fat_ptr _T116;struct Cyc_String_pa_PrintArg_struct _T117;int(*_T118)(struct _fat_ptr,struct _fat_ptr);void*(*_T119)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T11A;struct _fat_ptr _T11B;long _T11C;long _T11D;struct Cyc_Lower_Env*_T11E;struct Cyc_Absyn_Stmt*_T11F;struct Cyc_Absyn_Exp*_T120;long _T121;struct Cyc_Absyn_Exp*_T122;struct Cyc_Absyn_Exp*_T123;
+static struct Cyc_Absyn_Exp*Cyc_Lower_lower_rhs_inner(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,long effect_only,long has_target,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;void*_T1;struct Cyc_Absyn_Exp*_T2;void*_T3;void*_T4;long _T5;struct Cyc_Absyn_Exp*_T6;int*_T7;unsigned _T8;struct Cyc_Absyn_Exp*_T9;struct Cyc_Absyn_Exp*_TA;unsigned _TB;struct Cyc_Absyn_Exp*_TC;struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_TD;void*_TE;int*_TF;int _T10;struct Cyc_Absyn_Exp*_T11;void*_T12;long _T13;long _T14;struct Cyc_Absyn_Exp*_T15;enum Cyc_Absyn_Primop _T16;struct Cyc_List_List*_T17;struct Cyc_Absyn_Exp*_T18;unsigned _T19;struct Cyc_Lower_Env*_T1A;struct Cyc_Absyn_Exp*_T1B;struct Cyc_Absyn_PrimopOpt*_T1C;enum Cyc_Absyn_Primop _T1D;struct Cyc_Absyn_Exp*_T1E;struct Cyc_Absyn_Exp*_T1F;struct Cyc_Absyn_Exp*_T20;struct Cyc_Absyn_Exp*_T21;unsigned _T22;struct Cyc_Lower_Env*_T23;struct Cyc_Absyn_Exp*_T24;struct Cyc_Absyn_Exp*_T25;struct Cyc_Absyn_Exp*_T26;unsigned _T27;enum Cyc_Absyn_Incrementor _T28;int _T29;long _T2A;struct Cyc_Lower_Env*_T2B;struct Cyc_Absyn_Exp*_T2C;struct Cyc_Absyn_Exp*_T2D;struct Cyc_Absyn_Exp*_T2E;struct Cyc_Absyn_Exp*_T2F;unsigned _T30;struct Cyc_Absyn_Exp*_T31;struct Cyc_Absyn_Exp*_T32;unsigned _T33;struct Cyc_Lower_Env*_T34;struct Cyc_Absyn_Exp*_T35;struct Cyc_Absyn_Exp*_T36;struct Cyc_Absyn_Exp*_T37;struct Cyc_Absyn_Exp*_T38;unsigned _T39;struct Cyc_Absyn_Exp*_T3A;struct Cyc_Absyn_Exp*_T3B;unsigned _T3C;long _T3D;struct Cyc_Lower_Env*_T3E;struct Cyc_Absyn_Exp*_T3F;struct Cyc_Absyn_Exp*_T40;int _T41;struct Cyc_Absyn_Exp*_T42;struct Cyc_Absyn_Exp*_T43;unsigned _T44;struct Cyc_Absyn_Exp*_T45;struct Cyc_Absyn_Exp*_T46;unsigned _T47;struct Cyc_Lower_Env*_T48;struct Cyc_Absyn_Exp*_T49;struct Cyc_Absyn_Exp*_T4A;int _T4B;struct Cyc_Absyn_Exp*_T4C;struct Cyc_Absyn_Exp*_T4D;unsigned _T4E;struct Cyc_Absyn_Exp*_T4F;struct Cyc_Absyn_Exp*_T50;unsigned _T51;long _T52;struct Cyc_Toc_TocContext*_T53;struct Cyc_Lower_Env*_T54;struct Cyc_Absyn_Exp*_T55;struct Cyc_Absyn_Stmt*_T56;struct Cyc_Absyn_Stmt*_T57;struct Cyc_Absyn_Exp*_T58;unsigned _T59;struct Cyc_Absyn_Stmt*_T5A;struct Cyc_Absyn_Exp*_T5B;struct Cyc_Toc_TocContext*_T5C;struct Cyc_Lower_Env*_T5D;struct Cyc_Absyn_Exp*_T5E;struct Cyc_Absyn_Stmt*_T5F;struct Cyc_Absyn_Exp*_T60;struct Cyc_Absyn_Exp*_T61;struct Cyc_Absyn_Stmt*_T62;struct Cyc_Absyn_Exp*_T63;unsigned _T64;struct Cyc_Absyn_Stmt*_T65;struct Cyc_Absyn_Exp*_T66;long _T67;struct Cyc_Toc_TocContext*_T68;struct Cyc_Lower_Env*_T69;struct Cyc_Absyn_Exp*_T6A;struct Cyc_Absyn_Stmt*_T6B;struct Cyc_Absyn_Exp*_T6C;struct Cyc_Absyn_Stmt*_T6D;struct Cyc_Absyn_Exp*_T6E;unsigned _T6F;struct Cyc_Absyn_Stmt*_T70;struct Cyc_Absyn_Exp*_T71;struct Cyc_Toc_TocContext*_T72;struct Cyc_Lower_Env*_T73;struct Cyc_Absyn_Exp*_T74;struct Cyc_Absyn_Stmt*_T75;struct Cyc_Absyn_Exp*_T76;struct Cyc_Absyn_Exp*_T77;struct Cyc_Absyn_Stmt*_T78;struct Cyc_Absyn_Exp*_T79;unsigned _T7A;struct Cyc_Absyn_Stmt*_T7B;struct Cyc_Absyn_Exp*_T7C;long _T7D;struct Cyc_Toc_TocContext*_T7E;struct Cyc_Lower_Env*_T7F;struct Cyc_Absyn_Exp*_T80;struct Cyc_Absyn_Exp*_T81;struct Cyc_Absyn_Stmt*_T82;struct Cyc_Absyn_Stmt*_T83;struct Cyc_Absyn_Exp*_T84;unsigned _T85;struct Cyc_Absyn_Stmt*_T86;struct Cyc_Absyn_Exp*_T87;struct Cyc_Toc_TocContext*_T88;struct Cyc_Lower_Env*_T89;struct Cyc_Absyn_Exp*_T8A;struct Cyc_Absyn_Exp*_T8B;struct Cyc_Absyn_Exp*_T8C;struct Cyc_Absyn_Stmt*_T8D;struct Cyc_Absyn_Exp*_T8E;struct Cyc_Absyn_Exp*_T8F;struct Cyc_Absyn_Stmt*_T90;struct Cyc_Absyn_Exp*_T91;unsigned _T92;struct Cyc_Absyn_Stmt*_T93;struct Cyc_Absyn_Exp*_T94;long _T95;struct Cyc_Absyn_Exp*_T96;struct Cyc_Absyn_Exp*_T97;int*_T98;unsigned _T99;struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T9A;void*_T9B;int*_T9C;int _T9D;void*_T9E;struct _tuple0*_T9F;struct _fat_ptr*_TA0;struct _fat_ptr _TA1;struct _fat_ptr _TA2;int _TA3;long _TA4;struct Cyc_Absyn_Exp*_TA5;struct Cyc_List_List*_TA6;struct Cyc_Absyn_Exp*_TA7;unsigned _TA8;void*_TA9;void*_TAA;struct Cyc_Absyn_Exp*_TAB;long _TAC;enum Cyc_Absyn_Coercion _TAD;struct Cyc_Absyn_Exp*_TAE;unsigned _TAF;struct Cyc_Absyn_Exp*_TB0;struct Cyc_Absyn_Exp*_TB1;unsigned _TB2;void*_TB3;struct Cyc_Absyn_Exp*_TB4;void*_TB5;struct Cyc_Absyn_Exp*_TB6;struct Cyc_Absyn_Exp*_TB7;unsigned _TB8;struct Cyc_Absyn_Exp*_TB9;struct _fat_ptr*_TBA;struct Cyc_Absyn_Exp*_TBB;unsigned _TBC;struct Cyc_Absyn_Exp*_TBD;struct _fat_ptr*_TBE;struct Cyc_Absyn_Exp*_TBF;unsigned _TC0;struct Cyc_Absyn_Exp*_TC1;void*_TC2;struct Cyc_Absyn_Exp*_TC3;long _TC4;struct Cyc_Absyn_Exp*_TC5;struct Cyc_Absyn_Exp*_TC6;struct Cyc_Absyn_Exp*_TC7;struct Cyc_List_List*_TC8;void*_TC9;struct _tuple16*_TCA;struct Cyc_List_List*_TCB;struct _tuple16*_TCC;struct Cyc_List_List*_TCD;struct Cyc_Core_Opt*_TCE;struct Cyc_List_List*_TCF;struct Cyc_Absyn_Exp*_TD0;unsigned _TD1;struct Cyc_Absyn_Exp*_TD2;struct Cyc_String_pa_PrintArg_struct _TD3;struct _fat_ptr _TD4;struct _fat_ptr _TD5;struct _fat_ptr _TD6;struct _fat_ptr _TD7;struct _fat_ptr _TD8;struct _fat_ptr _TD9;void*_TDA;struct _fat_ptr _TDB;struct _fat_ptr _TDC;struct Cyc_String_pa_PrintArg_struct _TDD;struct _fat_ptr _TDE;struct _fat_ptr _TDF;struct Cyc_String_pa_PrintArg_struct _TE0;struct _fat_ptr _TE1;struct _fat_ptr _TE2;struct Cyc_String_pa_PrintArg_struct _TE3;struct _fat_ptr _TE4;struct _fat_ptr _TE5;struct Cyc_String_pa_PrintArg_struct _TE6;struct _fat_ptr _TE7;struct _fat_ptr _TE8;struct Cyc_String_pa_PrintArg_struct _TE9;struct _fat_ptr _TEA;struct _fat_ptr _TEB;struct Cyc_String_pa_PrintArg_struct _TEC;struct _fat_ptr _TED;struct _fat_ptr _TEE;struct Cyc_String_pa_PrintArg_struct _TEF;struct _fat_ptr _TF0;struct _fat_ptr _TF1;struct Cyc_String_pa_PrintArg_struct _TF2;struct _fat_ptr _TF3;struct _fat_ptr _TF4;struct Cyc_String_pa_PrintArg_struct _TF5;struct _fat_ptr _TF6;struct _fat_ptr _TF7;struct Cyc_String_pa_PrintArg_struct _TF8;struct _fat_ptr _TF9;struct _fat_ptr _TFA;struct Cyc_String_pa_PrintArg_struct _TFB;struct _fat_ptr _TFC;struct _fat_ptr _TFD;long _TFE;long _TFF;struct Cyc_Lower_Env*_T100;struct Cyc_Absyn_Stmt*_T101;struct Cyc_Absyn_Exp*_T102;long _T103;struct Cyc_Absyn_Exp*_T104;struct Cyc_Absyn_Exp*_T105;
+# 491
 struct Cyc_Absyn_Exp*res;_T0= e;_T1= _T0->topt;
-# 492
+# 493
 if(_T1==0)goto _TL46;_T2= e;_T3= _T2->topt;_T4= Cyc_Absyn_void_type;_T5= Cyc_Unify_unify(_T3,_T4);if(!_T5)goto _TL46;
 effect_only= 1;goto _TL47;_TL46: _TL47: _T6= e;{
-void*_T124=_T6->r;struct Cyc_Absyn_Aggrdecl*_T125;struct Cyc_List_List*_T126;struct Cyc_Absyn_Enumfield*_T127;long _T128;struct _fat_ptr*_T129;enum Cyc_Absyn_Coercion _T12A;long _T12B;struct Cyc_Absyn_VarargCallInfo*_T12C;struct Cyc_List_List*_T12D;struct Cyc_Absyn_Exp*_T12E;enum Cyc_Absyn_Incrementor _T12F;struct Cyc_Absyn_Exp*_T130;struct Cyc_Absyn_PrimopOpt*_T131;enum Cyc_Absyn_Primop _T132;void*_T133;_T7= (int*)_T124;_T8= *_T7;switch(_T8){case 0: _T9= e;
-# 496
+void*_T106=_T6->r;struct Cyc_Absyn_Aggrdecl*_T107;struct Cyc_List_List*_T108;struct Cyc_Absyn_Enumfield*_T109;long _T10A;struct _fat_ptr*_T10B;enum Cyc_Absyn_Coercion _T10C;long _T10D;struct Cyc_Absyn_VarargCallInfo*_T10E;struct Cyc_List_List*_T10F;struct Cyc_Absyn_Exp*_T110;enum Cyc_Absyn_Incrementor _T111;struct Cyc_Absyn_Exp*_T112;struct Cyc_Absyn_PrimopOpt*_T113;enum Cyc_Absyn_Primop _T114;void*_T115;_T7= (int*)_T106;_T8= *_T7;switch(_T8){case 0: _T9= e;
+# 497
 return _T9;case 2: _TA= e;_TB= _TA->loc;_TC= 
-# 498
-Cyc_Absyn_uint_exp(1U,_TB);return _TC;case 1: _TD= (struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T124;_TE= _TD->f1;_TF= (int*)_TE;_T10= *_TF;if(_T10!=2)goto _TL49;_T11= e;
-# 500
-return _T11;_TL49:{struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T124;_T12= _T134->f1;_T133= (void*)_T12;}{void*b=_T133;
-# 505
+# 499
+Cyc_Absyn_uint_exp(1U,_TB);return _TC;case 1: _TD= (struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T106;_TE= _TD->f1;_TF= (int*)_TE;_T10= *_TF;if(_T10!=2)goto _TL49;_T11= e;
+# 501
+return _T11;_TL49:{struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T106;_T12= _T116->f1;_T115= (void*)_T12;}{void*b=_T115;
+# 506
 struct _tuple0*q=Cyc_Absyn_binding2qvar(b);_T13= 
 Cyc_Lower_is_macro(ctxt,q);if(_T13)goto _TL4D;else{goto _TL4E;}_TL4E: _T14= Cyc_Lower_is_temp(q);if(_T14)goto _TL4D;else{goto _TL4B;}
 _TL4D: _T15= e;return _T15;_TL4B:
- res= e;goto _LL0;}case 3:{struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T124;_T132= _T134->f1;_T133= _T134->f2;}{enum Cyc_Absyn_Primop p=_T132;struct Cyc_List_List*es=_T133;
-# 511
+ res= e;goto _LL0;}case 3:{struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T106;_T114= _T116->f1;_T115= _T116->f2;}{enum Cyc_Absyn_Primop p=_T114;struct Cyc_List_List*es=_T115;
+# 512
 struct Cyc_List_List*vs=Cyc_Lower_lower_rhs_list(ctxt,env,es);_T16= p;_T17= vs;_T18= e;_T19= _T18->loc;
-res= Cyc_Absyn_primop_exp(_T16,_T17,_T19);goto _LL0;}case 4:{struct Cyc_Absyn_AssignOp_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_AssignOp_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T131= _T134->f2;_T130= _T134->f3;}{struct Cyc_Absyn_Exp*e1=_T133;struct Cyc_Absyn_PrimopOpt*popt=_T131;struct Cyc_Absyn_Exp*e2=_T130;
-# 520
+res= Cyc_Absyn_primop_exp(_T16,_T17,_T19);goto _LL0;}case 4:{struct Cyc_Absyn_AssignOp_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_AssignOp_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T113= _T116->f2;_T112= _T116->f3;}{struct Cyc_Absyn_Exp*e1=_T115;struct Cyc_Absyn_PrimopOpt*popt=_T113;struct Cyc_Absyn_Exp*e2=_T112;
+# 521
 struct Cyc_Absyn_Exp*v1=Cyc_Lower_lower_lhs(ctxt,env,e1);
 if(popt==0)goto _TL4F;{
 struct Cyc_Absyn_Exp*v2=Cyc_Lower_lower_rhs(ctxt,env,0,0,e2);_T1A= env;_T1B= v1;_T1C= popt;_T1D= _T1C->v;_T1E= 
 Cyc_Lower_deep_copy(v1);_T1F= v2;_T20= Cyc_Absyn_prim2_exp(_T1D,_T1E,_T1F,0U);_T21= e;_T22= _T21->loc;Cyc_Lower_emit_assign(_T1A,_T1B,_T20,_T22);
 res= Cyc_Lower_deep_copy(v1);}goto _TL50;
-# 526
+# 527
 _TL4F:{struct Cyc_Absyn_Exp*v2=Cyc_Lower_lower_rhs(ctxt,env,0,1,e2);_T23= env;_T24= v1;_T25= v2;_T26= e;_T27= _T26->loc;
 Cyc_Lower_emit_assign(_T23,_T24,_T25,_T27);
-res= Cyc_Lower_deep_copy(v1);}_TL50: goto _LL0;}case 5:{struct Cyc_Absyn_Increment_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Increment_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T12F= _T134->f2;}{struct Cyc_Absyn_Exp*e1=_T133;enum Cyc_Absyn_Incrementor incr=_T12F;
-# 532
+res= Cyc_Lower_deep_copy(v1);}_TL50: goto _LL0;}case 5:{struct Cyc_Absyn_Increment_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Increment_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T111= _T116->f2;}{struct Cyc_Absyn_Exp*e1=_T115;enum Cyc_Absyn_Incrementor incr=_T111;
+# 533
 struct Cyc_Absyn_Exp*v1=Cyc_Lower_lower_lhs(ctxt,env,e1);_T28= incr;_T29= (int)_T28;switch(_T29){case Cyc_Absyn_PostInc: _T2A= effect_only;if(!_T2A)goto _TL52;goto _LL5D;_TL52: {
-# 545
-struct _tuple14 _T134=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T135;struct Cyc_Absyn_Vardecl*_T136;_T136= _T134.f0;_T135= _T134.f1;{struct Cyc_Absyn_Vardecl*vd=_T136;struct Cyc_Absyn_Exp*temp=_T135;
+# 546
+struct _tuple14 _T116=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T117;struct Cyc_Absyn_Vardecl*_T118;_T118= _T116.f0;_T117= _T116.f1;{struct Cyc_Absyn_Vardecl*vd=_T118;struct Cyc_Absyn_Exp*temp=_T117;
 Cyc_Lower_emit_assign(env,temp,v1,0U);_T2B= env;_T2C= v1;_T2D= 
 Cyc_Lower_deep_copy(temp);_T2E= Cyc_Absyn_signed_int_exp(1,0U);_T2F= e;_T30= _T2F->loc;_T31= Cyc_Absyn_add_exp(_T2D,_T2E,_T30);_T32= e;_T33= _T32->loc;Cyc_Lower_emit_assign(_T2B,_T2C,_T31,_T33);
 res= Cyc_Lower_deep_copy(temp);goto _LL59;}}case Cyc_Absyn_PreInc: _LL5D: _T34= env;_T35= v1;_T36= 
-# 536
+# 537
 Cyc_Lower_deep_copy(v1);_T37= Cyc_Absyn_signed_int_exp(1,0U);_T38= e;_T39= _T38->loc;_T3A= Cyc_Absyn_add_exp(_T36,_T37,_T39);_T3B= e;_T3C= _T3B->loc;Cyc_Lower_emit_assign(_T34,_T35,_T3A,_T3C);
 res= Cyc_Lower_deep_copy(v1);goto _LL59;case Cyc_Absyn_PostDec: _T3D= effect_only;if(!_T3D)goto _TL54;goto _LL61;_TL54: goto _LL64;case Cyc_Absyn_PreDec: _LL61: _T3E= env;_T3F= v1;_T40= 
-# 541
+# 542
 Cyc_Lower_deep_copy(v1);_T41= - 1;_T42= Cyc_Absyn_signed_int_exp(_T41,0U);_T43= e;_T44= _T43->loc;_T45= Cyc_Absyn_add_exp(_T40,_T42,_T44);_T46= e;_T47= _T46->loc;Cyc_Lower_emit_assign(_T3E,_T3F,_T45,_T47);
 res= Cyc_Lower_deep_copy(v1);goto _LL59;default: _LL64: {
-# 551
-struct _tuple14 _T134=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T135;struct Cyc_Absyn_Vardecl*_T136;_T136= _T134.f0;_T135= _T134.f1;{struct Cyc_Absyn_Vardecl*vd=_T136;struct Cyc_Absyn_Exp*temp=_T135;
+# 552
+struct _tuple14 _T116=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T117;struct Cyc_Absyn_Vardecl*_T118;_T118= _T116.f0;_T117= _T116.f1;{struct Cyc_Absyn_Vardecl*vd=_T118;struct Cyc_Absyn_Exp*temp=_T117;
 Cyc_Lower_emit_assign(env,temp,v1,0U);_T48= env;_T49= v1;_T4A= 
 Cyc_Lower_deep_copy(temp);_T4B= - 1;_T4C= Cyc_Absyn_signed_int_exp(_T4B,0U);_T4D= e;_T4E= _T4D->loc;_T4F= Cyc_Absyn_add_exp(_T4A,_T4C,_T4E);_T50= e;_T51= _T50->loc;Cyc_Lower_emit_assign(_T48,_T49,_T4F,_T51);
-res= Cyc_Lower_deep_copy(temp);goto _LL59;}}}_LL59: goto _LL0;}case 6:{struct Cyc_Absyn_Conditional_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Conditional_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T130= _T134->f2;_T12E= _T134->f3;}{struct Cyc_Absyn_Exp*e1=_T133;struct Cyc_Absyn_Exp*e2=_T130;struct Cyc_Absyn_Exp*e3=_T12E;_T52= effect_only;
-# 559
+res= Cyc_Lower_deep_copy(temp);goto _LL59;}}}_LL59: goto _LL0;}case 6:{struct Cyc_Absyn_Conditional_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Conditional_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T112= _T116->f2;_T110= _T116->f3;}{struct Cyc_Absyn_Exp*e1=_T115;struct Cyc_Absyn_Exp*e2=_T112;struct Cyc_Absyn_Exp*e3=_T110;_T52= effect_only;
+# 560
 if(!_T52)goto _TL56;_T53= ctxt;_T54= env;_T55= e1;_T56= 
 Cyc_Absyn_exp_stmt(e2,0U);_T57= Cyc_Absyn_exp_stmt(e3,0U);_T58= e;_T59= _T58->loc;_T5A= Cyc_Absyn_ifthenelse_stmt(_T55,_T56,_T57,_T59);Cyc_Lower_lower_stmt(_T53,_T54,_T5A);_T5B= 
 Cyc_Absyn_uint_exp(0U,0U);return _T5B;
-# 563
-_TL56: {struct _tuple14 _T134=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T135;struct Cyc_Absyn_Vardecl*_T136;_T136= _T134.f0;_T135= _T134.f1;{struct Cyc_Absyn_Vardecl*vd=_T136;struct Cyc_Absyn_Exp*temp=_T135;_T5C= ctxt;_T5D= env;_T5E= e1;_T5F= 
+# 564
+_TL56: {struct _tuple14 _T116=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T117;struct Cyc_Absyn_Vardecl*_T118;_T118= _T116.f0;_T117= _T116.f1;{struct Cyc_Absyn_Vardecl*vd=_T118;struct Cyc_Absyn_Exp*temp=_T117;_T5C= ctxt;_T5D= env;_T5E= e1;_T5F= 
 Cyc_Lower_assign_it(temp,e2,0U);_T60= 
 Cyc_Lower_deep_copy(temp);_T61= e3;_T62= Cyc_Lower_assign_it(_T60,_T61,0U);_T63= e;_T64= _T63->loc;_T65= 
-# 564
+# 565
 Cyc_Absyn_ifthenelse_stmt(_T5E,_T5F,_T62,_T64);Cyc_Lower_lower_stmt(_T5C,_T5D,_T65);_T66= 
-# 566
-Cyc_Lower_deep_copy(temp);return _T66;}}}case 7:{struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T130= _T134->f2;}{struct Cyc_Absyn_Exp*e1=_T133;struct Cyc_Absyn_Exp*e2=_T130;_T67= effect_only;
-# 569
+# 567
+Cyc_Lower_deep_copy(temp);return _T66;}}}case 7:{struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T112= _T116->f2;}{struct Cyc_Absyn_Exp*e1=_T115;struct Cyc_Absyn_Exp*e2=_T112;_T67= effect_only;
+# 570
 if(!_T67)goto _TL58;_T68= ctxt;_T69= env;_T6A= e1;_T6B= 
 Cyc_Absyn_exp_stmt(e2,0U);_T6C= Cyc_Absyn_false_exp(0U);_T6D= Cyc_Absyn_exp_stmt(_T6C,0U);_T6E= e;_T6F= _T6E->loc;_T70= Cyc_Absyn_ifthenelse_stmt(_T6A,_T6B,_T6D,_T6F);Cyc_Lower_lower_stmt(_T68,_T69,_T70);_T71= 
 Cyc_Absyn_uint_exp(0U,0U);return _T71;
-# 573
-_TL58: {struct _tuple14 _T134=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T135;struct Cyc_Absyn_Vardecl*_T136;_T136= _T134.f0;_T135= _T134.f1;{struct Cyc_Absyn_Vardecl*vd=_T136;struct Cyc_Absyn_Exp*temp=_T135;_T72= ctxt;_T73= env;_T74= e1;_T75= 
+# 574
+_TL58: {struct _tuple14 _T116=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T117;struct Cyc_Absyn_Vardecl*_T118;_T118= _T116.f0;_T117= _T116.f1;{struct Cyc_Absyn_Vardecl*vd=_T118;struct Cyc_Absyn_Exp*temp=_T117;_T72= ctxt;_T73= env;_T74= e1;_T75= 
 Cyc_Lower_assign_it(temp,e2,0U);_T76= 
 Cyc_Lower_deep_copy(temp);_T77= Cyc_Absyn_false_exp(0U);_T78= Cyc_Lower_assign_it(_T76,_T77,0U);_T79= e;_T7A= _T79->loc;_T7B= 
-# 574
+# 575
 Cyc_Absyn_ifthenelse_stmt(_T74,_T75,_T78,_T7A);Cyc_Lower_lower_stmt(_T72,_T73,_T7B);_T7C= 
-# 576
-Cyc_Lower_deep_copy(temp);return _T7C;}}}case 8:{struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T130= _T134->f2;}{struct Cyc_Absyn_Exp*e1=_T133;struct Cyc_Absyn_Exp*e2=_T130;_T7D= effect_only;
-# 579
+# 577
+Cyc_Lower_deep_copy(temp);return _T7C;}}}case 8:{struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T112= _T116->f2;}{struct Cyc_Absyn_Exp*e1=_T115;struct Cyc_Absyn_Exp*e2=_T112;_T7D= effect_only;
+# 580
 if(!_T7D)goto _TL5A;_T7E= ctxt;_T7F= env;_T80= e1;_T81= 
 Cyc_Absyn_true_exp(0U);_T82= Cyc_Absyn_exp_stmt(_T81,0U);_T83= Cyc_Absyn_exp_stmt(e2,0U);_T84= e;_T85= _T84->loc;_T86= Cyc_Absyn_ifthenelse_stmt(_T80,_T82,_T83,_T85);Cyc_Lower_lower_stmt(_T7E,_T7F,_T86);_T87= 
 Cyc_Absyn_uint_exp(0U,0U);return _T87;
-# 583
-_TL5A: {struct _tuple14 _T134=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T135;struct Cyc_Absyn_Vardecl*_T136;_T136= _T134.f0;_T135= _T134.f1;{struct Cyc_Absyn_Vardecl*vd=_T136;struct Cyc_Absyn_Exp*temp=_T135;_T88= ctxt;_T89= env;_T8A= e1;_T8B= temp;_T8C= 
+# 584
+_TL5A: {struct _tuple14 _T116=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T117;struct Cyc_Absyn_Vardecl*_T118;_T118= _T116.f0;_T117= _T116.f1;{struct Cyc_Absyn_Vardecl*vd=_T118;struct Cyc_Absyn_Exp*temp=_T117;_T88= ctxt;_T89= env;_T8A= e1;_T8B= temp;_T8C= 
 Cyc_Absyn_true_exp(0U);_T8D= Cyc_Lower_assign_it(_T8B,_T8C,0U);_T8E= 
 Cyc_Lower_deep_copy(temp);_T8F= e2;_T90= Cyc_Lower_assign_it(_T8E,_T8F,0U);_T91= e;_T92= _T91->loc;_T93= 
-# 584
+# 585
 Cyc_Absyn_ifthenelse_stmt(_T8A,_T8D,_T90,_T92);Cyc_Lower_lower_stmt(_T88,_T89,_T93);_T94= 
-# 586
-Cyc_Lower_deep_copy(temp);return _T94;}}}case 9:{struct Cyc_Absyn_SeqExp_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_SeqExp_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T130= _T134->f2;}{struct Cyc_Absyn_Exp*e1=_T133;struct Cyc_Absyn_Exp*e2=_T130;
-# 589
+# 587
+Cyc_Lower_deep_copy(temp);return _T94;}}}case 9:{struct Cyc_Absyn_SeqExp_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_SeqExp_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T112= _T116->f2;}{struct Cyc_Absyn_Exp*e1=_T115;struct Cyc_Absyn_Exp*e2=_T112;
+# 590
 Cyc_Lower_lower_rhs(ctxt,env,1,0,e1);
 res= Cyc_Lower_lower_rhs(ctxt,env,effect_only,has_target,e2);_T95= effect_only;
-# 592
+# 593
 if(!_T95)goto _TL5C;_T96= res;
-return _T96;_TL5C: goto _LL0;}case 10:{struct Cyc_Absyn_FnCall_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_FnCall_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T12D= _T134->f2;_T12C= _T134->f3;}{struct Cyc_Absyn_Exp*e1=_T133;struct Cyc_List_List*es=_T12D;struct Cyc_Absyn_VarargCallInfo*vai=_T12C;
-# 596
+return _T96;_TL5C: goto _LL0;}case 10:{struct Cyc_Absyn_FnCall_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_FnCall_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T10F= _T116->f2;_T10E= _T116->f3;}{struct Cyc_Absyn_Exp*e1=_T115;struct Cyc_List_List*es=_T10F;struct Cyc_Absyn_VarargCallInfo*vai=_T10E;
+# 597
 struct Cyc_Absyn_Exp*v1;
 long is_setjmp=0;
 LOOP: _T97= e1;{
-void*_T134=_T97->r;struct _fat_ptr*_T135;struct Cyc_Absyn_Exp*_T136;_T98= (int*)_T134;_T99= *_T98;switch(_T99){case 13:{struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*_T137=(struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*)_T134;_T136= _T137->f1;}{struct Cyc_Absyn_Exp*e2=_T136;
-# 601
-e1= e2;goto LOOP;}case 1: _T9A= (struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T134;_T9B= _T9A->f1;_T9C= (int*)_T9B;_T9D= *_T9C;if(_T9D!=0)goto _TL5F;{struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T137=(struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T134;_T9E= _T137->f1;{struct Cyc_Absyn_Unresolved_b_Absyn_Binding_struct*_T138=(struct Cyc_Absyn_Unresolved_b_Absyn_Binding_struct*)_T9E;_T9F= _T138->f1;{struct _tuple0 _T139=*_T9F;_T135= _T139.f1;}}}{struct _fat_ptr*n=_T135;_TA0= n;_TA1= *_TA0;_TA2= 
-# 606
+void*_T116=_T97->r;struct _fat_ptr*_T117;struct Cyc_Absyn_Exp*_T118;_T98= (int*)_T116;_T99= *_T98;switch(_T99){case 13:{struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*_T119=(struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*)_T116;_T118= _T119->f1;}{struct Cyc_Absyn_Exp*e2=_T118;
+# 602
+e1= e2;goto LOOP;}case 1: _T9A= (struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T116;_T9B= _T9A->f1;_T9C= (int*)_T9B;_T9D= *_T9C;if(_T9D!=0)goto _TL5F;{struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*_T119=(struct Cyc_Absyn_Var_e_Absyn_Raw_exp_struct*)_T116;_T9E= _T119->f1;{struct Cyc_Absyn_Unresolved_b_Absyn_Binding_struct*_T11A=(struct Cyc_Absyn_Unresolved_b_Absyn_Binding_struct*)_T9E;_T9F= _T11A->f1;{struct _tuple0 _T11B=*_T9F;_T117= _T11B.f1;}}}{struct _fat_ptr*n=_T117;_TA0= n;_TA1= *_TA0;_TA2= 
+# 607
 _tag_fat("setjmp",sizeof(char),7U);_TA3= Cyc_strcmp(_TA1,_TA2);if(_TA3!=0)goto _TL61;
 is_setjmp= 1;goto _TL62;_TL61: _TL62: goto _LL7B;}_TL5F: _LL7B:
-# 610
+# 611
  v1= e1;goto _LL75;default:
-# 613
+# 614
  v1= Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);goto _LL75;}_LL75:;}{
-# 616
+# 617
 struct Cyc_List_List*vs;_TA4= is_setjmp;
 if(!_TA4)goto _TL63;
 vs= es;goto _TL64;
-# 620
+# 621
 _TL63: vs= Cyc_Lower_lower_rhs_list(ctxt,env,es);_TL64: _TA5= v1;_TA6= vs;_TA7= e;_TA8= _TA7->loc;
-res= Cyc_Absyn_fncall_exp(_TA5,_TA6,_TA8);goto _LL0;}}case 14:{struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*)_T124;_TA9= _T134->f1;_T133= (void*)_TA9;_T130= _T134->f2;_T12B= _T134->f3;_T12A= _T134->f4;}{void*t=_T133;struct Cyc_Absyn_Exp*e1=_T130;long b=_T12B;enum Cyc_Absyn_Coercion c=_T12A;_TAA= t;_TAB= 
-# 624
-Cyc_Lower_lower_rhs(ctxt,env,effect_only,0,e1);_TAC= b;_TAD= c;_TAE= e;_TAF= _TAE->loc;res= Cyc_Absyn_cast_exp(_TAA,_TAB,_TAC,_TAD,_TAF);goto _LL0;}case 15:{struct Cyc_Absyn_Address_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Address_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;}{struct Cyc_Absyn_Exp*e1=_T133;_TB0= 
-# 627
-Cyc_Lower_lower_lhs(ctxt,env,e1);_TB1= e;_TB2= _TB1->loc;res= Cyc_Absyn_address_exp(_TB0,_TB2);goto _LL0;}case 17:{struct Cyc_Absyn_Sizeoftype_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Sizeoftype_e_Absyn_Raw_exp_struct*)_T124;_TB3= _T134->f1;_T133= (void*)_TB3;}{void*t=_T133;_TB4= e;
-# 630
+res= Cyc_Absyn_fncall_exp(_TA5,_TA6,_TA8);goto _LL0;}}case 14:{struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*)_T106;_TA9= _T116->f1;_T115= (void*)_TA9;_T112= _T116->f2;_T10D= _T116->f3;_T10C= _T116->f4;}{void*t=_T115;struct Cyc_Absyn_Exp*e1=_T112;long b=_T10D;enum Cyc_Absyn_Coercion c=_T10C;_TAA= t;_TAB= 
+# 625
+Cyc_Lower_lower_rhs(ctxt,env,effect_only,0,e1);_TAC= b;_TAD= c;_TAE= e;_TAF= _TAE->loc;res= Cyc_Absyn_cast_exp(_TAA,_TAB,_TAC,_TAD,_TAF);goto _LL0;}case 15:{struct Cyc_Absyn_Address_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Address_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;}{struct Cyc_Absyn_Exp*e1=_T115;_TB0= 
+# 628
+Cyc_Lower_lower_lhs(ctxt,env,e1);_TB1= e;_TB2= _TB1->loc;res= Cyc_Absyn_address_exp(_TB0,_TB2);goto _LL0;}case 17:{struct Cyc_Absyn_Sizeoftype_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Sizeoftype_e_Absyn_Raw_exp_struct*)_T106;_TB3= _T116->f1;_T115= (void*)_TB3;}{void*t=_T115;_TB4= e;
+# 631
 return _TB4;goto _LL0;}case 18:
-# 634
- res= e;goto _LL0;case 19:{struct Cyc_Absyn_Offsetof_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Offsetof_e_Absyn_Raw_exp_struct*)_T124;_TB5= _T134->f1;_T133= (void*)_TB5;_T12D= _T134->f2;}{void*t=_T133;struct Cyc_List_List*fs=_T12D;
-# 637
-res= e;goto _LL0;}case 20:{struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;}{struct Cyc_Absyn_Exp*e1=_T133;_TB6= 
-# 640
-Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TB7= e;_TB8= _TB7->loc;res= Cyc_Absyn_deref_exp(_TB6,_TB8);goto _LL0;}case 21:{struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T129= _T134->f2;_T12B= _T134->f3;_T128= _T134->f4;}{struct Cyc_Absyn_Exp*e1=_T133;struct _fat_ptr*f=_T129;long it=_T12B;long ir=_T128;_TB9= 
-# 645
-Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TBA= f;_TBB= e;_TBC= _TBB->loc;res= Cyc_Absyn_aggrmember_exp(_TB9,_TBA,_TBC);goto _LL0;}case 22:{struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T129= _T134->f2;_T12B= _T134->f3;_T128= _T134->f4;}{struct Cyc_Absyn_Exp*e1=_T133;struct _fat_ptr*f=_T129;long it=_T12B;long ir=_T128;_TBD= 
-# 649
-Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TBE= f;_TBF= e;_TC0= _TBF->loc;res= Cyc_Absyn_aggrarrow_exp(_TBD,_TBE,_TC0);goto _LL0;}case 23:{struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T130= _T134->f2;}{struct Cyc_Absyn_Exp*e1=_T133;struct Cyc_Absyn_Exp*e2=_T130;
-# 654
-res= Cyc_Lower_lower_rhs_subs(ctxt,env,e);goto _LL0;}case 31:{struct Cyc_Absyn_Enum_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Enum_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T127= _T134->f2;}{struct Cyc_Absyn_Enumdecl*ed=_T133;struct Cyc_Absyn_Enumfield*ef=_T127;_TC1= e;
-# 657
-return _TC1;}case 32:{struct Cyc_Absyn_AnonEnum_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_AnonEnum_e_Absyn_Raw_exp_struct*)_T124;_TC2= _T134->f1;_T133= (void*)_TC2;_T127= _T134->f2;}{void*tp=_T133;struct Cyc_Absyn_Enumfield*ef=_T127;_TC3= e;
-# 659
-return _TC3;}case 36:{struct Cyc_Absyn_StmtExp_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_StmtExp_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;}{struct Cyc_Absyn_Stmt*s=_T133;
-# 661
+# 635
+ res= e;goto _LL0;case 19:{struct Cyc_Absyn_Offsetof_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Offsetof_e_Absyn_Raw_exp_struct*)_T106;_TB5= _T116->f1;_T115= (void*)_TB5;_T10F= _T116->f2;}{void*t=_T115;struct Cyc_List_List*fs=_T10F;
+# 638
+res= e;goto _LL0;}case 20:{struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;}{struct Cyc_Absyn_Exp*e1=_T115;_TB6= 
+# 641
+Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TB7= e;_TB8= _TB7->loc;res= Cyc_Absyn_deref_exp(_TB6,_TB8);goto _LL0;}case 21:{struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T10B= _T116->f2;_T10D= _T116->f3;_T10A= _T116->f4;}{struct Cyc_Absyn_Exp*e1=_T115;struct _fat_ptr*f=_T10B;long it=_T10D;long ir=_T10A;_TB9= 
+# 646
+Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TBA= f;_TBB= e;_TBC= _TBB->loc;res= Cyc_Absyn_aggrmember_exp(_TB9,_TBA,_TBC);goto _LL0;}case 22:{struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T10B= _T116->f2;_T10D= _T116->f3;_T10A= _T116->f4;}{struct Cyc_Absyn_Exp*e1=_T115;struct _fat_ptr*f=_T10B;long it=_T10D;long ir=_T10A;_TBD= 
+# 650
+Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TBE= f;_TBF= e;_TC0= _TBF->loc;res= Cyc_Absyn_aggrarrow_exp(_TBD,_TBE,_TC0);goto _LL0;}case 23:{struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T112= _T116->f2;}{struct Cyc_Absyn_Exp*e1=_T115;struct Cyc_Absyn_Exp*e2=_T112;
+# 655
+res= Cyc_Lower_lower_rhs_subs(ctxt,env,e);goto _LL0;}case 31:{struct Cyc_Absyn_Enum_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Enum_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T109= _T116->f2;}{struct Cyc_Absyn_Enumdecl*ed=_T115;struct Cyc_Absyn_Enumfield*ef=_T109;_TC1= e;
+# 658
+return _TC1;}case 32:{struct Cyc_Absyn_AnonEnum_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_AnonEnum_e_Absyn_Raw_exp_struct*)_T106;_TC2= _T116->f1;_T115= (void*)_TC2;_T109= _T116->f2;}{void*tp=_T115;struct Cyc_Absyn_Enumfield*ef=_T109;_TC3= e;
+# 660
+return _TC3;}case 36:{struct Cyc_Absyn_StmtExp_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_StmtExp_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;}{struct Cyc_Absyn_Stmt*s=_T115;
+# 662
 struct Cyc_Absyn_Exp*eopt=Cyc_Lower_get_assign_last_exp(env);_TC4= effect_only;
 if(!_TC4)goto _TL65;
 Cyc_Lower_set_assign_last_exp(env,0);
 Cyc_Lower_lower_stmt(ctxt,env,s);
 Cyc_Lower_set_assign_last_exp(env,eopt);_TC5= 
 Cyc_Absyn_uint_exp(0U,0U);return _TC5;
-# 670
-_TL65:{struct _tuple14 _T134=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T135;struct Cyc_Absyn_Vardecl*_T136;_T136= _T134.f0;_T135= _T134.f1;{struct Cyc_Absyn_Vardecl*vd=_T136;struct Cyc_Absyn_Exp*temp=_T135;
+# 671
+_TL65:{struct _tuple14 _T116=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T117;struct Cyc_Absyn_Vardecl*_T118;_T118= _T116.f0;_T117= _T116.f1;{struct Cyc_Absyn_Vardecl*vd=_T118;struct Cyc_Absyn_Exp*temp=_T117;
 Cyc_Lower_set_assign_last_exp(env,temp);
 Cyc_Lower_lower_stmt(ctxt,env,s);
 Cyc_Lower_set_assign_last_exp(env,eopt);_TC6= 
-Cyc_Lower_deep_copy(temp);return _TC6;}}goto _LL0;}case 13:{struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;}{struct Cyc_Absyn_Exp*e=_T133;_TC7= 
-# 678
-Cyc_Lower_lower_rhs(ctxt,env,effect_only,has_target,e);return _TC7;}case 35:{struct Cyc_Absyn_UnresolvedMem_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_UnresolvedMem_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T12D= _T134->f2;}{struct Cyc_Core_Opt*tdn=_T133;struct Cyc_List_List*dles=_T12D;
-# 685
+Cyc_Lower_deep_copy(temp);return _TC6;}}goto _LL0;}case 13:{struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;}{struct Cyc_Absyn_Exp*e=_T115;_TC7= 
+# 679
+Cyc_Lower_lower_rhs(ctxt,env,effect_only,has_target,e);return _TC7;}case 35:{struct Cyc_Absyn_UnresolvedMem_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_UnresolvedMem_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T10F= _T116->f2;}{struct Cyc_Core_Opt*tdn=_T115;struct Cyc_List_List*dles=_T10F;
+# 686
 struct Cyc_List_List*dles2=0;
 _TL6A: if(dles!=0)goto _TL68;else{goto _TL69;}
-_TL68: _TC8= dles;_TC9= _TC8->hd;_TCA= (struct _tuple16*)_TC9;{struct _tuple16 _T134=*_TCA;struct Cyc_Absyn_Exp*_T135;struct Cyc_List_List*_T136;_T136= _T134.f0;_T135= _T134.f1;{struct Cyc_List_List*ds=_T136;struct Cyc_Absyn_Exp*e=_T135;
-struct Cyc_Absyn_Exp*v=Cyc_Lower_lower_rhs(ctxt,env,0,0,e);{struct Cyc_List_List*_T137=_cycalloc(sizeof(struct Cyc_List_List));{struct _tuple16*_T138=_cycalloc(sizeof(struct _tuple16));
-_T138->f0= ds;_T138->f1= v;_TCC= (struct _tuple16*)_T138;}_T137->hd= _TCC;_T137->tl= dles2;_TCB= (struct Cyc_List_List*)_T137;}dles2= _TCB;}}_TCD= dles;
-# 686
+_TL68: _TC8= dles;_TC9= _TC8->hd;_TCA= (struct _tuple16*)_TC9;{struct _tuple16 _T116=*_TCA;struct Cyc_Absyn_Exp*_T117;struct Cyc_List_List*_T118;_T118= _T116.f0;_T117= _T116.f1;{struct Cyc_List_List*ds=_T118;struct Cyc_Absyn_Exp*e=_T117;
+struct Cyc_Absyn_Exp*v=Cyc_Lower_lower_rhs(ctxt,env,0,0,e);{struct Cyc_List_List*_T119=_cycalloc(sizeof(struct Cyc_List_List));{struct _tuple16*_T11A=_cycalloc(sizeof(struct _tuple16));
+_T11A->f0= ds;_T11A->f1= v;_TCC= (struct _tuple16*)_T11A;}_T119->hd= _TCC;_T119->tl= dles2;_TCB= (struct Cyc_List_List*)_T119;}dles2= _TCB;}}_TCD= dles;
+# 687
 dles= _TCD->tl;goto _TL6A;_TL69: _TCE= tdn;_TCF= 
-# 691
+# 692
 Cyc_List_imp_rev(dles2);_TD0= e;_TD1= _TD0->loc;_TD2= Cyc_Absyn_unresolvedmem_exp(_TCE,_TCF,_TD1);return _TD2;}case 39:
-# 693
- res= e;goto _LL0;case 12:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 696
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_TD3= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_TD3;void*_T135[1];_T135[0]= & _T134;_TD5= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TD5;_TD4= _T136;}_TD6= _tag_fat("no instantiate expression in lower_rhs (%s)",sizeof(char),44U);_TD7= _tag_fat(_T135,sizeof(void*),1);_TD4(_TD6,_TD7);}case 25:{struct Cyc_Absyn_Array_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Array_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;}{struct Cyc_List_List*dles=_T133;_TD9= Cyc_Warn_impos;{
-# 698
-int(*_T134)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TD9;_TD8= _T134;}_TDA= _tag_fat("array in lower_rhs",sizeof(char),19U);_TDB= _tag_fat(0U,sizeof(void*),0);_TD8(_TDA,_TDB);}case 28:{struct Cyc_Absyn_Aggregate_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_Aggregate_e_Absyn_Raw_exp_struct*)_T124;_T133= _T134->f1;_T12D= _T134->f2;_T126= _T134->f3;_T125= _T134->f4;}{struct _tuple0*tdn=_T133;struct Cyc_List_List*ts=_T12D;struct Cyc_List_List*es=_T126;struct Cyc_Absyn_Aggrdecl*ad=_T125;_TDD= Cyc_Warn_impos;{
-# 700
-int(*_T134)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TDD;_TDC= _T134;}_TDE= _tag_fat("aggregate in lower_rhs",sizeof(char),23U);_TDF= _tag_fat(0U,sizeof(void*),0);_TDC(_TDE,_TDF);}case 29:{struct Cyc_Absyn_AnonStruct_e_Absyn_Raw_exp_struct*_T134=(struct Cyc_Absyn_AnonStruct_e_Absyn_Raw_exp_struct*)_T124;_TE0= _T134->f1;_T133= (void*)_TE0;_T12B= _T134->f2;_T12D= _T134->f3;}{void*topt=_T133;long tuple=_T12B;struct Cyc_List_List*dles=_T12D;_TE2= Cyc_Warn_impos;{
-# 702
-int(*_T134)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TE2;_TE1= _T134;}_TE3= _tag_fat("anonstrct in lower_rhs",sizeof(char),23U);_TE4= _tag_fat(0U,sizeof(void*),0);_TE1(_TE3,_TE4);}case 33:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 705
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_TE5= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_TE5;void*_T135[1];_T135[0]= & _T134;_TE7= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TE7;_TE6= _T136;}_TE8= _tag_fat("malloc expression in lower_rhs (%s)",sizeof(char),36U);_TE9= _tag_fat(_T135,sizeof(void*),1);_TE6(_TE8,_TE9);}case 24:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 707
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_TEA= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_TEA;void*_T135[1];_T135[0]= & _T134;_TEC= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TEC;_TEB= _T136;}_TED= _tag_fat("compoundlit expression in lower_rhs (%s)",sizeof(char),41U);_TEE= _tag_fat(_T135,sizeof(void*),1);_TEB(_TED,_TEE);}case 37:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 709
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_TEF= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_TEF;void*_T135[1];_T135[0]= & _T134;_TF1= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TF1;_TF0= _T136;}_TF2= _tag_fat("tagcheck expression in lower_rhs (%s)",sizeof(char),38U);_TF3= _tag_fat(_T135,sizeof(void*),1);_TF0(_TF2,_TF3);}case 38:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 711
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_TF4= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_TF4;void*_T135[1];_T135[0]= & _T134;_TF6= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TF6;_TF5= _T136;}_TF7= _tag_fat("valueof expression in lower_rhs (%s)",sizeof(char),37U);_TF8= _tag_fat(_T135,sizeof(void*),1);_TF5(_TF7,_TF8);}case 40:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 713
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_TF9= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_TF9;void*_T135[1];_T135[0]= & _T134;_TFB= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_TFB;_TFA= _T136;}_TFC= _tag_fat("extension expression in lower_rhs (%s)",sizeof(char),39U);_TFD= _tag_fat(_T135,sizeof(void*),1);_TFA(_TFC,_TFD);}case 41: goto _LL4C;case 42: _LL4C:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 716
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_TFE= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_TFE;void*_T135[1];_T135[0]= & _T134;_T100= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T100;_TFF= _T136;}_T101= _tag_fat("assert expression in lower_rhs (%s)",sizeof(char),36U);_T102= _tag_fat(_T135,sizeof(void*),1);_TFF(_T101,_T102);}case 34:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 718
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_T103= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_T103;void*_T135[1];_T135[0]= & _T134;_T105= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T105;_T104= _T136;}_T106= _tag_fat("swap expression in lower_rhs (%s)",sizeof(char),34U);_T107= _tag_fat(_T135,sizeof(void*),1);_T104(_T106,_T107);}case 30:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 720
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_T108= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_T108;void*_T135[1];_T135[0]= & _T134;_T10A= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T10A;_T109= _T136;}_T10B= _tag_fat("datatype expression in lower_rhs (%s)",sizeof(char),38U);_T10C= _tag_fat(_T135,sizeof(void*),1);_T109(_T10B,_T10C);}case 26: goto _LL54;case 27: _LL54:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 723
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_T10D= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_T10D;void*_T135[1];_T135[0]= & _T134;_T10F= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T10F;_T10E= _T136;}_T110= _tag_fat("comprehension expression in lower_rhs (%s)",sizeof(char),43U);_T111= _tag_fat(_T135,sizeof(void*),1);_T10E(_T110,_T111);}case 11:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 725
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_T112= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_T112;void*_T135[1];_T135[0]= & _T134;_T114= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T114;_T113= _T136;}_T115= _tag_fat("throw expression in lower_rhs (%s)",sizeof(char),35U);_T116= _tag_fat(_T135,sizeof(void*),1);_T113(_T115,_T116);}default:{struct Cyc_String_pa_PrintArg_struct _T134;_T134.tag= 0;
-# 727
-({__typeof__(Cyc_Absynpp_exp2string(e))_T135=Cyc_Absynpp_exp2string(e);_T134.f1= _T135;});_T117= _T134;}{struct Cyc_String_pa_PrintArg_struct _T134=_T117;void*_T135[1];_T135[0]= & _T134;_T119= Cyc_Warn_impos;{int(*_T136)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T119;_T118= _T136;}_T11A= _tag_fat("new expression in lower_rhs (%s)",sizeof(char),33U);_T11B= _tag_fat(_T135,sizeof(void*),1);_T118(_T11A,_T11B);}}_LL0:;}_T11C= effect_only;
-# 729
-if(!_T11C)goto _TL6B;_T11D= 
-Cyc_Lower_might_have_effect(res);if(!_T11D)goto _TL6D;_T11E= env;_T11F= 
-Cyc_Absyn_exp_stmt(res,0U);Cyc_Lower_emit_stmt(_T11E,_T11F);goto _TL6E;_TL6D: _TL6E: _T120= res;
-return _T120;
-# 736
-_TL6B: _T121= has_target;if(_T121)goto _TL6F;else{goto _TL71;}
-_TL71:{struct _tuple14 _T124=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T125;struct Cyc_Absyn_Vardecl*_T126;_T126= _T124.f0;_T125= _T124.f1;{struct Cyc_Absyn_Vardecl*vd=_T126;struct Cyc_Absyn_Exp*temp=_T125;
-Cyc_Lower_emit_assign(env,temp,res,0U);_T122= temp;
-return _T122;}}
-# 741
-_TL6F: _T123= res;return _T123;}
-# 747
+# 694
+ res= e;goto _LL0;case 12:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 697
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TD3= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TD3;void*_T117[1];_T117[0]= & _T116;_TD4= _tag_fat("no instantiate expression in lower_rhs (%s)",sizeof(char),44U);_TD5= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TD4,_TD5);}case 25:{struct Cyc_Absyn_Array_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Array_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;}{struct Cyc_List_List*dles=_T115;_TD6= 
+# 699
+_tag_fat("array in lower_rhs",sizeof(char),19U);_TD7= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TD6,_TD7);}case 28:{struct Cyc_Absyn_Aggregate_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_Aggregate_e_Absyn_Raw_exp_struct*)_T106;_T115= _T116->f1;_T10F= _T116->f2;_T108= _T116->f3;_T107= _T116->f4;}{struct _tuple0*tdn=_T115;struct Cyc_List_List*ts=_T10F;struct Cyc_List_List*es=_T108;struct Cyc_Absyn_Aggrdecl*ad=_T107;_TD8= 
+# 701
+_tag_fat("aggregate in lower_rhs",sizeof(char),23U);_TD9= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TD8,_TD9);}case 29:{struct Cyc_Absyn_AnonStruct_e_Absyn_Raw_exp_struct*_T116=(struct Cyc_Absyn_AnonStruct_e_Absyn_Raw_exp_struct*)_T106;_TDA= _T116->f1;_T115= (void*)_TDA;_T10D= _T116->f2;_T10F= _T116->f3;}{void*topt=_T115;long tuple=_T10D;struct Cyc_List_List*dles=_T10F;_TDB= 
+# 703
+_tag_fat("anonstrct in lower_rhs",sizeof(char),23U);_TDC= _tag_fat(0U,sizeof(void*),0);Cyc_Warn_impos(_TDB,_TDC);}case 33:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 706
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TDD= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TDD;void*_T117[1];_T117[0]= & _T116;_TDE= _tag_fat("malloc expression in lower_rhs (%s)",sizeof(char),36U);_TDF= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TDE,_TDF);}case 24:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 708
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TE0= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TE0;void*_T117[1];_T117[0]= & _T116;_TE1= _tag_fat("compoundlit expression in lower_rhs (%s)",sizeof(char),41U);_TE2= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TE1,_TE2);}case 37:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 710
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TE3= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TE3;void*_T117[1];_T117[0]= & _T116;_TE4= _tag_fat("tagcheck expression in lower_rhs (%s)",sizeof(char),38U);_TE5= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TE4,_TE5);}case 38:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 712
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TE6= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TE6;void*_T117[1];_T117[0]= & _T116;_TE7= _tag_fat("valueof expression in lower_rhs (%s)",sizeof(char),37U);_TE8= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TE7,_TE8);}case 40:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 714
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TE9= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TE9;void*_T117[1];_T117[0]= & _T116;_TEA= _tag_fat("extension expression in lower_rhs (%s)",sizeof(char),39U);_TEB= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TEA,_TEB);}case 41: goto _LL4C;case 42: _LL4C:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 717
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TEC= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TEC;void*_T117[1];_T117[0]= & _T116;_TED= _tag_fat("assert expression in lower_rhs (%s)",sizeof(char),36U);_TEE= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TED,_TEE);}case 34:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 719
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TEF= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TEF;void*_T117[1];_T117[0]= & _T116;_TF0= _tag_fat("swap expression in lower_rhs (%s)",sizeof(char),34U);_TF1= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TF0,_TF1);}case 30:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 721
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TF2= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TF2;void*_T117[1];_T117[0]= & _T116;_TF3= _tag_fat("datatype expression in lower_rhs (%s)",sizeof(char),38U);_TF4= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TF3,_TF4);}case 26: goto _LL54;case 27: _LL54:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 724
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TF5= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TF5;void*_T117[1];_T117[0]= & _T116;_TF6= _tag_fat("comprehension expression in lower_rhs (%s)",sizeof(char),43U);_TF7= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TF6,_TF7);}case 11:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 726
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TF8= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TF8;void*_T117[1];_T117[0]= & _T116;_TF9= _tag_fat("throw expression in lower_rhs (%s)",sizeof(char),35U);_TFA= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TF9,_TFA);}default:{struct Cyc_String_pa_PrintArg_struct _T116;_T116.tag= 0;
+# 728
+({__typeof__(Cyc_Absynpp_exp2string(e))_T117=Cyc_Absynpp_exp2string(e);_T116.f1= _T117;});_TFB= _T116;}{struct Cyc_String_pa_PrintArg_struct _T116=_TFB;void*_T117[1];_T117[0]= & _T116;_TFC= _tag_fat("new expression in lower_rhs (%s)",sizeof(char),33U);_TFD= _tag_fat(_T117,sizeof(void*),1);Cyc_Warn_impos(_TFC,_TFD);}}_LL0:;}_TFE= effect_only;
+# 730
+if(!_TFE)goto _TL6B;_TFF= 
+Cyc_Lower_might_have_effect(res);if(!_TFF)goto _TL6D;_T100= env;_T101= 
+Cyc_Absyn_exp_stmt(res,0U);Cyc_Lower_emit_stmt(_T100,_T101);goto _TL6E;_TL6D: _TL6E: _T102= res;
+return _T102;
+# 737
+_TL6B: _T103= has_target;if(_T103)goto _TL6F;else{goto _TL71;}
+_TL71:{struct _tuple14 _T106=Cyc_Lower_fresh_var(ctxt,env,e);struct Cyc_Absyn_Exp*_T107;struct Cyc_Absyn_Vardecl*_T108;_T108= _T106.f0;_T107= _T106.f1;{struct Cyc_Absyn_Vardecl*vd=_T108;struct Cyc_Absyn_Exp*temp=_T107;
+Cyc_Lower_emit_assign(env,temp,res,0U);_T104= temp;
+return _T104;}}
+# 742
+_TL6F: _T105= res;return _T105;}
+# 749
+static struct Cyc_Absyn_Exp*Cyc_Lower_lower_rhs(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,long effect_only,long has_target,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;
+struct Cyc_Absyn_Exp*eopt=Cyc_Lower_get_assign_last_exp(env);
+Cyc_Lower_set_assign_last_exp(env,0);{
+struct Cyc_Absyn_Exp*res=Cyc_Lower_lower_rhs_inner(ctxt,env,effect_only,has_target,e);
+Cyc_Lower_set_assign_last_exp(env,eopt);_T0= res;
+return _T0;}}
+# 759
 static struct Cyc_Absyn_Exp*Cyc_Lower_lower_rhs_subs(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;int*_T1;int _T2;struct Cyc_Absyn_Exp*_T3;struct Cyc_Absyn_Exp*_T4;struct Cyc_Absyn_Exp*_T5;unsigned _T6;struct Cyc_Absyn_Exp*_T7;struct Cyc_Absyn_Exp*_T8;_T0= e;{
 void*_T9=_T0->r;struct Cyc_Absyn_Exp*_TA;struct Cyc_Absyn_Exp*_TB;_T1= (int*)_T9;_T2= *_T1;if(_T2!=23)goto _TL72;{struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*_TC=(struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*)_T9;_TB= _TC->f1;_TA= _TC->f2;}{struct Cyc_Absyn_Exp*e1=_TB;struct Cyc_Absyn_Exp*e2=_TA;_T3= 
-# 750
+# 762
 Cyc_Lower_lower_rhs_subs(ctxt,env,e1);_T4= Cyc_Lower_lower_rhs(ctxt,env,0,0,e2);_T5= e;_T6= _T5->loc;_T7= Cyc_Absyn_subscript_exp(_T3,_T4,_T6);return _T7;}_TL72: _T8= 
-# 752
+# 764
 Cyc_Lower_lower_rhs(ctxt,env,0,0,e);return _T8;;}}
-# 758
-static struct Cyc_Absyn_Exp*Cyc_Lower_lower_lhs(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;int*_T1;unsigned _T2;struct Cyc_Absyn_Exp*_T3;struct Cyc_Absyn_Exp*_T4;struct Cyc_Absyn_Exp*_T5;struct Cyc_Absyn_Exp*_T6;struct _fat_ptr*_T7;struct Cyc_Absyn_Exp*_T8;unsigned _T9;struct Cyc_Absyn_Exp*_TA;struct Cyc_Absyn_Exp*_TB;struct Cyc_Absyn_Exp*_TC;struct _fat_ptr*_TD;struct Cyc_Absyn_Exp*_TE;unsigned _TF;struct Cyc_Absyn_Exp*_T10;struct Cyc_Absyn_Exp*_T11;struct Cyc_Absyn_Exp*_T12;unsigned _T13;struct Cyc_Absyn_Exp*_T14;void*_T15;struct Cyc_Absyn_Exp*_T16;void*_T17;void*_T18;struct Cyc_Absyn_Exp*_T19;void*_T1A;long _T1B;struct Cyc_String_pa_PrintArg_struct _T1C;struct Cyc_String_pa_PrintArg_struct _T1D;struct Cyc_Absyn_Exp*_T1E;void*_T1F;void*_T20;struct Cyc_String_pa_PrintArg_struct _T21;struct Cyc_Absyn_Exp*_T22;unsigned _T23;struct _fat_ptr _T24;struct _fat_ptr _T25;struct Cyc_Absyn_Exp*_T26;struct Cyc_String_pa_PrintArg_struct _T27;int(*_T28)(struct _fat_ptr,struct _fat_ptr);void*(*_T29)(struct _fat_ptr,struct _fat_ptr);struct _fat_ptr _T2A;struct _fat_ptr _T2B;_T0= e;{
-void*_T2C=_T0->r;struct Cyc_Absyn_Exp*_T2D;long _T2E;long _T2F;struct _fat_ptr*_T30;void*_T31;_T1= (int*)_T2C;_T2= *_T1;switch(_T2){case 1: _T3= e;
-# 761
-return _T3;case 13:{struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*_T32=(struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*)_T2C;_T31= _T32->f1;}{struct Cyc_Absyn_Exp*e=_T31;_T4= 
-# 763
-Cyc_Lower_lower_lhs(ctxt,env,e);return _T4;}case 12:{struct Cyc_Absyn_NoInstantiate_e_Absyn_Raw_exp_struct*_T32=(struct Cyc_Absyn_NoInstantiate_e_Absyn_Raw_exp_struct*)_T2C;_T31= _T32->f1;}{struct Cyc_Absyn_Exp*e=_T31;_T5= 
-# 765
-Cyc_Lower_lower_lhs(ctxt,env,e);return _T5;}case 21:{struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*_T32=(struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*)_T2C;_T31= _T32->f1;_T30= _T32->f2;_T2F= _T32->f3;_T2E= _T32->f4;}{struct Cyc_Absyn_Exp*e1=_T31;struct _fat_ptr*f=_T30;long it=_T2F;long ir=_T2E;_T6= 
-# 767
-Cyc_Lower_lower_lhs(ctxt,env,e1);_T7= f;_T8= e;_T9= _T8->loc;_TA= Cyc_Absyn_aggrmember_exp(_T6,_T7,_T9);return _TA;}case 23:{struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*_T32=(struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*)_T2C;_T31= _T32->f1;_T2D= _T32->f2;}{struct Cyc_Absyn_Exp*e1=_T31;struct Cyc_Absyn_Exp*e2=_T2D;_TB= 
 # 770
-Cyc_Lower_lower_rhs_subs(ctxt,env,e);return _TB;}case 22:{struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*_T32=(struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*)_T2C;_T31= _T32->f1;_T30= _T32->f2;_T2F= _T32->f3;_T2E= _T32->f4;}{struct Cyc_Absyn_Exp*e1=_T31;struct _fat_ptr*f=_T30;long it=_T2F;long ir=_T2E;_TC= 
-# 792 "cyclone/library/compiler/lower.cyc"
-Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TD= f;_TE= e;_TF= _TE->loc;_T10= Cyc_Absyn_aggrarrow_exp(_TC,_TD,_TF);return _T10;}case 20:{struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*_T32=(struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*)_T2C;_T31= _T32->f1;}{struct Cyc_Absyn_Exp*e1=_T31;_T11= 
-# 794
-Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_T12= e;_T13= _T12->loc;_T14= Cyc_Absyn_deref_exp(_T11,_T13);return _T14;}case 14:{struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*_T32=(struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*)_T2C;_T15= _T32->f1;_T31= (void*)_T15;_T2D= _T32->f2;}{void*t=_T31;struct Cyc_Absyn_Exp*e1=_T2D;_T16= e1;_T17= _T16->topt;
-# 797
-if(_T17==0)goto _TL77;else{goto _TL78;}_TL78: _T18= t;_T19= e1;_T1A= _T19->topt;_T1B= Cyc_Unify_unify(_T18,_T1A);if(_T1B)goto _TL75;else{goto _TL77;}
-_TL77:{struct Cyc_String_pa_PrintArg_struct _T32;_T32.tag= 0;({__typeof__(Cyc_Absynpp_exp2string(e1))_T33=Cyc_Absynpp_exp2string(e1);_T32.f1= _T33;});_T1C= _T32;}{struct Cyc_String_pa_PrintArg_struct _T32=_T1C;{struct Cyc_String_pa_PrintArg_struct _T33;_T33.tag= 0;_T1E= e1;_T1F= _T1E->topt;_T20= 
-_check_null(_T1F);({__typeof__(Cyc_Absynpp_typ2string(_T20))_T34=Cyc_Absynpp_typ2string(_T20);_T33.f1= _T34;});_T1D= _T33;}{struct Cyc_String_pa_PrintArg_struct _T33=_T1D;{struct Cyc_String_pa_PrintArg_struct _T34;_T34.tag= 0;({__typeof__(Cyc_Absynpp_typ2string(t))_T35=Cyc_Absynpp_typ2string(t);_T34.f1= _T35;});_T21= _T34;}{struct Cyc_String_pa_PrintArg_struct _T34=_T21;void*_T35[3];_T35[0]= & _T32;_T35[1]= & _T33;_T35[2]= & _T34;_T22= e;_T23= _T22->loc;_T24= 
-# 798
-_tag_fat("cast on lhs %s : %s --> %s\n",sizeof(char),28U);_T25= _tag_fat(_T35,sizeof(void*),3);Cyc_Warn_warn(_T23,_T24,_T25);}}}goto _TL76;_TL75: _TL76: _T26= 
-# 800
-Cyc_Lower_lower_lhs(ctxt,env,e1);return _T26;}default:{struct Cyc_String_pa_PrintArg_struct _T32;_T32.tag= 0;
-# 802
-({__typeof__(Cyc_Absynpp_exp2string(e))_T33=Cyc_Absynpp_exp2string(e);_T32.f1= _T33;});_T27= _T32;}{struct Cyc_String_pa_PrintArg_struct _T32=_T27;void*_T33[1];_T33[0]= & _T32;_T29= Cyc_Warn_impos;{int(*_T34)(struct _fat_ptr,struct _fat_ptr)=(int(*)(struct _fat_ptr,struct _fat_ptr))_T29;_T28= _T34;}_T2A= _tag_fat("lower_lhs applied to %s\n",sizeof(char),25U);_T2B= _tag_fat(_T33,sizeof(void*),1);_T28(_T2A,_T2B);}};}}struct _tuple17{enum Cyc_Absyn_Primop f0;struct Cyc_List_List*f1;};
+static struct Cyc_Absyn_Exp*Cyc_Lower_lower_lhs(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,struct Cyc_Absyn_Exp*e){struct Cyc_Absyn_Exp*_T0;int*_T1;unsigned _T2;struct Cyc_Absyn_Exp*_T3;struct Cyc_Absyn_Exp*_T4;struct Cyc_Absyn_Exp*_T5;struct Cyc_Absyn_Exp*_T6;struct _fat_ptr*_T7;struct Cyc_Absyn_Exp*_T8;unsigned _T9;struct Cyc_Absyn_Exp*_TA;struct Cyc_Absyn_Exp*_TB;struct Cyc_Absyn_Exp*_TC;struct _fat_ptr*_TD;struct Cyc_Absyn_Exp*_TE;unsigned _TF;struct Cyc_Absyn_Exp*_T10;struct Cyc_Absyn_Exp*_T11;struct Cyc_Absyn_Exp*_T12;unsigned _T13;struct Cyc_Absyn_Exp*_T14;void*_T15;struct Cyc_Absyn_Exp*_T16;void*_T17;void*_T18;struct Cyc_Absyn_Exp*_T19;void*_T1A;long _T1B;struct Cyc_String_pa_PrintArg_struct _T1C;struct Cyc_String_pa_PrintArg_struct _T1D;struct Cyc_Absyn_Exp*_T1E;void*_T1F;void*_T20;struct Cyc_String_pa_PrintArg_struct _T21;struct Cyc_Absyn_Exp*_T22;unsigned _T23;struct _fat_ptr _T24;struct _fat_ptr _T25;struct Cyc_Absyn_Exp*_T26;struct Cyc_String_pa_PrintArg_struct _T27;struct _fat_ptr _T28;struct _fat_ptr _T29;_T0= e;{
+void*_T2A=_T0->r;struct Cyc_Absyn_Exp*_T2B;long _T2C;long _T2D;struct _fat_ptr*_T2E;void*_T2F;_T1= (int*)_T2A;_T2= *_T1;switch(_T2){case 1: _T3= e;
+# 773
+return _T3;case 13:{struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*_T30=(struct Cyc_Absyn_Instantiate_e_Absyn_Raw_exp_struct*)_T2A;_T2F= _T30->f1;}{struct Cyc_Absyn_Exp*e=_T2F;_T4= 
+# 775
+Cyc_Lower_lower_lhs(ctxt,env,e);return _T4;}case 12:{struct Cyc_Absyn_NoInstantiate_e_Absyn_Raw_exp_struct*_T30=(struct Cyc_Absyn_NoInstantiate_e_Absyn_Raw_exp_struct*)_T2A;_T2F= _T30->f1;}{struct Cyc_Absyn_Exp*e=_T2F;_T5= 
+# 777
+Cyc_Lower_lower_lhs(ctxt,env,e);return _T5;}case 21:{struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*_T30=(struct Cyc_Absyn_AggrMember_e_Absyn_Raw_exp_struct*)_T2A;_T2F= _T30->f1;_T2E= _T30->f2;_T2D= _T30->f3;_T2C= _T30->f4;}{struct Cyc_Absyn_Exp*e1=_T2F;struct _fat_ptr*f=_T2E;long it=_T2D;long ir=_T2C;_T6= 
+# 779
+Cyc_Lower_lower_lhs(ctxt,env,e1);_T7= f;_T8= e;_T9= _T8->loc;_TA= Cyc_Absyn_aggrmember_exp(_T6,_T7,_T9);return _TA;}case 23:{struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*_T30=(struct Cyc_Absyn_Subscript_e_Absyn_Raw_exp_struct*)_T2A;_T2F= _T30->f1;_T2B= _T30->f2;}{struct Cyc_Absyn_Exp*e1=_T2F;struct Cyc_Absyn_Exp*e2=_T2B;_TB= 
+# 782
+Cyc_Lower_lower_rhs_subs(ctxt,env,e);return _TB;}case 22:{struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*_T30=(struct Cyc_Absyn_AggrArrow_e_Absyn_Raw_exp_struct*)_T2A;_T2F= _T30->f1;_T2E= _T30->f2;_T2D= _T30->f3;_T2C= _T30->f4;}{struct Cyc_Absyn_Exp*e1=_T2F;struct _fat_ptr*f=_T2E;long it=_T2D;long ir=_T2C;_TC= 
+# 804 "cyclone/library/compiler/lower.cyc"
+Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_TD= f;_TE= e;_TF= _TE->loc;_T10= Cyc_Absyn_aggrarrow_exp(_TC,_TD,_TF);return _T10;}case 20:{struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*_T30=(struct Cyc_Absyn_Deref_e_Absyn_Raw_exp_struct*)_T2A;_T2F= _T30->f1;}{struct Cyc_Absyn_Exp*e1=_T2F;_T11= 
 # 806
-static struct _tuple17 Cyc_Lower_negate(enum Cyc_Absyn_Primop p,struct Cyc_List_List*vs,unsigned loc){enum Cyc_Absyn_Primop _T0;int _T1;struct _tuple17 _T2;struct _tuple17 _T3;struct _tuple17 _T4;struct _tuple17 _T5;struct _tuple17 _T6;struct _tuple17 _T7;struct _tuple17 _T8;struct _tuple17 _T9;struct _tuple17 _TA;struct _tuple17 _TB;struct _tuple17 _TC;struct Cyc_List_List*_TD;_T0= p;_T1= (int)_T0;switch(_T1){case Cyc_Absyn_Eq:{struct _tuple17 _TE;
+Cyc_Lower_lower_rhs(ctxt,env,0,0,e1);_T12= e;_T13= _T12->loc;_T14= Cyc_Absyn_deref_exp(_T11,_T13);return _T14;}case 14:{struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*_T30=(struct Cyc_Absyn_Cast_e_Absyn_Raw_exp_struct*)_T2A;_T15= _T30->f1;_T2F= (void*)_T15;_T2B= _T30->f2;}{void*t=_T2F;struct Cyc_Absyn_Exp*e1=_T2B;_T16= e1;_T17= _T16->topt;
 # 809
-_TE.f0= 6U;_TE.f1= vs;_T2= _TE;}return _T2;case Cyc_Absyn_Neq:{struct _tuple17 _TE;
-# 811
-_TE.f0= 5U;_TE.f1= vs;_T3= _TE;}return _T3;case Cyc_Absyn_Gt:{struct _tuple17 _TE;
-# 813
-_TE.f0= 10U;_TE.f1= vs;_T4= _TE;}return _T4;case Cyc_Absyn_Lt:{struct _tuple17 _TE;
-# 815
-_TE.f0= 9U;_TE.f1= vs;_T5= _TE;}return _T5;case Cyc_Absyn_Gte:{struct _tuple17 _TE;
-# 817
-_TE.f0= 8U;_TE.f1= vs;_T6= _TE;}return _T6;case Cyc_Absyn_Lte:{struct _tuple17 _TE;
-# 819
-_TE.f0= 7U;_TE.f1= vs;_T7= _TE;}return _T7;case Cyc_Absyn_UGt:{struct _tuple17 _TE;
+if(_T17==0)goto _TL77;else{goto _TL78;}_TL78: _T18= t;_T19= e1;_T1A= _T19->topt;_T1B= Cyc_Unify_unify(_T18,_T1A);if(_T1B)goto _TL75;else{goto _TL77;}
+_TL77:{struct Cyc_String_pa_PrintArg_struct _T30;_T30.tag= 0;({__typeof__(Cyc_Absynpp_exp2string(e1))_T31=Cyc_Absynpp_exp2string(e1);_T30.f1= _T31;});_T1C= _T30;}{struct Cyc_String_pa_PrintArg_struct _T30=_T1C;{struct Cyc_String_pa_PrintArg_struct _T31;_T31.tag= 0;_T1E= e1;_T1F= _T1E->topt;_T20= 
+_check_null(_T1F);({__typeof__(Cyc_Absynpp_typ2string(_T20))_T32=Cyc_Absynpp_typ2string(_T20);_T31.f1= _T32;});_T1D= _T31;}{struct Cyc_String_pa_PrintArg_struct _T31=_T1D;{struct Cyc_String_pa_PrintArg_struct _T32;_T32.tag= 0;({__typeof__(Cyc_Absynpp_typ2string(t))_T33=Cyc_Absynpp_typ2string(t);_T32.f1= _T33;});_T21= _T32;}{struct Cyc_String_pa_PrintArg_struct _T32=_T21;void*_T33[3];_T33[0]= & _T30;_T33[1]= & _T31;_T33[2]= & _T32;_T22= e;_T23= _T22->loc;_T24= 
+# 810
+_tag_fat("cast on lhs %s : %s --> %s\n",sizeof(char),28U);_T25= _tag_fat(_T33,sizeof(void*),3);Cyc_Warn_warn(_T23,_T24,_T25);}}}goto _TL76;_TL75: _TL76: _T26= 
+# 812
+Cyc_Lower_lower_lhs(ctxt,env,e1);return _T26;}default:{struct Cyc_String_pa_PrintArg_struct _T30;_T30.tag= 0;
+# 814
+({__typeof__(Cyc_Absynpp_exp2string(e))_T31=Cyc_Absynpp_exp2string(e);_T30.f1= _T31;});_T27= _T30;}{struct Cyc_String_pa_PrintArg_struct _T30=_T27;void*_T31[1];_T31[0]= & _T30;_T28= _tag_fat("lower_lhs applied to %s\n",sizeof(char),25U);_T29= _tag_fat(_T31,sizeof(void*),1);Cyc_Warn_impos(_T28,_T29);}};}}struct _tuple17{enum Cyc_Absyn_Primop f0;struct Cyc_List_List*f1;};
+# 818
+static struct _tuple17 Cyc_Lower_negate(enum Cyc_Absyn_Primop p,struct Cyc_List_List*vs,unsigned loc){enum Cyc_Absyn_Primop _T0;int _T1;struct _tuple17 _T2;struct _tuple17 _T3;struct _tuple17 _T4;struct _tuple17 _T5;struct _tuple17 _T6;struct _tuple17 _T7;struct _tuple17 _T8;struct _tuple17 _T9;struct _tuple17 _TA;struct _tuple17 _TB;struct _tuple17 _TC;struct Cyc_List_List*_TD;_T0= p;_T1= (int)_T0;switch(_T1){case Cyc_Absyn_Eq:{struct _tuple17 _TE;
 # 821
-_TE.f0= 25U;_TE.f1= vs;_T8= _TE;}return _T8;case Cyc_Absyn_ULt:{struct _tuple17 _TE;
+_TE.f0= 6U;_TE.f1= vs;_T2= _TE;}return _T2;case Cyc_Absyn_Neq:{struct _tuple17 _TE;
 # 823
-_TE.f0= 24U;_TE.f1= vs;_T9= _TE;}return _T9;case Cyc_Absyn_UGte:{struct _tuple17 _TE;
+_TE.f0= 5U;_TE.f1= vs;_T3= _TE;}return _T3;case Cyc_Absyn_Gt:{struct _tuple17 _TE;
 # 825
-_TE.f0= 23U;_TE.f1= vs;_TA= _TE;}return _TA;case Cyc_Absyn_ULte:{struct _tuple17 _TE;
+_TE.f0= 10U;_TE.f1= vs;_T4= _TE;}return _T4;case Cyc_Absyn_Lt:{struct _tuple17 _TE;
 # 827
-_TE.f0= 22U;_TE.f1= vs;_TB= _TE;}return _TB;default:{struct _tuple17 _TE;
+_TE.f0= 9U;_TE.f1= vs;_T5= _TE;}return _T5;case Cyc_Absyn_Gte:{struct _tuple17 _TE;
 # 829
+_TE.f0= 8U;_TE.f1= vs;_T6= _TE;}return _T6;case Cyc_Absyn_Lte:{struct _tuple17 _TE;
+# 831
+_TE.f0= 7U;_TE.f1= vs;_T7= _TE;}return _T7;case Cyc_Absyn_UGt:{struct _tuple17 _TE;
+# 833
+_TE.f0= 25U;_TE.f1= vs;_T8= _TE;}return _T8;case Cyc_Absyn_ULt:{struct _tuple17 _TE;
+# 835
+_TE.f0= 24U;_TE.f1= vs;_T9= _TE;}return _T9;case Cyc_Absyn_UGte:{struct _tuple17 _TE;
+# 837
+_TE.f0= 23U;_TE.f1= vs;_TA= _TE;}return _TA;case Cyc_Absyn_ULte:{struct _tuple17 _TE;
+# 839
+_TE.f0= 22U;_TE.f1= vs;_TB= _TE;}return _TB;default:{struct _tuple17 _TE;
+# 841
 _TE.f0= 11U;{struct Cyc_List_List*_TF=_cycalloc(sizeof(struct Cyc_List_List));({__typeof__(Cyc_Absyn_primop_exp(p,vs,loc))_T10=Cyc_Absyn_primop_exp(p,vs,loc);_TF->hd= _T10;});_TF->tl= 0;_TD= (struct Cyc_List_List*)_TF;}_TE.f1= _TD;_TC= _TE;}return _TC;};}
-# 836
+# 848
 static struct _fat_ptr*Cyc_Lower_lower_true(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,struct Cyc_Absyn_Exp*e,struct _fat_ptr*falselab,unsigned loc){struct Cyc_Absyn_Exp*_T0;int*_T1;unsigned _T2;struct _fat_ptr*_T3;struct _fat_ptr*_T4;struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T5;enum Cyc_Absyn_Primop _T6;struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T7;struct Cyc_List_List*_T8;struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T9;struct Cyc_List_List*_TA;struct Cyc_List_List*_TB;struct Cyc_List_List*_TC;struct Cyc_List_List*_TD;void*_TE;struct _fat_ptr*_TF;enum Cyc_Absyn_Primop _T10;struct Cyc_List_List*_T11;struct Cyc_Absyn_Exp*_T12;unsigned _T13;struct Cyc_Lower_Env*_T14;enum Cyc_Absyn_Primop _T15;struct Cyc_List_List*_T16;struct Cyc_Absyn_Exp*_T17;unsigned _T18;struct Cyc_Absyn_Exp*_T19;struct Cyc_Absyn_Stmt*_T1A;struct Cyc_Absyn_Stmt*_T1B;unsigned _T1C;struct Cyc_Absyn_Stmt*_T1D;struct Cyc_Lower_Env*_T1E;struct Cyc_Absyn_Exp*_T1F;struct Cyc_Absyn_Stmt*_T20;struct Cyc_Absyn_Stmt*_T21;unsigned _T22;struct Cyc_Absyn_Stmt*_T23;_T0= e;{
 void*_T24=_T0->r;struct Cyc_List_List*_T25;enum Cyc_Absyn_Primop _T26;struct Cyc_Absyn_Exp*_T27;struct Cyc_Absyn_Exp*_T28;_T1= (int*)_T24;_T2= *_T1;switch(_T2){case 7:{struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*_T29=(struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*)_T24;_T28= _T29->f1;_T27= _T29->f2;}{struct Cyc_Absyn_Exp*e1=_T28;struct Cyc_Absyn_Exp*e2=_T27;
-# 839
+# 851
 struct _fat_ptr*topt=Cyc_Lower_lower_true(ctxt,env,e1,falselab,loc);
 if(topt==0)goto _TL7B;
 Cyc_Lower_emit_label(env,topt,0U);goto _TL7C;_TL7B: _TL7C:
  topt= Cyc_Lower_lower_true(ctxt,env,e2,falselab,loc);_T3= topt;
 return _T3;}case 8:{struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*_T29=(struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*)_T24;_T28= _T29->f1;_T27= _T29->f2;}{struct Cyc_Absyn_Exp*e1=_T28;struct Cyc_Absyn_Exp*e2=_T27;
-# 845
+# 857
 struct _fat_ptr*truelab=Cyc_Lower_new_label(ctxt,env);
 Cyc_Lower_lower_cond(ctxt,env,e,truelab,falselab,loc);_T4= truelab;
 return _T4;}case 3: _T5= (struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T24;_T6= _T5->f1;if(_T6!=Cyc_Absyn_Not)goto _TL7D;_T7= (struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T24;_T8= _T7->f2;if(_T8==0)goto _TL7F;_T9= (struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T24;_TA= _T9->f2;_TB= (struct Cyc_List_List*)_TA;_TC= _TB->tl;if(_TC!=0)goto _TL81;{struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T29=(struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T24;_TD= _T29->f2;{struct Cyc_List_List _T2A=*_TD;_TE= _T2A.hd;_T28= (struct Cyc_Absyn_Exp*)_TE;}}{struct Cyc_Absyn_Exp*e1=_T28;
-# 849
+# 861
 struct _fat_ptr*truelab=Cyc_Lower_new_label(ctxt,env);
 Cyc_Lower_lower_cond(ctxt,env,e1,falselab,truelab,loc);_TF= truelab;
 return _TF;}_TL81: goto _LL7;_TL7F: goto _LL7;_TL7D: _LL7:{struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T29=(struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T24;_T26= _T29->f1;_T25= _T29->f2;}{enum Cyc_Absyn_Primop p=_T26;struct Cyc_List_List*es=_T25;
-# 853
+# 865
 struct Cyc_List_List*vs=Cyc_Lower_lower_rhs_list(ctxt,env,es);_T10= p;_T11= vs;_T12= e;_T13= _T12->loc;{
 struct _tuple17 _T29=Cyc_Lower_negate(_T10,_T11,_T13);struct Cyc_List_List*_T2A;enum Cyc_Absyn_Primop _T2B;_T2B= _T29.f0;_T2A= _T29.f1;{enum Cyc_Absyn_Primop p=_T2B;struct Cyc_List_List*vs=_T2A;_T14= env;_T15= p;_T16= vs;_T17= e;_T18= _T17->loc;_T19= 
 Cyc_Absyn_primop_exp(_T15,_T16,_T18);_T1A= Cyc_Absyn_goto_stmt(falselab,0U);_T1B= 
 Cyc_Absyn_skip_stmt(0U);_T1C= loc;_T1D= 
-# 855
+# 867
 Cyc_Absyn_ifthenelse_stmt(_T19,_T1A,_T1B,_T1C);Cyc_Lower_emit_stmt(_T14,_T1D);
-# 861
+# 873
 return 0;}}}default:  {
-# 863
+# 875
 struct Cyc_Absyn_Exp*v=Cyc_Lower_lower_rhs(ctxt,env,0,0,e);_T1E= env;_T1F= 
-# 865
+# 877
 Cyc_Absyn_prim1_exp(11U,v,0U);_T20= Cyc_Absyn_goto_stmt(falselab,0U);_T21= Cyc_Absyn_skip_stmt(0U);_T22= loc;_T23= Cyc_Absyn_ifthenelse_stmt(_T1F,_T20,_T21,_T22);
-# 864
+# 876
 Cyc_Lower_emit_stmt(_T1E,_T23);
-# 866
+# 878
 return 0;}};}}
-# 872
+# 884
 static void Cyc_Lower_lower_cond(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Lower_Env*env,struct Cyc_Absyn_Exp*e,struct _fat_ptr*truelab,struct _fat_ptr*falselab,unsigned loc){struct Cyc_Absyn_Exp*_T0;int*_T1;unsigned _T2;struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T3;enum Cyc_Absyn_Primop _T4;struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T5;struct Cyc_List_List*_T6;struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T7;struct Cyc_List_List*_T8;struct Cyc_List_List*_T9;struct Cyc_List_List*_TA;struct Cyc_List_List*_TB;void*_TC;struct Cyc_Lower_Env*_TD;enum Cyc_Absyn_Primop _TE;struct Cyc_List_List*_TF;struct Cyc_Absyn_Exp*_T10;unsigned _T11;struct Cyc_Absyn_Exp*_T12;struct Cyc_Absyn_Stmt*_T13;struct Cyc_Absyn_Stmt*_T14;unsigned _T15;struct Cyc_Absyn_Stmt*_T16;struct Cyc_Lower_Env*_T17;struct Cyc_Absyn_Exp*_T18;struct Cyc_Absyn_Stmt*_T19;struct Cyc_Absyn_Stmt*_T1A;unsigned _T1B;struct Cyc_Absyn_Stmt*_T1C;_T0= e;{
 void*_T1D=_T0->r;struct Cyc_List_List*_T1E;enum Cyc_Absyn_Primop _T1F;struct Cyc_Absyn_Exp*_T20;struct Cyc_Absyn_Exp*_T21;_T1= (int*)_T1D;_T2= *_T1;switch(_T2){case 7:{struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*_T22=(struct Cyc_Absyn_And_e_Absyn_Raw_exp_struct*)_T1D;_T21= _T22->f1;_T20= _T22->f2;}{struct Cyc_Absyn_Exp*e1=_T21;struct Cyc_Absyn_Exp*e2=_T20;
-# 875
+# 887
 struct _fat_ptr*x=Cyc_Lower_new_label(ctxt,env);
 Cyc_Lower_lower_cond(ctxt,env,e1,x,falselab,loc);
 Cyc_Lower_emit_label(env,x,0U);
 Cyc_Lower_lower_cond(ctxt,env,e2,truelab,falselab,loc);goto _LL0;}case 8:{struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*_T22=(struct Cyc_Absyn_Or_e_Absyn_Raw_exp_struct*)_T1D;_T21= _T22->f1;_T20= _T22->f2;}{struct Cyc_Absyn_Exp*e1=_T21;struct Cyc_Absyn_Exp*e2=_T20;
-# 881
+# 893
 struct _fat_ptr*x=Cyc_Lower_new_label(ctxt,env);
 Cyc_Lower_lower_cond(ctxt,env,e1,truelab,x,loc);
 Cyc_Lower_emit_label(env,x,0U);
 Cyc_Lower_lower_cond(ctxt,env,e2,truelab,falselab,loc);goto _LL0;}case 3: _T3= (struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T1D;_T4= _T3->f1;if(_T4!=Cyc_Absyn_Not)goto _TL84;_T5= (struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T1D;_T6= _T5->f2;if(_T6==0)goto _TL86;_T7= (struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T1D;_T8= _T7->f2;_T9= (struct Cyc_List_List*)_T8;_TA= _T9->tl;if(_TA!=0)goto _TL88;{struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T22=(struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T1D;_TB= _T22->f2;{struct Cyc_List_List _T23=*_TB;_TC= _T23.hd;_T21= (struct Cyc_Absyn_Exp*)_TC;}}{struct Cyc_Absyn_Exp*e1=_T21;
-# 887
+# 899
 Cyc_Lower_lower_cond(ctxt,env,e1,falselab,truelab,loc);goto _LL0;}_TL88: goto _LL7;_TL86: goto _LL7;_TL84: _LL7:{struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*_T22=(struct Cyc_Absyn_Primop_e_Absyn_Raw_exp_struct*)_T1D;_T1F= _T22->f1;_T1E= _T22->f2;}{enum Cyc_Absyn_Primop p=_T1F;struct Cyc_List_List*es=_T1E;
-# 890
+# 902
 struct Cyc_List_List*vs=Cyc_Lower_lower_rhs_list(ctxt,env,es);_TD= env;_TE= p;_TF= vs;_T10= e;_T11= _T10->loc;_T12= 
 Cyc_Absyn_primop_exp(_TE,_TF,_T11);_T13= Cyc_Absyn_goto_stmt(truelab,0U);_T14= 
 Cyc_Absyn_goto_stmt(falselab,0U);_T15= loc;_T16= 
-# 891
+# 903
 Cyc_Absyn_ifthenelse_stmt(_T12,_T13,_T14,_T15);Cyc_Lower_emit_stmt(_TD,_T16);goto _LL0;}default: _T17= env;_T18= 
-# 895
+# 907
 Cyc_Lower_lower_rhs(ctxt,env,0,0,e);_T19= Cyc_Absyn_goto_stmt(truelab,0U);_T1A= 
 Cyc_Absyn_goto_stmt(falselab,0U);_T1B= loc;_T1C= 
-# 895
+# 907
 Cyc_Absyn_ifthenelse_stmt(_T18,_T19,_T1A,_T1B);Cyc_Lower_emit_stmt(_T17,_T1C);goto _LL0;}_LL0:;}}
-# 901
+# 913
 static struct Cyc_Absyn_Fndecl*Cyc_Lower_lower_fn(struct Cyc_Toc_TocContext*ctxt,struct Cyc_Absyn_Fndecl*fd){struct Cyc_Absyn_Fndecl*_T0;struct Cyc_Toc_TocContext*_T1;struct Cyc_Lower_Env*_T2;struct Cyc_Absyn_Fndecl*_T3;struct Cyc_Absyn_Stmt*_T4;struct Cyc_List_List*_T5;struct Cyc_Lower_Env*_T6;struct Cyc_Absyn_Decl*_T7;struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T8;struct Cyc_List_List*_T9;void*_TA;struct Cyc_Absyn_Stmt*_TB;struct Cyc_List_List*_TC;struct Cyc_Absyn_Fndecl*_TD;struct Cyc_Absyn_Fndecl*_TE;
 struct Cyc_Absyn_Fndecl*_TF;_TF= _cycalloc(sizeof(struct Cyc_Absyn_Fndecl));_T0= fd;*_TF= *_T0;{struct Cyc_Absyn_Fndecl*fd=_TF;
 struct Cyc_Lower_Env*env=Cyc_Lower_new_env();_T1= ctxt;_T2= env;_T3= fd;_T4= _T3->body;
-# 905
+# 917
 Cyc_Lower_lower_stmt(_T1,_T2,_T4);_T5= 
 Cyc_Lower_prev_stmts(env);{struct Cyc_Absyn_Stmt*body=Cyc_Lower_rev_seq_stmts(_T5);_T6= env;{
 struct Cyc_List_List*ts=_T6->temps;_TL8D: if(ts!=0)goto _TL8B;else{goto _TL8C;}
 _TL8B:{struct Cyc_Absyn_Decl*_T10=_cycalloc(sizeof(struct Cyc_Absyn_Decl));{struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*_T11=_cycalloc(sizeof(struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct));_T11->tag= 0;_T9= ts;_TA= _T9->hd;_T11->f1= (struct Cyc_Absyn_Vardecl*)_TA;_T8= (struct Cyc_Absyn_Var_d_Absyn_Raw_decl_struct*)_T11;}_T10->r= (void*)_T8;_T10->loc= 0U;_T7= (struct Cyc_Absyn_Decl*)_T10;}_TB= body;body= Cyc_Absyn_decl_stmt(_T7,_TB,0U);_TC= ts;
-# 907
+# 919
 ts= _TC->tl;goto _TL8D;_TL8C:;}_TD= fd;
-# 909
+# 921
 _TD->body= body;_TE= fd;
 return _TE;}}}
-# 913
+# 925
 static struct Cyc_List_List*Cyc_Lower_anormalize(struct Cyc_Toc_TocContext*ctxt,struct Cyc_List_List*ds){struct Cyc_List_List*_T0;void*_T1;struct Cyc_Absyn_Decl*_T2;int*_T3;int _T4;struct Cyc_Absyn_Fndecl*_T5;enum Cyc_Absyn_Scope _T6;int _T7;struct Cyc_List_List*_T8;struct Cyc_Absyn_Decl*_T9;struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_TA;struct Cyc_Absyn_Decl*_TB;struct Cyc_List_List*_TC;struct Cyc_List_List*_TD;struct Cyc_List_List*_TE;struct Cyc_List_List*_TF;
 struct Cyc_List_List*res=0;
 _TL91: if(ds!=0)goto _TL8F;else{goto _TL90;}
 _TL8F: _T0= ds;_T1= _T0->hd;{struct Cyc_Absyn_Decl*d=(struct Cyc_Absyn_Decl*)_T1;_T2= d;{
 void*_T10=_T2->r;struct Cyc_Absyn_Fndecl*_T11;_T3= (int*)_T10;_T4= *_T3;if(_T4!=1)goto _TL92;{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T12=(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_T10;_T11= _T12->f1;}{struct Cyc_Absyn_Fndecl*fd=_T11;_T5= fd;_T6= _T5->orig_scope;_T7= (int)_T6;
-# 920
+# 932
 if(_T7==4)goto _TL94;{struct Cyc_List_List*_T12=_cycalloc(sizeof(struct Cyc_List_List));{struct Cyc_Absyn_Decl*_T13=_cycalloc(sizeof(struct Cyc_Absyn_Decl));{struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*_T14=_cycalloc(sizeof(struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct));_T14->tag= 1;
 ({__typeof__(Cyc_Lower_lower_fn(ctxt,fd))_T15=Cyc_Lower_lower_fn(ctxt,fd);_T14->f1= _T15;});_TA= (struct Cyc_Absyn_Fn_d_Absyn_Raw_decl_struct*)_T14;}_T13->r= (void*)_TA;_TB= d;_T13->loc= _TB->loc;_T9= (struct Cyc_Absyn_Decl*)_T13;}_T12->hd= _T9;_T12->tl= res;_T8= (struct Cyc_List_List*)_T12;}res= _T8;goto _TL95;
-# 923
-_TL94:{struct Cyc_List_List*_T12=_cycalloc(sizeof(struct Cyc_List_List));_T12->hd= d;_T12->tl= res;_TC= (struct Cyc_List_List*)_T12;}res= _TC;_TL95: goto _LL0;}_TL92:{struct Cyc_List_List*_T12=_cycalloc(sizeof(struct Cyc_List_List));
-# 926
-_T12->hd= d;_T12->tl= res;_TD= (struct Cyc_List_List*)_T12;}res= _TD;goto _LL0;_LL0:;}}_TE= ds;
-# 915
-ds= _TE->tl;goto _TL91;_TL90: _TF= 
-# 930
-Cyc_List_imp_rev(res);return _TF;}
-# 933
-struct Cyc_List_List*Cyc_Lower_lower(struct Cyc_Toc_TocContext*ctxt,struct Cyc_List_List*ds){struct Cyc_List_List*_T0;
 # 935
+_TL94:{struct Cyc_List_List*_T12=_cycalloc(sizeof(struct Cyc_List_List));_T12->hd= d;_T12->tl= res;_TC= (struct Cyc_List_List*)_T12;}res= _TC;_TL95: goto _LL0;}_TL92:{struct Cyc_List_List*_T12=_cycalloc(sizeof(struct Cyc_List_List));
+# 938
+_T12->hd= d;_T12->tl= res;_TD= (struct Cyc_List_List*)_T12;}res= _TD;goto _LL0;_LL0:;}}_TE= ds;
+# 927
+ds= _TE->tl;goto _TL91;_TL90: _TF= 
+# 942
+Cyc_List_imp_rev(res);return _TF;}
+# 945
+struct Cyc_List_List*Cyc_Lower_lower(struct Cyc_Toc_TocContext*ctxt,struct Cyc_List_List*ds){struct Cyc_List_List*_T0;
+# 947
 ds= Cyc_Lower_anormalize(ctxt,ds);_T0= ds;
 return _T0;}

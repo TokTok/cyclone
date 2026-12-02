@@ -38,50 +38,50 @@ _TB->position= 0U;_TC= b;
 _TC->length= 0U;_TD= buf;
 return _TD;}
 # 76
-long Cyc_Buffer_restore(struct Cyc_Buffer_t*b,struct _fat_ptr buf){unsigned long _T0;struct Cyc_Buffer_t*_T1;struct Cyc_Buffer_t*_T2;struct _fat_ptr _T3;unsigned char*_T4;char*_T5;struct Cyc_Buffer_t*_T6;struct Cyc_Buffer_t*_T7;void(*_T8)(char*);void(*_T9)(void*);struct _fat_ptr _TA;unsigned _TB;unsigned char*_TC;char*_TD;struct Cyc_Buffer_t*_TE;struct Cyc_Buffer_t*_TF;int _T10;_T0= 
+long Cyc_Buffer_restore(struct Cyc_Buffer_t*b,struct _fat_ptr buf){unsigned long _T0;struct Cyc_Buffer_t*_T1;struct Cyc_Buffer_t*_T2;struct _fat_ptr _T3;unsigned char*_T4;char*_T5;struct Cyc_Buffer_t*_T6;struct Cyc_Buffer_t*_T7;struct _fat_ptr _T8;unsigned _T9;unsigned char*_TA;char*_TB;void*_TC;struct Cyc_Buffer_t*_TD;struct Cyc_Buffer_t*_TE;int _TF;_T0= 
 Cyc_strlen(buf);{int len=(int)_T0;{
-struct _fat_ptr _T11=buf;_T1= b;{struct _fat_ptr _T12=_T1->buffer;buf= _T12;_T2= b;_T2->buffer= _T11;}}_T3= buf;_T4= _T3.curr;_T5= (char*)_T4;
+struct _fat_ptr _T10=buf;_T1= b;{struct _fat_ptr _T11=_T1->buffer;buf= _T11;_T2= b;_T2->buffer= _T10;}}_T3= buf;_T4= _T3.curr;_T5= (char*)_T4;
 if(_T5==0)goto _TL6;{
-struct _fat_ptr _T11=buf;_T6= b;{struct _fat_ptr _T12=_T6->buffer;buf= _T12;_T7= b;_T7->buffer= _T11;}}_T9= Cyc_Core_ufree;{
-void(*_T11)(char*)=(void(*)(char*))_T9;_T8= _T11;}_TA= buf;_TB= 1U + 1U;_TC= _untag_fat_ptr_check_bound(_TA,sizeof(char),_TB);_TD= (char*)_TC;_T8(_TD);
-return 0;_TL6: _TE= b;
+struct _fat_ptr _T10=buf;_T6= b;{struct _fat_ptr _T11=_T6->buffer;buf= _T11;_T7= b;_T7->buffer= _T10;}}_T8= buf;_T9= 1U + 1U;_TA= _untag_fat_ptr_check_bound(_T8,sizeof(char),_T9);_TB= (char*)_TA;_TC= (void*)_TB;
+Cyc_Core_ufree(_TC);
+return 0;_TL6: _TD= b;
 # 84
-_TE->position= 0U;_TF= b;_T10= len;
-_TF->length= (unsigned)_T10;
+_TD->position= 0U;_TE= b;_TF= len;
+_TE->length= (unsigned)_TF;
 return 1;}}
 # 89
 unsigned long Cyc_Buffer_length(struct Cyc_Buffer_t*b){struct Cyc_Buffer_t*_T0;unsigned _T1;_T0= b;_T1= _T0->position;return _T1;}
 # 91
 void Cyc_Buffer_clear(struct Cyc_Buffer_t*b){struct Cyc_Buffer_t*_T0;_T0= b;_T0->position= 0U;}
 # 93
-void Cyc_Buffer_reset(struct Cyc_Buffer_t*b){struct Cyc_Buffer_t*_T0;struct Cyc_Buffer_t*_T1;struct _fat_ptr _T2;unsigned char*_T3;char*_T4;struct Cyc_Buffer_t*_T5;struct Cyc_Buffer_t*_T6;struct Cyc_Buffer_t*_T7;struct _fat_ptr _T8;unsigned _T9;struct Cyc_Buffer_t*_TA;struct Cyc_Buffer_t*_TB;void(*_TC)(char*);void(*_TD)(void*);struct _fat_ptr _TE;unsigned _TF;unsigned char*_T10;char*_T11;_T0= b;
+void Cyc_Buffer_reset(struct Cyc_Buffer_t*b){struct Cyc_Buffer_t*_T0;struct Cyc_Buffer_t*_T1;struct _fat_ptr _T2;unsigned char*_T3;char*_T4;struct Cyc_Buffer_t*_T5;struct Cyc_Buffer_t*_T6;struct Cyc_Buffer_t*_T7;struct _fat_ptr _T8;unsigned _T9;struct Cyc_Buffer_t*_TA;struct Cyc_Buffer_t*_TB;struct _fat_ptr _TC;unsigned _TD;unsigned char*_TE;char*_TF;void*_T10;_T0= b;
 _T0->position= 0U;_T1= b;_T2= _T1->initial_buffer;_T3= _T2.curr;_T4= (char*)_T3;
 if(_T4==0)goto _TL8;{
 struct _fat_ptr buf=_tag_fat(0,0,0);_T5= b;{
-struct _fat_ptr _T12=_T5->initial_buffer;struct _fat_ptr _T13=buf;_T6= b;_T6->initial_buffer= _T13;buf= _T12;}_T7= b;_T8= buf;_T9= 
+struct _fat_ptr _T11=_T5->initial_buffer;struct _fat_ptr _T12=buf;_T6= b;_T6->initial_buffer= _T12;buf= _T11;}_T7= b;_T8= buf;_T9= 
 _get_fat_size(_T8,sizeof(char));_T7->length= _T9 - 1U;_TA= b;{
-struct _fat_ptr _T12=_TA->buffer;struct _fat_ptr _T13=buf;_TB= b;_TB->buffer= _T13;buf= _T12;}_TD= Cyc_Core_ufree;{
-void(*_T12)(char*)=(void(*)(char*))_TD;_TC= _T12;}_TE= buf;_TF= 1U + 1U;_T10= _untag_fat_ptr_check_bound(_TE,sizeof(char),_TF);_T11= (char*)_T10;_TC(_T11);}goto _TL9;_TL8: _TL9:
+struct _fat_ptr _T11=_TA->buffer;struct _fat_ptr _T12=buf;_TB= b;_TB->buffer= _T12;buf= _T11;}_TC= buf;_TD= 1U + 1U;_TE= _untag_fat_ptr_check_bound(_TC,sizeof(char),_TD);_TF= (char*)_TE;_T10= (void*)_TF;
+Cyc_Core_ufree(_T10);}goto _TL9;_TL8: _TL9:
 # 102
  return;}
 # 105
-static void Cyc_Buffer_resize(struct Cyc_Buffer_t*b,unsigned more){struct Cyc_Buffer_t*_T0;unsigned _T1;struct Cyc_Buffer_t*_T2;unsigned _T3;unsigned _T4;unsigned _T5;unsigned long _T6;struct _fat_ptr _T7;struct _RegionHandle*_T8;unsigned _T9;void*_TA;struct Cyc_Buffer_t*_TB;unsigned _TC;struct _fat_ptr _TD;struct _fat_ptr _TE;struct Cyc_Buffer_t*_TF;struct _fat_ptr _T10;struct Cyc_Buffer_t*_T11;unsigned _T12;struct Cyc_Buffer_t*_T13;struct _fat_ptr _T14;unsigned char*_T15;char*_T16;struct Cyc_Buffer_t*_T17;struct Cyc_Buffer_t*_T18;struct Cyc_Buffer_t*_T19;struct Cyc_Buffer_t*_T1A;struct Cyc_Buffer_t*_T1B;struct Cyc_Buffer_t*_T1C;void(*_T1D)(char*);void(*_T1E)(void*);struct _fat_ptr _T1F;unsigned _T20;unsigned char*_T21;char*_T22;struct Cyc_Buffer_t*_T23;_T0= b;{
+static void Cyc_Buffer_resize(struct Cyc_Buffer_t*b,unsigned more){struct Cyc_Buffer_t*_T0;unsigned _T1;struct Cyc_Buffer_t*_T2;unsigned _T3;unsigned _T4;unsigned _T5;unsigned long _T6;struct _fat_ptr _T7;struct _RegionHandle*_T8;unsigned _T9;void*_TA;struct Cyc_Buffer_t*_TB;unsigned _TC;struct _fat_ptr _TD;struct _fat_ptr _TE;struct Cyc_Buffer_t*_TF;struct _fat_ptr _T10;struct Cyc_Buffer_t*_T11;unsigned _T12;struct Cyc_Buffer_t*_T13;struct _fat_ptr _T14;unsigned char*_T15;char*_T16;struct Cyc_Buffer_t*_T17;struct Cyc_Buffer_t*_T18;struct Cyc_Buffer_t*_T19;struct Cyc_Buffer_t*_T1A;struct Cyc_Buffer_t*_T1B;struct Cyc_Buffer_t*_T1C;struct _fat_ptr _T1D;unsigned _T1E;unsigned char*_T1F;char*_T20;void*_T21;struct Cyc_Buffer_t*_T22;_T0= b;{
 unsigned long len=_T0->length;
 if(len!=0U)goto _TLA;_T1= 1U;goto _TLB;_TLA: _T1= len;_TLB: {unsigned long new_len=_T1;
 struct _fat_ptr new_buffer;
 _TLC: _T2= b;_T3= _T2->position;_T4= more;_T5= _T3 + _T4;_T6= new_len;if(_T5 > _T6)goto _TLD;else{goto _TLE;}
-_TLD: new_len= 2U * new_len;goto _TLC;_TLE:{unsigned _T24=new_len + 1U;_T8= Cyc_Core_heap_region;_T9= Cyc_Core_unique_qual;_TA= _region_calloc(_T8,_T9,sizeof(char),_T24);_T7= _tag_fat(_TA,sizeof(char),_T24);}
+_TLD: new_len= 2U * new_len;goto _TLC;_TLE:{unsigned _T23=new_len + 1U;_T8= Cyc_Core_heap_region;_T9= Cyc_Core_unique_qual;_TA= _region_calloc(_T8,_T9,sizeof(char),_T23);_T7= _tag_fat(_TA,sizeof(char),_T23);}
 # 112
 new_buffer= _T7;_TB= b;_TC= _TB->length;
-if(_TC==0U)goto _TLF;{struct _fat_ptr _T24;_T24= new_buffer;{struct _fat_ptr x=_T24;_TD= x;_TE= 
+if(_TC==0U)goto _TLF;{struct _fat_ptr _T23;_T23= new_buffer;{struct _fat_ptr x=_T23;_TD= x;_TE= 
 # 115
 _fat_ptr_decrease_size(_TD,sizeof(char),1U);_TF= b;_T10= _TF->buffer;_T11= b;_T12= _T11->position;Cyc_strncpy(_TE,_T10,_T12);}}goto _TL10;_TLF: _TL10: _T13= b;_T14= _T13->initial_buffer;_T15= _T14.curr;_T16= (char*)_T15;
 # 117
 if(_T16!=0)goto _TL11;_T17= b;{
-struct _fat_ptr _T24=_T17->initial_buffer;_T18= b;{struct _fat_ptr _T25=_T18->buffer;_T19= b;_T19->initial_buffer= _T25;_T1A= b;_T1A->buffer= _T24;}}goto _TL12;_TL11: _TL12: _T1B= b;{
-struct _fat_ptr _T24=_T1B->buffer;struct _fat_ptr _T25=new_buffer;_T1C= b;_T1C->buffer= _T25;new_buffer= _T24;}_T1E= Cyc_Core_ufree;{
-void(*_T24)(char*)=(void(*)(char*))_T1E;_T1D= _T24;}_T1F= new_buffer;_T20= 1U + 1U;_T21= _untag_fat_ptr_check_bound(_T1F,sizeof(char),_T20);_T22= (char*)_T21;_T1D(_T22);_T23= b;
-_T23->length= new_len;
+struct _fat_ptr _T23=_T17->initial_buffer;_T18= b;{struct _fat_ptr _T24=_T18->buffer;_T19= b;_T19->initial_buffer= _T24;_T1A= b;_T1A->buffer= _T23;}}goto _TL12;_TL11: _TL12: _T1B= b;{
+struct _fat_ptr _T23=_T1B->buffer;struct _fat_ptr _T24=new_buffer;_T1C= b;_T1C->buffer= _T24;new_buffer= _T23;}_T1D= new_buffer;_T1E= 1U + 1U;_T1F= _untag_fat_ptr_check_bound(_T1D,sizeof(char),_T1E);_T20= (char*)_T1F;_T21= (void*)_T20;
+Cyc_Core_ufree(_T21);_T22= b;
+_T22->length= new_len;
 return;}}}
 # 125
 void Cyc_Buffer_add_char(struct Cyc_Buffer_t*b,char c){struct Cyc_Buffer_t*_T0;unsigned _T1;int _T2;unsigned _T3;struct Cyc_Buffer_t*_T4;unsigned _T5;struct Cyc_Buffer_t*_T6;struct _fat_ptr _T7;int _T8;unsigned char*_T9;char*_TA;unsigned _TB;unsigned char*_TC;char*_TD;struct Cyc_Buffer_t*_TE;int _TF;_T0= b;_T1= _T0->position;{

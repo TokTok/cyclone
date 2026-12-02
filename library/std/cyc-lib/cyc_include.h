@@ -23,6 +23,16 @@ struct _fat_ptr {
   unsigned char *last_plus_one;
 };
 
+/* Function values: a function value points to one of these (see
+   doc/function-values.md). Both members are stored as `void (*)(void)` and
+   cast back to their real types. */
+struct _CycFn {
+  /* Called with the descriptor, then the arguments in universal form. */
+  void (*call)(void);
+  /* The function itself. */
+  void (*code)(void);
+};
+
 /* Regions */
 struct _RegionPage {
 #ifdef CYC_REGION_PROFILE
