@@ -1,5 +1,5 @@
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("//cyclone:build_defs.bzl", "MACHINE")
+load("//cyclone:build_defs.bzl", "CYC_COPTS", "MACHINE")
 
 cc_library(
     name = "runtime",
@@ -10,8 +10,7 @@ cc_library(
     copts = [
         "-Werror",
         "-Wno-unused",
-        MACHINE,
-    ],
+    ] + CYC_COPTS,
     linkopts = [
         "-ldl",
         MACHINE,

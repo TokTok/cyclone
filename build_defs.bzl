@@ -7,6 +7,12 @@ load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain", "use_cc_toolch
 # Set to -m32 if you run into 64 bit issues.
 MACHINE = "-m64"
 
+# For the C that Cyclone generates, and the runtime that works with it. Generic
+# data is reached through the generic struct type even when an instantiation
+# made it, which C's aliasing rules forbid; this flag makes GCC and Clang allow
+# it.
+CYC_COPTS = [MACHINE, "-fno-strict-aliasing"]
+
 def _tool(tool, stage):
     if stage != None and stage <= 2:
         return "//cyclone/stage%d/tools/%s" % (stage - 1, tool)
@@ -167,7 +173,7 @@ def _cyc_build(cc_rule, name, srcs = [], csrcs = [], deps = [], cdeps = [], cyco
         deps = deps,
     )
 
-    kwargs["copts"] = kwargs.get("copts", []) + [MACHINE]
+    kwargs["copts"] = kwargs.get("copts", []) + CYC_COPTS
 
     if csrcs:
         clib_name = "%s_clib" % name
