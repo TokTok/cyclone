@@ -174,6 +174,7 @@ namespace Absyn {
     Long_sz,
     LongLong_sz,
     Int128_sz,
+    IntPtr_sz,  // intptr_t
   };
 
   // for integral types
@@ -545,7 +546,7 @@ namespace Absyn {
     WarnUnusedResult_att;
     MayAlias_att;
     VectorSize_att(int);
-    Nonnull_att(list_t<int>);
+    Nonnull_att(list_t<intptr_t>);
     Transparent_union_att;
     Overloadable_att;
     Unavailable_att;
@@ -587,6 +588,7 @@ namespace Absyn {
     string_t Wchar_c;
     $(sign_t, short) Short_c;
     $(sign_t, int) Int_c;
+    $(sign_t, long long) Long_c;
     $(sign_t, long long) LongLong_c;
     $(sign_t, long long) Int128_c;
     $(string_t, int) Float_c;  // 0=>float, 1=>double, _=>long double
@@ -1085,9 +1087,9 @@ namespace Absyn {
   type_t wildtyp(opt_t<list_t<tvar_t, `H>, `H>);
   type_t int_type(sign_t, size_of_t);
   // unsigned types
-  extern type_t char_type, uchar_type, ushort_type, uint_type, ulong_type, ulonglong_type, uint128_type;
+  extern type_t char_type, uchar_type, ushort_type, uint_type, ulong_type, ulonglong_type, uint128_type, uintptr_type;
   // signed types
-  extern type_t schar_type, sshort_type, sint_type, slong_type, slonglong_type, sint128_type;
+  extern type_t schar_type, sshort_type, sint_type, slong_type, slonglong_type, sint128_type, sintptr_type;
   // float, double, long double, wchar_t
   extern type_t float_type, double_type, long_double_type, float128_type, wchar_type();
   type_t gen_float_type(unsigned);
@@ -1172,6 +1174,7 @@ namespace Absyn {
   cnst_t Wchar_c(string_t<`H>);
   cnst_t Short_c(sign_t, short);
   cnst_t Int_c(sign_t, int);
+  cnst_t Long_c(sign_t, long long);
   cnst_t LongLong_c(sign_t, long long);
   cnst_t Int128_c(sign_t, long long);
   cnst_t Float_c(string_t<`H>, int);

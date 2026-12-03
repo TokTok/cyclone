@@ -52,7 +52,8 @@ mstring_t<`r,`q> rqnew_string(region_t<`r> r, aqual_t<`q\T> q, unsigned int i)
 bool true_f(`a x) { return true; }
 bool false_f(`a x) { return false; }
 
-int intcmp(int a, int b) { return a - b; }
+int intcmp(int a, int b) { return (a > b) - (a < b); }
+int intptrcmp(intptr_t a, intptr_t b) { return (a > b) - (a < b); }
 int charcmp(char a, char b) { return (int)a - (int)b; }
 int nptrcmp(`a::A\T * `r a, `a * `r b) {
   if (a == b)

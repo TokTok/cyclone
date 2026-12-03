@@ -11,12 +11,12 @@ void end() {
 }
 
 
-void pr_binding(int i, int j) {
-  printf("%d -> %d; ",i,j);
+void pr_binding(intptr_t i, intptr_t j) {
+  printf("%ld -> %ld; ",i,j);
 }
 
 void dict_test() {
-  dict_t<int,int> x = Dict::empty(int_cmp);
+  dict_t<intptr_t,intptr_t> x = Dict::empty(int_cmp);
   x = Dict::insert(x,34,68);
   x = Dict::insert(x,1,2);
   x = Dict::insert(x,5,10);

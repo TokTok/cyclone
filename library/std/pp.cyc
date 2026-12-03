@@ -179,10 +179,12 @@ static Hashtable::table_t<`a, `b, `H> init_table(Hashtable::table_opt_t<`a, `b, 
   return *tbl;
 }
 
+static int hash_intptr(intptr_t i) { return (int)i; }
+
 // a newline followed by i blanks
 string_t nlblanks(int i) {
-  static table_opt_t<int, stringptr_t> bhashtbl = NULL;
-  let t                                         = init_table(&bhashtbl, intcmp, identity);
+  static table_opt_t<intptr_t, stringptr_t> bhashtbl = NULL;
+  let t                                          = init_table(&bhashtbl, intptrcmp, hash_intptr);
 
   if (i < 0)
     throw new Failure("nlblanks");

@@ -1,0 +1,48 @@
+#include "cyclone/library/std/list.h"
+#include "cyclone/testsuite/cyctest.h"
+
+// Regression tests for generic code on intptr_t in tuples, pointers and arrays.
+
+CT_SUITE_BEGIN(BoxedIntptr)
+
+void begin() { }
+void end() { }
+
+static `b second($(`a, `b) @p) { return (*p)[1]; }
+static $(`a, `b) @make(`a x, `b y) { return new $(x, y); }
+static `a get(`a @p) { return *p; }
+static void set(`a @p, `a x) { *p = x; }
+static `a idx(`a ?arr, int i) { return arr[i]; }
+
+void test_tuples() {
+  let p = new $((intptr_t)1, (intptr_t)2);
+  CT_ASSERT(second(p) == 2);
+  let q = make(3, 4);
+  CT_ASSERT((*q)[0] == 3 && (*q)[1] == 4);
+  let l = List::zip(List::list(5, 6), List::list(7, 8));
+  CT_ASSERT((*l->hd)[0] == 5 && (*l->hd)[1] == 7);
+}
+
+void test_pointers() {
+  intptr_t a[2] = {9, 10};
+  CT_ASSERT(get(&a[1]) == 10);
+  set(&a[0], 11);
+  CT_ASSERT(a[0] == 11 && a[1] == 10);
+}
+
+void test_arrays() {
+  intptr_t ?arr = new {12, 13, 14};
+  CT_ASSERT(idx(arr, 1) == 13);
+  let l = List::from_array(arr);
+  CT_ASSERT(l->hd == 12 && l->tl->hd == 13 && l->tl->tl->hd == 14);
+}
+
+CT_SUITE_INIT
+CT_ADD_TEST(test_tuples)
+CT_ADD_TEST(test_pointers)
+CT_ADD_TEST(test_arrays)
+CT_SUITE_END
+
+CT_MAIN_BEGIN(print_level)
+CT_SUITE_REGISTER(BoxedIntptr);
+CT_MAIN_END(print_level)

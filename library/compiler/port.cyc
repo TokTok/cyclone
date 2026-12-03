@@ -89,7 +89,7 @@ typedef list_t<edit_t> edits_t;
 // Used for sorting edits
 int cmp_edit(edit_t e1, edit_t e2) { return Core::nptrcmp(e1, e2); }
 static seg_t get_seg(edit_t e) { return e->loc; }
-int cmp_seg_t(seg_t loc1, seg_t loc2) { return (int)(loc1 - loc2); }
+int cmp_seg_t(seg_t loc1, seg_t loc2) { return (loc1 > loc2) - (loc1 < loc2); }
 int hash_seg_t(seg_t loc) { return (int)loc; }
 typedef struct VarUsage {
   bool address_taken;
@@ -1513,6 +1513,7 @@ static ctype_t gen_exp(bool takeaddress, cenv_t env, exp_t e) {
     case &Const_e({.Char_c = $(_, _)}):
     case &Const_e({.Wchar_c = _}):
     case &Const_e({.Short_c = $(_, _)}):
+    case &Const_e({.Long_c = $(_, _)}):
     case &Const_e({.LongLong_c = $(_, _)}):
     case &Const_e({.Int128_c = $(_, _)}):
     case &Sizeoftype_e(_):

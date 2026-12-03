@@ -218,7 +218,7 @@ void occurs(type_t evar, region_t<`r> r, list_t<tvar_t,`r> env, type_t t) {
 static void unify_it(type_t t1, type_t t2, bool(@f)(`env, Absyn::type_t, Absyn::type_t),
 		     `env);
 
-static bool cvar_default(int a, type_t t1, type_t t2) { return false; }
+static bool cvar_default(intptr_t a, type_t t1, type_t t2) { return false; }
 // unify types t1 and t2, returning true iff the unification succeeds
 bool unify(type_t t1, type_t t2) {
   try {

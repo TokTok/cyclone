@@ -34,7 +34,7 @@ void set_test() {
   // iter_c
   // choose
 
-  set_t<int> x = Set::empty(int_cmp);
+  set_t<intptr_t> x = Set::empty(int_cmp);
   CT_ASSERT(Set::is_empty(x));
   x = Set::insert(x,9);
   let x2 = x;

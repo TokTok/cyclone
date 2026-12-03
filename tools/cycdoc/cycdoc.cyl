@@ -232,10 +232,11 @@ static stringptr_t sh_escape_stringptr(stringptr_t<`H, `H> sp) { return new sh_e
 // FIX: this should be in lineno.cyc
 static Lineno::pos_t new_pos() { return new Lineno::Pos("", Core::new_string(0), 0, 0); }
 
-static $(int, Lineno::pos_t) @start2pos(int x) { return new $(x, new_pos()); }
+static $(int, Lineno::pos_t) @start2pos(intptr_t x) { return new $((int)x, new_pos()); }
+static Lineno::pos_t pos_of($(int, Lineno::pos_t) @p) { return (*p)[1]; }
 
 /* Return the starting position (character number) of a declaration */
-static int decl2start(Absyn::decl_t d) { return d->loc; }
+static intptr_t decl2start(Absyn::decl_t d) { return d->loc; }
 
 /* Filter a list of (pos_t,`a) pairs by file name */
 static list_t<$(Lineno::pos_t, `a) @> this_file(string_t file, list_t<$(Lineno::pos_t, `a) @`H> x) {
@@ -249,7 +250,7 @@ static list_t<$(Lineno::pos_t, `a) @> this_file(string_t file, list_t<$(Lineno::
 }
 
 /* Return the line number of a pos_t */
-static int lineno(Lineno::pos_t p) { return p->line_no; }
+static intptr_t lineno(Lineno::pos_t p) { return p->line_no; }
 
 static list_t<decl_t> flatten_decls(list_t<decl_t, `H> decls) {
   let result = NULL;
@@ -313,7 +314,7 @@ static void process_file(string_t<`H> filename) {
   let poss = List::map(start2pos, List::map(decl2start, decls));
   Lineno::poss_of_abss(preprocfile, poss);
   remove(preprocfile);
-  let pos_decls = List::zip(List::map(snd, poss), decls);
+  let pos_decls = List::zip(List::map(pos_of, poss), decls);
   /* Filter out declarations from other files (from #include) */
   pos_decls = this_file(filename, pos_decls);
   let lineno_decls =
@@ -336,7 +337,7 @@ static void process_file(string_t<`H> filename) {
   /* Find the location (pos_t) of each comment */
   let poss = List::map(start2pos, indices);
   Lineno::poss_of_abss(filename, poss);
-  let lineno_comments = List::zip(List::map(lineno, List::map(snd, poss)), comments);
+  let lineno_comments = List::zip(List::map(lineno, List::map(pos_of, poss)), comments);
 
   /* Print all decls followed immediately by comments;
    * discard all other decls and comments */

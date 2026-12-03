@@ -1,0 +1,46 @@
+#include "cyclone/library/std/core.h"
+#include "cyclone/testsuite/cyctest.h"
+
+// Regression tests for tests on integers wider than int. They used to be cast
+// to int first, so a value with only high bits set was false.
+
+CT_SUITE_BEGIN(WideTests)
+
+void begin() { }
+void end() { }
+
+static long long high_bit() { return (long long)1 << 32; }
+
+void test_if() {
+  int taken = 0;
+  if (high_bit())
+    taken = 1;
+  CT_ASSERT(taken);
+}
+
+void test_operators() {
+  let x = high_bit();
+  CT_ASSERT(x ? 1 : 0);
+  CT_EQ(!x, 0);
+  CT_ASSERT(x && x);
+}
+
+void test_while() {
+  let x = high_bit();
+  int n = 0;
+  while (x) {
+    n++;
+    x = 0;
+  }
+  CT_ASSERT(n == 1);
+}
+
+CT_SUITE_INIT
+CT_ADD_TEST(test_if)
+CT_ADD_TEST(test_operators)
+CT_ADD_TEST(test_while)
+CT_SUITE_END
+
+CT_MAIN_BEGIN(print_level)
+CT_SUITE_REGISTER(WideTests);
+CT_MAIN_END(print_level)

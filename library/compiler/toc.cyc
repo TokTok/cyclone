@@ -76,7 +76,7 @@ static `a toc_impos(... inject Warn::warg_t ap) __attribute__((noreturn)) {
   Warn::vimpos2(args);
 }
 
-static int get_npop(toc_context_t ctxt, stmt_t s) { return Hashtable::lookup(*ctxt->fn_pop_table, s); }
+static int get_npop(toc_context_t ctxt, stmt_t s) { return (int)Hashtable::lookup(*ctxt->fn_pop_table, s); }
 
 // for gensymming, etc.
 static int qvar_tag_cmp($(qvar_t, qvar_t) @x, $(qvar_t, qvar_t) @y) {
@@ -174,6 +174,8 @@ MAKE_STRING(_CycFn);
 MAKE_STRING(call);
 MAKE_STRING(code);
 MAKE_STRING(self);
+MAKE_STRING(exit);
+MAKE_STRING(ret);
 
 /* Some pre-allocated qvars -- use foo_e for exp that is var "foo".
    NB we must record all of these so that tovc knows about them;
@@ -193,6 +195,7 @@ MAKE_VAR(_push_handler);
 MAKE_VAR(_pop_handler);
 MAKE_VAR(_exn_thrown);
 MAKE_VAR(_npop_handler);
+MAKE_VAR(_cyc_try);
 MAKE_VAR(_check_null);
 MAKE_VAR(_check_known_subscript_null);
 MAKE_VAR(_check_known_subscript_notnull);
@@ -1824,7 +1827,7 @@ static exp_t call_uninstantiated(toc_context_t ctxt, exp_t f, list_t<exp_t> args
 
 // The C type of `t` in C declarations, where a function pointer is a C function
 // pointer, not a function value.
-static type_t typ_to_c_raw(toc_context_t ctxt, type_t t) {
+type_t typ_to_c_raw(toc_context_t ctxt, type_t t) {
   let saved       = ctxt->c_fn_ptrs;
   ctxt->c_fn_ptrs = true;
   let c           = typ_to_c(ctxt, t);
@@ -1895,7 +1898,7 @@ static type_t universal_type(toc_context_t ctxt, type_t t) {
     case &PointerType(_):
       return void_star_type(ctxt);
     case &AppType(&IntCon(_, sz), _):
-      return (sz == Int_sz || sz == Long_sz) ? void_star_type(ctxt) : t;
+      return Tcutil::is_word_size(sz) ? void_star_type(ctxt) : t;
     default:
       return t;
   }
@@ -3375,7 +3378,7 @@ void exp_to_c(env_t nv, exp_t e) {
       // out, e.g. to handle tagged unions.
       type_t e1_old_typ = (type_t)e1->topt;
       type_t e2_old_typ = (type_t)e2->topt;
-      if (!is_boxed(e1_old_typ) && !is_pointer_type(e1_old_typ))
+      if (!is_boxed(e1_old_typ) && !is_pointer_type(e1_old_typ) && !is_integral_type(e1_old_typ))
         toc_impos("Swap_e: is_pointer_or_boxed: not a pointer or boxed type");
 
       // create the Cyclone expression for the swap.  Need to deep copy the
@@ -3591,10 +3594,12 @@ using Tcpat {
           default:
             break;
         }
-        // cast v to a pointer to the datatype field
-        v = cast_it(cstar_type(strctq(collapse_qvars(ctxt, tuf->name, tud->name)), mt_tq), v);
-        return eq_exp(set_type(aggrarrow_exp(v, tag_sp, DL), cstar_type(char_type, mt_tq)),
-                      set_type(var_exp(tuf->name, DL), cstar_type(char_type, mt_tq)), DL);
+        // Read the tag as the first member, as for datatypes above. v may
+        // point to the struct of another field.
+        let tag_type = cstar_type(char_type, mt_tq);
+        v            = cast_it(cstar_type(tag_type, mt_tq), v);
+        return eq_exp(set_type(deref_exp(v, DL), tag_type), set_type(var_exp(tuf->name, DL), tag_type),
+                      DL);
     }
   }
 
@@ -4357,141 +4362,68 @@ void do_npop_before(int n, stmt_t s) {  // mutates s as necessary!
     s->r = seq_stmt_r(make_npop_handler(n), new_stmt(s->r, DL));
 }
 
-// A try block becomes a setjmp, and an exception a longjmp back to it. C
-// leaves a local that isn't volatile undefined after the longjmp if it was
-// changed in between, so the locals a try body changes must be volatile.
-struct TryChanges {
-  list_t<vardecl_t> changed;
-  list_t<vardecl_t> declared;  // in the body, so out of scope after it
+// A try is a setjmp, and C leaves a local that isn't volatile undefined after
+// the longjmp if it changed in between. So _cyc_try in the runtime does the
+// setjmp, and the body of the try becomes a function that _cyc_try calls. The
+// body reaches the locals it uses through pointers in an environment struct. A
+// jump out of the body sets a number in the struct and returns, and the caller
+// makes the jump.
+struct Outline {
+  list_t<vardecl_t> declared_vds;        // declared in the body
+  list_t<qvar_t> declared_names;         // ditto, for names Toc made
+  list_t<var_t> labels;                  // in the body
+  list_t<$(qvar_t, exp_t, type_t) @> captured;  // locals from outside: a use, a type
+  list_t<stmt_t> exits;                  // jumps out of the body
+  int loops;                             // around the statement, in the body
+  int breakables;                        // loops and switches
+  int fns;                               // nested functions
 };
 
-// The local variable that an lvalue is (part of), if any.
-static vardecl_opt_t local_root(exp_t e) {
-  while (true) {
-    switch (e->r) {
-      case &Var_e(&Param_b(vd)):
-        fallthru(vd);
-      case &Var_e(&Local_b(vd)):
-        fallthru(vd);
-      case &Var_e(&Pat_b(vd)):
-        return vd;
-      case &AggrMember_e(e1, ...):
-        e = e1;
-        continue;
-      case &Subscript_e(e1, _):
-        if (!is_array_type((type_t)e1->topt))
-          return NULL;
-        e = e1;
-        continue;
-      default:
-        return NULL;
-    }
-  }
-}
-
-static void try_changed_lhs(struct TryChanges @tc, exp_t e) {
-  let vd = local_root(e);
-  if (vd != NULL)
-    tc->changed = new List((vardecl_t)vd, tc->changed);
-}
-
-static bool try_changes_exp(struct TryChanges @tc, exp_t e) {
-  switch (e->r) {
-    case &AssignOp_e(e1, ...):
-      fallthru(e1);
-    case &Increment_e(e1, _):
-      try_changed_lhs(tc, e1);
-      break;
-    case &Swap_e(e1, e2):
-      try_changed_lhs(tc, e1);
-      try_changed_lhs(tc, e2);
-      break;
-    default:
-      break;
-  }
-  return true;
-}
-
-static bool try_changes_stmt(struct TryChanges @tc, stmt_t s) {
+static bool outline_declared_s(struct Outline @o, stmt_t s) {
   switch (s->r) {
-    case &Decl_s(&Decl{.r = &Var_d(vd), ...}, _):
-      tc->declared = new List(vd, tc->declared);
+    case &Decl_s(d, _):
+      switch (d->r) {
+        case &Var_d(vd):
+          o->declared_vds   = new List(vd, o->declared_vds);
+          o->declared_names = new List(vd->name, o->declared_names);
+          break;
+        case &Fn_d(fd):
+          if (fd->param_vardecls != NULL)
+            o->declared_vds = List::append(fd->param_vardecls->v, o->declared_vds);
+          for (let as = fd->i.args; as != NULL; as = as->tl)
+            if ((*as->hd)[0] != NULL)
+              o->declared_names = new List(new $(Loc_n(), (var_t)(*as->hd)[0]), o->declared_names);
+          break;
+        default:
+          break;
+      }
       break;
-    case &Decl_s(&Decl{.r = &Letv_d(vds), ...}, _):
-      tc->declared = List::append(vds, tc->declared);
-      break;
-    case &Decl_s(&Decl{.r = &Let_d(_, &Opt(pvs), ...), ...}, _):
-      for (; pvs != NULL; pvs = pvs->tl)
-        if ((*pvs->hd)[0] != NULL)
-          tc->declared = new List(*(*pvs->hd)[0], tc->declared);
+    case &Label_s(l, _):
+      o->labels = new List(l, o->labels);
       break;
     default:
       break;
   }
   return true;
 }
+static bool outline_any_e(struct Outline @o, exp_t e) { return true; }
 
-static void make_try_changes_volatile(stmt_t body) {
-  let tc = TryChanges{NULL, NULL};
-  visit_stmt(try_changes_exp, try_changes_stmt, &tc, body);
-  for (let vds = tc.changed; vds != NULL; vds = vds->tl)
-    if (!List::memq(tc.declared, vds->hd))
-      vds->hd->tq.q_volatile = true;
-}
-
-// A change through a pointer can't be made safe that way: accessing a volatile
-// object through a pointer that isn't volatile is undefined too. So taking the
-// address of a local that is in scope at a try is an error. Static and extern
-// locals aren't on the stack, so a longjmp leaves them alone.
-struct Addressed {
-  list_t<vardecl_t, `H> vds;
-  list_t<exp_t, `H> arrays;  // used as arrays, so not turned into pointers
-};
-
-static void add_addressed(struct Addressed @a, exp_t e) {
-  let vd = local_root(e);
-  if (vd != NULL && vd->sc != Static && vd->sc != Extern && vd->sc != ExternC &&
-      !List::memq(a->vds, (vardecl_t)vd))
-    a->vds = new List((vardecl_t)vd, a->vds);
-}
-
-// The type that a local, or a part of one, was declared with. Type-checking
-// turns arrays into pointers, so the expression's own type doesn't show it.
-static type_opt_t declared_type(exp_t e) {
-  switch (e->r) {
-    case &Var_e(&Param_b(vd)):
+// The outside local that b refers to, or NULL.
+static qvar_opt_t outline_local(struct Outline @o, binding_t b) {
+  switch (b) {
+    case &Local_b(vd):
       fallthru(vd);
-    case &Var_e(&Local_b(vd)):
+    case &Param_b(vd):
       fallthru(vd);
-    case &Var_e(&Pat_b(vd)):
-      return vd->type;
-    case &AggrMember_e(e1, f, ...):
-      let t = declared_type(e1);
-    loop:
-      if (t == NULL)
+    case &Pat_b(vd):
+      // Region handles, for example, get a new vardecl from Toc.
+      if (List::memq(o->declared_vds, vd) || List::mem(qvar_cmp, o->declared_names, vd->name))
         return NULL;
-      switch (compress((type_t)t)) {
-        case &SubsetType(vd, ...):
-          t = vd->type;
-          goto loop;
-        case &AppType(&AggrCon(AggrInfo{.KnownAggr = adp}), _):
-          let ad = *adp;
-          if (ad->impl == NULL)
-            return NULL;
-          fallthru(ad->impl->fields);
-        case &AnonAggrType(_, _, fs):
-          let field = lookup_field(fs, f);
-          return field == NULL ? NULL : field->type;
-        default:
-          return NULL;
-      }
-    case &Subscript_e(e1, _):
-      let t = declared_type(e1);
-      if (t == NULL)
-        return NULL;
-      switch (compress((type_t)t)) {
-        case &ArrayType(ArrayInfo{.elt_type = et, ...}):
-          return et;
+      return vd->name;
+    case &Unresolved_b(q):
+      switch ((*q)[0]) {
+        case {.Loc_n = _}:
+          return List::mem(qvar_cmp, o->declared_names, q) ? NULL : q;
         default:
           return NULL;
       }
@@ -4500,167 +4432,281 @@ static type_opt_t declared_type(exp_t e) {
   }
 }
 
-// Visit parents first, to mark the children that stay arrays.
-static bool addressed_exp(struct Addressed @a, exp_t e) {
-  // Any other use of an array gives a pointer to it.
-  let t = declared_type(e);
-  if (t != NULL && is_array_type((type_t)t) && !List::memq(a->arrays, e))
-    add_addressed(a, e);
-  switch (e->r) {
-    case &Address_e(e1):
-      add_addressed(a, e1);
-      a->arrays = new List(e1, a->arrays);
-      break;
-    case &Subscript_e(e1, _):
-      fallthru(e1);
-    case &Sizeofexp_e(e1):
-      fallthru(e1);
-    case &Primop_e(Numelts, &List{e1, NULL}):
-      a->arrays = new List(e1, a->arrays);
-      break;
-    default:
-      break;
-  }
-  return true;
+// The index of q in captured, or -1.
+static int captured_index(list_t<$(qvar_t, exp_t, type_t) @> captured, qvar_t q) {
+  for (int i = 0; captured != NULL; captured = captured->tl, ++i)
+    if (qvar_cmp((*captured->hd)[0], q) == 0)
+      return i;
+  return -1;
 }
 
-// A *x pattern needs a pointer pattern above it, so it points into a value
-// that some pointer leads to. A pointer to a local comes from &x or an array,
-// which addressed_exp counts.
-static bool addressed_stmt(struct Addressed @a, stmt_t s) { return true; }
-
-struct TryScope {
-  list_t<vardecl_t, `H> addressed;
-  list_t<vardecl_t, `H> in_scope;
-};
-
-static void try_scope_stmt(list_t<vardecl_t, `H> addressed, list_t<vardecl_t, `H> in_scope,
-                           stmt_t s);
-
-// Statement expressions can contain a try.
-static bool try_scope_exp_f1(struct TryScope @ts, exp_t e) {
+static void outline_scan_s(struct Outline @o, stmt_t s);
+static bool outline_scan_ef(struct Outline @o, exp_t e) {
   switch (e->r) {
+    case &Var_e(b):
+      let q = outline_local(o, b);
+      if (q != NULL && captured_index(o->captured, q) < 0) {
+        if (e->topt == NULL)
+          toc_impos("try body: no type for ", e);
+        // A use of an array has the decayed pointer type, so take the declared one.
+        type_t t = (type_t)e->topt;
+        switch (b) {
+          case &Local_b(vd):
+            fallthru(vd);
+          case &Param_b(vd):
+            fallthru(vd);
+          case &Pat_b(vd):
+            if (is_array_type(vd->type))
+              t = vd->type;
+            break;
+          default:
+            break;
+        }
+        o->captured = new List(new $(q, deep_copy(e), t), o->captured);
+      }
+      return false;
     case &StmtExp_e(s):
-      try_scope_stmt(ts->addressed, ts->in_scope, s);
+      outline_scan_s(o, s);
       return false;
     default:
       return true;
   }
 }
-
-static bool try_scope_exp_f2(struct TryScope @ts, stmt_t s) { return true; }
-
-static void try_scope_exp(list_t<vardecl_t, `H> addressed, list_t<vardecl_t, `H> in_scope,
-                          exp_t e) {
-  let ts = TryScope{addressed, in_scope};
-  visit_exp(try_scope_exp_f1, try_scope_exp_f2, &ts, e);
+static bool outline_scan_sf(struct Outline @o, stmt_t s) {
+  outline_scan_s(o, s);
+  return false;
 }
+static void outline_scan_e(struct Outline @o, exp_t e) { visit_exp(outline_scan_ef, outline_scan_sf, o, e); }
 
-static list_t<vardecl_t, `H> add_pat_vars(opt_t<list_t<$(vardecl_t *, exp_opt_t) @>> pvs,
-                                          list_t<vardecl_t, `H> in_scope) {
-  if (pvs != NULL)
-    for (let l = pvs->v; l != NULL; l = l->tl)
-      if ((*l->hd)[0] != NULL)
-        in_scope = new List(*(*l->hd)[0], in_scope);
-  return in_scope;
-}
-
-static void try_scope_clauses(list_t<vardecl_t, `H> addressed, list_t<vardecl_t, `H> in_scope,
-                              list_t<switch_clause_t> scs) {
-  for (; scs != NULL; scs = scs->tl) {
-    let scope = add_pat_vars(scs->hd->pat_vars, in_scope);
-    if (scs->hd->where_clause != NULL)
-      try_scope_exp(addressed, scope, (exp_t)scs->hd->where_clause);
-    try_scope_stmt(addressed, scope, scs->hd->body);
-  }
-}
-
-static void try_scope_stmt(list_t<vardecl_t, `H> addressed, list_t<vardecl_t, `H> in_scope,
-                           stmt_t s) {
+// Find the outside locals that the body uses, and the jumps out of it.
+static void outline_scan_s(struct Outline @o, stmt_t s) {
   switch (s->r) {
+    case &Skip_s:
+      return;
     case &Exp_s(e):
-      try_scope_exp(addressed, in_scope, e);
-      break;
+      outline_scan_e(o, e);
+      return;
     case &Return_s(eo):
       if (eo != NULL)
-        try_scope_exp(addressed, in_scope, (exp_t)eo);
-      break;
+        outline_scan_e(o, eo);
+      if (o->fns == 0)
+        o->exits = new List(s, o->exits);
+      return;
     case &Seq_s(s1, s2):
-      try_scope_stmt(addressed, in_scope, s1);
-      try_scope_stmt(addressed, in_scope, s2);
-      break;
+      outline_scan_s(o, s1);
+      outline_scan_s(o, s2);
+      return;
     case &IfThenElse_s(e, s1, s2):
-      try_scope_exp(addressed, in_scope, e);
-      try_scope_stmt(addressed, in_scope, s1);
-      try_scope_stmt(addressed, in_scope, s2);
-      break;
+      outline_scan_e(o, e);
+      outline_scan_s(o, s1);
+      outline_scan_s(o, s2);
+      return;
     case &While_s($(e, _), s1):
-      try_scope_exp(addressed, in_scope, e);
-      try_scope_stmt(addressed, in_scope, s1);
-      break;
+      fallthru(s1, e);
     case &Do_s(s1, $(e, _)):
-      try_scope_stmt(addressed, in_scope, s1);
-      try_scope_exp(addressed, in_scope, e);
-      break;
+      outline_scan_e(o, e);
+      o->loops++;
+      o->breakables++;
+      outline_scan_s(o, s1);
+      o->loops--;
+      o->breakables--;
+      return;
     case &For_s(e1, $(e2, _), $(e3, _), s1):
-      try_scope_exp(addressed, in_scope, e1);
-      try_scope_exp(addressed, in_scope, e2);
-      try_scope_exp(addressed, in_scope, e3);
-      try_scope_stmt(addressed, in_scope, s1);
-      break;
-    case &Switch_s(e, scs, _):
-      try_scope_exp(addressed, in_scope, e);
-      try_scope_clauses(addressed, in_scope, scs);
-      break;
-    case &Fallthru_s(es, _):
-      for (; es != NULL; es = es->tl)
-        try_scope_exp(addressed, in_scope, es->hd);
-      break;
+      outline_scan_e(o, e1);
+      outline_scan_e(o, e2);
+      outline_scan_e(o, e3);
+      o->loops++;
+      o->breakables++;
+      outline_scan_s(o, s1);
+      o->loops--;
+      o->breakables--;
+      return;
+    case &Break_s:
+      if (o->fns == 0 && o->breakables == 0)
+        o->exits = new List(s, o->exits);
+      return;
+    case &Continue_s:
+      if (o->fns == 0 && o->loops == 0)
+        o->exits = new List(s, o->exits);
+      return;
+    case &Goto_s(l):
+      if (o->fns == 0 && !List::mem(strptrcmp, o->labels, l))
+        o->exits = new List(s, o->exits);
+      return;
     case &Label_s(_, s1):
-      try_scope_stmt(addressed, in_scope, s1);
-      break;
+      outline_scan_s(o, s1);
+      return;
+    case &Switch_s(e, scs, _):
+      outline_scan_e(o, e);
+      o->breakables++;
+      for (; scs != NULL; scs = scs->tl) {
+        if (scs->hd->where_clause != NULL)
+          outline_scan_e(o, (exp_t)scs->hd->where_clause);
+        outline_scan_s(o, scs->hd->body);
+      }
+      o->breakables--;
+      return;
     case &Decl_s(d, s1):
       switch (d->r) {
         case &Var_d(vd):
           if (vd->initializer != NULL)
-            try_scope_exp(addressed, in_scope, (exp_t)vd->initializer);
-          in_scope = new List(vd, in_scope);
+            outline_scan_e(o, (exp_t)vd->initializer);
           break;
-        case &Letv_d(vds):
-          in_scope = List::append(vds, in_scope);
-          break;
-        case &Let_d(_, pvs, e, _):
-          try_scope_exp(addressed, in_scope, e);
-          in_scope = add_pat_vars(pvs, in_scope);
-          break;
-        case &Region_d(_, vd, eo):
-          if (eo != NULL)
-            try_scope_exp(addressed, in_scope, (exp_t)eo);
-          in_scope = new List(vd, in_scope);
+        case &Fn_d(fd):
+          o->fns++;
+          outline_scan_s(o, fd->body);
+          o->fns--;
           break;
         default:
-          break;
+          toc_impos("try body: unexpected declaration");
       }
-      try_scope_stmt(addressed, in_scope, s1);
-      break;
-    case &TryCatch_s(body, scs, _):
-      for (let vds = addressed; vds != NULL; vds = vds->tl)
-        if (List::memq(in_scope, vds->hd))
-          Warn::err(s->loc, "%s has its address taken, so it can't be in scope at a try",
-                    Absynpp::qvar2string(vds->hd->name));
-      try_scope_stmt(addressed, in_scope, body);
-      try_scope_clauses(addressed, in_scope, scs);
-      break;
+      outline_scan_s(o, s1);
+      return;
     default:
-      break;
+      toc_impos("try body: unexpected statement");
   }
 }
 
-static void check_try_scopes(fndecl_t f) {
-  let a = Addressed{NULL, NULL};
-  visit_stmt(addressed_exp, addressed_stmt, &a, f->body);
-  if (a.vds != NULL)
-    try_scope_stmt(a.vds, f->param_vardecls->v, f->body);
+// In the body, a local from outside becomes *env->vN.
+struct OutlineRewrite {
+  struct Outline @o;
+  list_t<$(qvar_t, exp_t, type_t) @> captured;  // in field order
+  exp_t env;                            // the struct pointer
+};
+static bool outline_rewrite_e(struct OutlineRewrite @r, exp_t e) {
+  switch (e->r) {
+    case &Var_e(b):
+      let q = outline_local(r->o, b);
+      if (q == NULL)
+        return false;
+      let i = captured_index(r->captured, q);
+      if (i < 0)
+        toc_impos("try body: a local missed by the scan: ", e);
+      let fld = set_type(aggrarrow_exp(deep_copy(r->env), new (string_t)aprintf("v%d", i), DL),
+                         cstar_type((*List::nth(r->captured, i))[2], mt_tq));
+      e->r    = deref_exp(fld, DL)->r;
+      return false;
+    default:
+      return true;
+  }
+}
+static bool outline_rewrite_s(struct OutlineRewrite @r, stmt_t s) { return true; }
+
+// Make body, a C statement, the function of a new try (see struct Outline), and
+// return the statement that runs it, and handler if it throws.
+static stmt_t outline_try(toc_context_t ctxt, stmt_t body, stmt_t handler) {
+  let o = new Outline{NULL, NULL, NULL, NULL, NULL, 0, 0, 0};
+  visit_stmt(outline_any_e, outline_declared_s, o, body);
+  outline_scan_s(o, body);
+  let captured = List::rev(o->captured);
+  let exits    = List::rev(o->exits);
+  let n        = ctxt->temp_var_counter++;
+
+  // Fields: the exit taken, the value to return, and pointers to the locals.
+  type_opt_t ret_t = NULL;
+  for (let es = exits; es != NULL; es = es->tl)
+    switch (es->hd->r) {
+      case &Return_s(e) && e != NULL:
+        ret_t = e->topt;
+        break;
+      default:
+        break;
+    }
+  list_t<aggrfield_t> fs = list(new Aggrfield(exit_sp, mt_tq, sint_type, NULL, NULL, NULL));
+  if (ret_t != NULL)
+    fs = new List(new Aggrfield(ret_sp, mt_tq, ret_t, NULL, NULL, NULL), fs);
+  int i = 0;
+  for (let cs = captured; cs != NULL; cs = cs->tl, ++i)
+    fs = new List(new Aggrfield(new (string_t)aprintf("v%d", i), mt_tq,
+                                cstar_type((*cs->hd)[2], mt_tq), NULL, NULL, NULL),
+                  fs);
+  let sd             = make_c_struct_defn(new (string_t)aprintf("_try_env%X", n), List::imp_rev(fs));
+  ctxt->result_decls = new List(new_decl(new Aggr_d(sd), DL), ctxt->result_decls);
+  let env_type          = aggr_type(KnownAggr(new sd), NULL);
+  let env_ptr_type         = cstar_type(env_type, mt_tq);
+
+  // In the body: the locals, then the exits.
+  let env_name = new $(Loc_n(), new (string_t)"env");
+  let env_exp  = set_type(var_exp(env_name, DL), env_ptr_type);
+  let r        = OutlineRewrite{o, captured, env_exp};
+  visit_stmt(outline_rewrite_e, outline_rewrite_s, &r, body);
+  let envv_name                    = temp_var(ctxt);
+  let envv                         = set_type(var_exp(envv_name, DL), env_type);
+  list_t<$(int, stmt_t) @> jumps   = NULL;
+  int k                            = 1;
+  for (let es = exits; es != NULL; es = es->tl, ++k) {
+    let s        = es->hd;
+    let set_exit = assign_stmt(set_type(aggrarrow_exp(deep_copy(env_exp), exit_sp, DL), sint_type),
+                               set_type(signed_int_exp(k, DL), sint_type), DL);
+    let leave    = seq_stmt(set_exit, return_stmt(NULL, DL), DL);
+    stmt_t jump;
+    switch (s->r) {
+      case &Return_s(NULL):
+        jump = return_stmt(NULL, DL);
+        break;
+      case &Return_s(e):
+        jump  = return_stmt(set_type(member_exp(deep_copy(envv), ret_sp, DL), (type_t)ret_t), DL);
+        leave = seq_stmt(
+            assign_stmt(set_type(aggrarrow_exp(deep_copy(env_exp), ret_sp, DL), (type_t)ret_t), e, DL),
+            leave, DL);
+        break;
+      case &Goto_s(l):
+        jump = goto_stmt(l, DL);
+        break;
+      case &Break_s:
+        jump = break_stmt(DL);
+        break;
+      case &Continue_s:
+        jump = continue_stmt(DL);
+        break;
+      default:
+        toc_impos("try body: bad exit");
+    }
+    s->r  = leave->r;
+    jumps = new List(new $(k, jump), jumps);
+  }
+
+  // The function: static void _try_bodyN(void *env_void) { struct _try_envN *env = env_void; body }
+  let void_name = new (string_t)"env_void";
+  let void_exp  = set_type(var_exp(new $(Loc_n(), void_name), DL), void_star_type(ctxt));
+  let fbody     = declare_stmt(env_name, env_ptr_type, cast_it(env_ptr_type, void_exp), body, DL);
+  let ftype     = function_type(NULL, NULL, empty_tqual(0), void_type,
+                                list(new $((var_opt_t)void_name, mt_tq, void_star_type(ctxt))), false, NULL,
+                                NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+  let fname     = new $(Abs_n(NULL, true), new (string_t)aprintf("_try_body%X", n));
+  let fd        = new Fndecl{.sc = Static, .is_inline = false, .name = fname, .body = fbody,
+                      .i = fn_type_info(ftype), .cached_type = NULL, .param_vardecls = NULL,
+                      .fn_vardecl = NULL, .orig_scope = Static, .escapes = false};
+  ctxt->result_decls = new List(new_decl(new Fn_d(fd), DL), ctxt->result_decls);
+
+  // In the function with the try:
+  //   struct _try_envN e = {0, &x, ...};
+  //   if (_cyc_try(_try_bodyN, &e)) handler
+  //   else if (e.exit == 1) jump1 else ...
+  stmt_t inits = assign_stmt(set_type(member_exp(deep_copy(envv), exit_sp, DL), sint_type),
+                             set_type(signed_int_exp(0, DL), sint_type), DL);
+  i = 0;
+  for (let cs = captured; cs != NULL; cs = cs->tl, ++i) {
+    let use = deep_copy((*cs->hd)[1]);
+    let ptr = cstar_type((*cs->hd)[2], mt_tq);
+    inits   = seq_stmt(inits,
+                     assign_stmt(set_type(member_exp(deep_copy(envv), new (string_t)aprintf("v%d", i), DL), ptr),
+                                 set_type(address_exp(use, DL), ptr), DL),
+                     DL);
+  }
+  stmt_t dispatch = skip_stmt(DL);
+  for (; jumps != NULL; jumps = jumps->tl) {
+    let &$(k, jump) = jumps->hd;
+    let test        = set_type(eq_exp(set_type(member_exp(deep_copy(envv), exit_sp, DL), sint_type),
+                                      set_type(signed_int_exp(k, DL), sint_type), DL),
+                               sint_type);
+    dispatch        = ifthenelse_stmt(test, jump, dispatch, DL);
+  }
+  let call = set_type(fncall_exp_dl(_cyc_try_e, set_type(var_exp(fname, DL), cstar_type(ftype, mt_tq)),
+                                    set_type(address_exp(deep_copy(envv), DL), env_ptr_type)),
+                      sint_type);
+  return declare_stmt(envv_name, env_type, NULL, seq_stmt(inits, ifthenelse_stmt(call, handler, dispatch, DL), DL),
+                      DL);
 }
 
 void stmt_to_c(env_t nv, stmt_t s) {
@@ -4863,79 +4909,22 @@ void stmt_to_c(env_t nv, stmt_t s) {
         }
         return;
       case &TryCatch_s(body, scs, dec_tree):
-        // struct handler_cons h;
-        // _push_handler(&h);
-        // int was_thrown = 0;
-        // if (setjmp(h.handler)) was_thrown = 1;
-        // if (!was_thrown) {
-        //   body
-        //   _pop_handler();
-        // } else {
-        //   exn e = (exn)_exn_thrown;
-        //   switch (e) scs
-        // }
-        // [Auxillary functions are defined in runtime_cyc.c]
-        let $(h_var, h_exp)                   = temp_var_and_exp(nv->ctxt);
-        let $(e_var, e_exp)                   = temp_var_and_exp(nv->ctxt);
-        let $(was_thrown_var, was_thrown_exp) = temp_var_and_exp(nv->ctxt);
-        type_t h_typ                          = strct(_handler_cons_sp);
-        type_t e_typ                          = typ_to_c(nv->ctxt, exn_type());
-        type_t was_thrown_typ                 = typ_to_c(nv->ctxt, sint_type);
-        was_thrown_exp->topt                  = was_thrown_typ;
+        // Run the body as a function (outline_try), then the handler on an
+        // exception:
+        // if (_cyc_try(body, &env)) { exn e = (exn)_exn_thrown; switch (e) scs }
+        let $(e_var, e_exp) = temp_var_and_exp(nv->ctxt);
+        type_t e_typ        = typ_to_c(nv->ctxt, exn_type());
         // e_exp needs a typ because it'll go through exp_to_c;
         e_exp->topt = e_typ;
-        make_try_changes_volatile(body);
         TOC_RGN(nv, temp) {
-          // translate the body
           stmt_to_c(nv, body);
           let tryandpop_stmt =
               seq_stmt(body, exp_stmt(set_type(fncall_exp_dl(_pop_handler_e), void_type), DL), DL);
           let handler_stmt = new_stmt(new Switch_s(e_exp, scs, dec_tree), DL);
-          // translate the switches
           stmt_to_c(nv, handler_stmt);
-
-          // wrap with the conditional, declarations, and setjmp
-          let setjmp_call =  // setjmp(h.handler)
-              set_type(fncall_exp_dl(setjmp_e, set_type(member_exp(h_exp, handler_sp, DL),
-                                                        cstar_type(sint_type, mt_tq))),
-                       sint_type);
-          let pushhandler_call =  // _pushhandler(h);
-              exp_stmt(set_type(fncall_exp_dl(_push_handler_e, set_type(address_exp(h_exp, DL),
-                                                                        cstar_type(h_typ, mt_tq))),
-                                void_type),
-                       DL);
-          let zero_exp = set_type(int_exp(Signed, 0, DL), sint_type);
-          let one_exp  = set_type(int_exp(Signed, 1, DL), sint_type);
-          s->r =
-              declare_stmt(
-                  h_var, h_typ, NULL,
-                  seq_stmt(
-                      pushhandler_call,
-                      declare_stmt(
-                          was_thrown_var, was_thrown_typ, zero_exp,
-                          seq_stmt(
-                              ifthenelse_stmt(setjmp_call,
-                                              assign_stmt(deep_copy(was_thrown_exp), one_exp, DL),
-                                              skip_stmt_dl(), DL),
-                              ifthenelse_stmt(
-                                  set_type(prim1_exp(Not, was_thrown_exp, DL), sint_type),
-                                  tryandpop_stmt,
-                                  declare_stmt(
-                                      e_var, e_typ,
-                                      cast_it(e_typ,
-                                              set_type(get_exn_thrown_expression(nv->ctxt),
-                                                       cstar_type(void_type,
-                                                                  mt_tq))),  //<--- change
-                                                                             //_exn_thrown_e to
-                                                                             // be a call to TLS
-                                                                             //_exn_thrown
-                                      handler_stmt, DL),
-                                  DL),
-                              DL),
-                          DL),
-                      DL),
-                  DL)
-                  ->r;
+          let thrown  = cast_it(e_typ, set_type(get_exn_thrown_expression(nv->ctxt), cstar_type(void_type, mt_tq)));
+          let handler = declare_stmt(e_var, e_typ, thrown, handler_stmt, DL);
+          s->r        = outline_try(nv->ctxt, tryandpop_stmt, handler)->r;
         }
         return;
     }
@@ -4976,18 +4965,10 @@ static void fndecl_to_c(env_t nv, fndecl_t f, bool cinclude) {
     f->i.args        = append(f->i.args, new List(new $((var_t)n, tq, t2), NULL));
     f->i.cyc_varargs = NULL;
   }
-  // Before the parameter types become C types: the check needs the Cyclone types.
-  check_try_scopes(f);
   // Tovc would like to use param_vardecls:
   for (let arg_vds = f->param_vardecls->v; arg_vds != NULL; arg_vds = arg_vds->tl)
     arg_vds->hd->type = typ_to_c(ctxt, arg_vds->hd->type);
   stmt_to_c(clear_toplevel(frgn, nv), f->body);
-  // The parameters a try body changes became volatile in their vardecls.
-  let args = f->i.args;
-  for (let arg_vds = f->param_vardecls->v; arg_vds != NULL && args != NULL;
-       arg_vds = arg_vds->tl, args = args->tl)
-    if (arg_vds->hd->tq.q_volatile)
-      (*args->hd)[1].q_volatile = true;
 }
 
 static scope_t scope_to_c(scope_t s) {
@@ -5009,7 +4990,7 @@ static scope_t scope_to_c(scope_t s) {
 //   ...
 //   struct _union_Foo_mn { int tag; Tn val; };
 //   union Foo { struct _union_Foo_m1 m1; ... struct _union_Foo_mn mn; };
-static int aggrdecl_to_c_body<`d,`r>(region_t<`d> d,
+static intptr_t aggrdecl_to_c_body<`d,`r>(region_t<`d> d,
                                         $(struct TocState<`d> @`d, $(toc_context_t, aggrdecl_t) @`H) @`r env) {
   let $(s, &$(ctxt, ad))                              = *env;
   let n                                               = ad->name;
@@ -5131,7 +5112,7 @@ static void trans_aggrdecl(toc_context_t ctxt, aggrdecl_t ad) {
 //     of what we've seen so far.  And we make the globals static so that
 //     extern and what not is only a link-checker thing.  Unfortunately,
 //     the static trick doesn't work for xdatatype, which uses the addresses.
-static int datatypedecl_to_c_body<`d,`r>(region_t<`d> d,
+static intptr_t datatypedecl_to_c_body<`d,`r>(region_t<`d> d,
                                          $(struct TocState<`d> @`d, $(toc_context_t, datatypedecl_t) @`H) @`r env) {
   let $(&TocState{.datatypes_so_far = datatypes_so_far, ...}, &$(ctxt, tud)) = *env;
   let n                                                            = tud->name;
@@ -5173,7 +5154,7 @@ static void trans_datatypedecl(toc_context_t ctxt, datatypedecl_t tud) { use_toc
 //   t;})
 // true if already seen & initialized, false if seen but non initialized
 // (extern)
-static int xdatatypedecl_to_c_body<`d,`r>(region_t<`d> d,
+static intptr_t xdatatypedecl_to_c_body<`d,`r>(region_t<`d> d,
                                           $(struct TocState<`d> @`d, $(toc_context_t, datatypedecl_t) @`H) @`r env) {
   let $(s, &$(ctxt, xd)) = *env;
   if (xd->fields == NULL)
@@ -5562,6 +5543,7 @@ toc_context_t Toc_Ctx_create() {
   _pop_handler_pr.f0.C_n                      = NULL;
   _exn_thrown_pr.f0.C_n                       = NULL;
   _npop_handler_pr.f0.C_n                     = NULL;
+  _cyc_try_pr.f0.C_n                          = NULL;
   _check_null_pr.f0.C_n                       = NULL;
   _check_known_subscript_null_pr.f0.C_n       = NULL;
   _check_known_subscript_notnull_pr.f0.C_n    = NULL;
@@ -5609,6 +5591,7 @@ toc_context_t Toc_Ctx_create() {
                  &_pop_handler_str,
                  &_exn_thrown_str,
                  &_npop_handler_str,
+                 &_cyc_try_str,
                  &_check_null_str,
                  &_check_known_subscript_null_str,
                  &_check_known_subscript_notnull_str,
@@ -5670,7 +5653,7 @@ void Toc_Ctx_destroy(toc_context_t ctxt) {
 
 // The entry point:  translate the list of Cyclone declarations to
 // a list of C declarations.
-list_t<decl_t> toc(toc_context_t ctxt, table_t<fndecl_t, table_t<stmt_t, int>> pop_tables, list_t<decl_t> ds) {
+list_t<decl_t> toc(toc_context_t ctxt, table_t<fndecl_t, table_t<stmt_t, intptr_t>> pop_tables, list_t<decl_t> ds) {
   ctxt->result_decls = NULL;
   ctxt->pop_tables = new pop_tables;
   ctxt->fn_pop_table = NULL;

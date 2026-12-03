@@ -6,6 +6,7 @@
 #include <setjmp.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 
 /* Need one of these per thread (see runtime_stack.c). The runtime maintains
    a stack that contains either _handler_cons structs or _RegionHandle structs.
@@ -87,6 +88,7 @@ void _push_region(struct _RegionHandle *);
 void _npop_handler(int);
 void _pop_handler();
 void _pop_region();
+int _cyc_try(void (*)(void *), void *);
 
 #ifndef _throw
 void *_throw_null_fn(const char *, unsigned);
@@ -262,14 +264,14 @@ void *_zero_arr_inplace_plus_post_other_fn(unsigned, void **, int, const char *f
     (_arr_curr < _arr.base || _arr_curr >= _arr_last) ? 0 : ((_arr_last - _arr_curr) / (elt_sz)); \
   })
 
-#define _fat_ptr_plus(arr, elt_sz, change)      \
-  ({                                            \
-    struct _fat_ptr _ans = (arr);               \
-    ptrdiff_t _change = (change);               \
-    if (_ans.curr) {                            \
-      _ans.curr += _ptr_offset(elt_sz, change); \
-    }                                           \
-    _ans;                                       \
+#define _fat_ptr_plus(arr, elt_sz, change)       \
+  ({                                             \
+    struct _fat_ptr _ans = (arr);                \
+    ptrdiff_t _change = (change);                \
+    if (_ans.curr) {                             \
+      _ans.curr += _ptr_offset(elt_sz, _change); \
+    }                                            \
+    _ans;                                        \
   })
 #define _fat_ptr_inplace_plus(arr_ptr, elt_sz, change) \
   ({                                                   \

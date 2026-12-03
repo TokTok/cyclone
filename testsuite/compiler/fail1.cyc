@@ -557,12 +557,12 @@ struct F104{<`a,`b> `a x; `b y; `a z;};
 
 void f104() {
   // too many explicit witness types
-  F104{<int,int,int> 3,3,3};
+  F104{<__intptr_t,__intptr_t,__intptr_t> 3,3,3};
 }
 
 void f105() {
-  // field x of struct F104 expects type int != $(int,int)
-  F104{<int,int> $(1,2),3,4};
+  // field x of struct F104 expects type __intptr_t != $(int,int)
+  F104{<__intptr_t,__intptr_t> $(1,2),3,4};
 }
 
 struct F106 { struct {int x; int y;} p; };
@@ -733,7 +733,7 @@ void f133(int @`H x) {
 void f134<`a,`b>();
 void f135() {
   // too many type variables in instantiation
-  let g = f134@<int,int,int>;
+  let g = f134@<__intptr_t,__intptr_t,__intptr_t>;
 }
 
 void f136(int x) {

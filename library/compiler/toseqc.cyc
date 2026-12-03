@@ -295,10 +295,15 @@ static void exp_to_seqc(Toc::toc_context_t ctxt, exp_t);
    If the optimization results in no locals being declared, we don't
    return any statement.
 */
+static stmt_opt_t sequence_exps(Toc::toc_context_t ctxt, exp_t e, list_t<exp_t> es);
 static stmt_opt_t exps_to_seqc(Toc::toc_context_t ctxt, exp_t e, list_t<exp_t> es) {
   // Convert each of the expressions
   List::iter_c(exp_to_seqc, ctxt, es);
+  return sequence_exps(ctxt, e, es);
+}
 
+// The second half of exps_to_seqc, for expressions already converted.
+static stmt_opt_t sequence_exps(Toc::toc_context_t ctxt, exp_t e, list_t<exp_t> es) {
   // See if we need to fix the order of the current expressions
   if (List::length(es) <= 1 || exps_effect(es) != AnyEffect)
     return NULL;
@@ -335,7 +340,8 @@ static stmt_opt_t exps_to_seqc(Toc::toc_context_t ctxt, exp_t e, list_t<exp_t> e
     e2->annot = e1->annot;
     e2->topt = e1->topt;
 
-    type_t t = (e2->topt == NULL) ? new TypeofType(e2) : Toc::typ_to_c(ctxt, (type_t)e2->topt);
+    // The type is C already: its function pointers are C function pointers.
+    type_t t = (e2->topt == NULL) ? new TypeofType(e2) : Toc::typ_to_c_raw(ctxt, (type_t)e2->topt);
     stmt = declare_stmt(v, t, e2, stmt, e->loc);
 
     // Update the expression to be the variable
@@ -348,6 +354,55 @@ static stmt_opt_t exps_to_seqc(Toc::toc_context_t ctxt, exp_t e, list_t<exp_t> e
     return laststmt;
   }
   return NULL;
+}
+
+// Find the last expression of a statement expression, which is its value.
+static exp_t last_exp(stmt_t s) {
+  while (true)
+    switch (s->r) {
+      case &Decl_s(_, s1):
+        s = s1;
+        continue;
+      case &Seq_s(_, s2):
+        s = s2;
+        continue;
+      case &Exp_s(e):
+        return e;
+      default:
+        Warn::impos2("last_exp: statement expression doesn't end in an expression");
+    }
+}
+
+// Like exp_to_seqc, for an expression that must stay an lvalue: one that gets
+// assigned to, incremented or has its address taken. A statement expression
+// isn't an lvalue, so ({ ...; a[t]; }) becomes *({ ...; &a[t]; }).
+static void lvalue_to_seqc(Toc::toc_context_t ctxt, exp_t e) {
+  switch (e->r) {
+    case &AggrMember_e(e1, ...):
+      lvalue_to_seqc(ctxt, e1);
+      return;
+    default:
+      break;
+  }
+  exp_to_seqc(ctxt, e);
+  switch (e->r) {
+    case &StmtExp_e(s):
+      let last    = last_exp(s);
+      let lval    = new_exp(last->r, last->loc);
+      lval->topt  = last->topt;
+      lval->annot = last->annot;
+
+      type_opt_t ptr = (e->topt == NULL) ? NULL : cstar_type((type_t)e->topt, empty_tqual(0));
+      last->r        = address_exp(lval, last->loc)->r;
+      last->topt     = ptr;
+
+      let se   = stmt_exp(s, e->loc);
+      se->topt = ptr;
+      e->r     = deref_exp(se, e->loc)->r;
+      return;
+    default:
+      return;
+  }
 }
 
 static void exp_to_seqc(Toc::toc_context_t ctxt, exp_t e) {
@@ -375,7 +430,9 @@ static void exp_to_seqc(Toc::toc_context_t ctxt, exp_t e) {
             break;
         }
       // we do assignment statements right to left
-      exps_to_seqc(ctxt, e, list(e2, e1));
+      exp_to_seqc(ctxt, e2);
+      lvalue_to_seqc(ctxt, e1);
+      sequence_exps(ctxt, e, list(e2, e1));
       return;
 
     case &Conditional_e(e1, e2, e3):
@@ -397,8 +454,6 @@ static void exp_to_seqc(Toc::toc_context_t ctxt, exp_t e) {
       fallthru(e1);
     case &Cast_e(_, e1, _, _):
       fallthru(e1);
-    case &Address_e(e1):
-      fallthru(e1);
     case &Sizeofexp_e(e1):
       fallthru(e1);
     case &Deref_e(e1):
@@ -406,9 +461,13 @@ static void exp_to_seqc(Toc::toc_context_t ctxt, exp_t e) {
     case &AggrMember_e(e1, ...):
       fallthru(e1);
     case &AggrArrow_e(e1, ...):
+      exp_to_seqc(ctxt, e1);
+      return;
+
+    case &Address_e(e1):
       fallthru(e1);
     case &Increment_e(e1, _):
-      exp_to_seqc(ctxt, e1);
+      lvalue_to_seqc(ctxt, e1);
       return;
 
     case &Sizeoftype_e(_):

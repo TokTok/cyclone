@@ -74,7 +74,7 @@ void set_params(struct Absynpp::Params @fs) {
 static void dumptyp(type_t);
 static void dumpntyp(type_t);
 static void dumpexp(exp_t);
-static void dumpexp_prec(int, exp_t);
+static void dumpexp_prec(intptr_t, exp_t);
 static void dumppat(pat_t);
 static void dumpstmt(stmt_t, bool expstmt, Dict::dict_t<qvar_t, qvar_t, `H>);
 static void dumpvardecl(vardecl_t, Position::seg_t, bool do_semi);
@@ -624,6 +624,12 @@ static void dumpntyp(type_t t) {
         case &IntCon(Signed, Int_sz):
           dump("int");
           return;
+        case &IntCon(Unsigned, IntPtr_sz):
+          dump(qvar_to_Cids ? "uintptr_t" : "__uintptr_t");
+          return;
+        case &IntCon(_, IntPtr_sz):
+          dump(qvar_to_Cids ? "intptr_t" : "__intptr_t");
+          return;
         case &IntCon(None, Long_sz):
         case &IntCon(Signed, Long_sz):
           dump("long");
@@ -911,7 +917,7 @@ static void dumpexps_prec(int inprec, list_t<exp_t> es) {
   group_c(dumpexp_prec, inprec, es, "", "", ",");
 }
 
-static void dumpexp_prec(int inprec, exp_t e) {
+static void dumpexp_prec(intptr_t inprec, exp_t e) {
   int myprec = Absynpp::exp_prec(e);
 
 #if 0
@@ -940,9 +946,11 @@ static void dumpexp_prec(int inprec, exp_t e) {
     case &Const_e({.Int_c = $(_, i)}):
       dump(aprintf("%uU", i));
       break;
+    case &Const_e({.Long_c = $(sg, i)}):
+      dump(Absynpp::cnst2string(Long_c(sg, i)));
+      break;
     case &Const_e({.LongLong_c = $(sg, i)}):
-      // FIX -- take sign into account
-      dump(Absynpp::longlong2string(i));
+      dump(Absynpp::cnst2string(LongLong_c(sg, i)));
       break;
     case &Const_e({.Int128_c = $(sg, i)}):
       // FIX -- take sign into account
@@ -993,7 +1001,12 @@ static void dumpexp_prec(int inprec, exp_t e) {
           }
           break;
         case 2:
-          dumpexp_prec(myprec, es->hd);
+          if (Absynpp::is_not_compared(p, es)) {
+            dump_nospace("(");
+            dumpexp_prec(myprec, es->hd);
+            dump_nospace(")");
+          } else
+            dumpexp_prec(myprec, es->hd);
           switch (p) {
             case Eq:
             case Neq:

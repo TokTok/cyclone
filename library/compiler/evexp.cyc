@@ -48,6 +48,18 @@ static cnst_t promote_const(cnst_t cn) {
   }
 }
 
+// True for integer types that are wider than int on some target.
+static bool wider_than_int(type_opt_t t) {
+  if (t == NULL)
+    return false;
+  switch (compress((type_t)t)) {
+    case &AppType(&IntCon(_, sz), _):
+      return sz != Char_sz && sz != Short_sz && sz != Int_sz;
+    default:
+      return false;
+  }
+}
+
 $(unsigned int, bool)
 eval_const_uint_exp(exp_t e) {
   let $(cn, known) = eval_const_exp(e);
@@ -55,6 +67,8 @@ eval_const_uint_exp(exp_t e) {
     return $(0, false);
 
   switch (promote_const(cn)) {
+    case {.Long_c = $(_, x)}:
+      fallthru(x);
     case {.LongLong_c = $(_, x)}:
       // FIX!!!!!!!!!!
       long long unsigned y = (unsigned long long)x >> 32;
@@ -80,6 +94,8 @@ static $(bool, bool) eval_const_bool_exp(exp_t e) {
 
   switch (promote_const(cn)) {
     case {.Int_c = $(_, b)}:
+      return $(b != 0, true);
+    case {.Long_c = $(_, b)}:
       return $(b != 0, true);
     case {.LongLong_c = $(_, b)}:
       return $(b != 0, true);
@@ -109,6 +125,9 @@ static $(cnst_t, bool) eval_const_unprimop(primop_t p, exp_t e) {
     case $(Minus, {.Char_c = $(s, i)}):
       cn = Char_c(Signed, -i);
       break;
+    case $(Minus, {.Long_c = $(s, i)}) && s != Unsigned:
+      cn = Long_c(Signed, -i);
+      break;
     case $(Minus, {.LongLong_c = $(s, i)}):
       cn = LongLong_c(Signed, -i);
       break;
@@ -135,6 +154,9 @@ static $(cnst_t, bool) eval_const_unprimop(primop_t p, exp_t e) {
       break;
     case $(Not, {.Null_c = _}):
       cn = Int_c(Signed, 1);
+      break;
+    case $(Not, {.Long_c = $(_, i)}):
+      cn = Int_c(Signed, i == 0 ? 1 : 0);
       break;
     case $(Not, {.LongLong_c = $(_, i)}):
       cn = LongLong_c(Signed, i == 0 ? 1 : 0);
@@ -394,6 +416,9 @@ static $(cnst_t, bool) eval_const_exp(exp_t e) {
       break;
 
     case &Primop_e(p, es):
+      // The folding below is int arithmetic.
+      if (wider_than_int(e->topt))
+        return $(Int_c(Signed, 0), false);
       if (es == NULL) {
         Warn::err2(e->loc, "bad static expression (no args to primop)");
         return $(Int_c(Signed, 0), true);
@@ -434,8 +459,31 @@ static $(cnst_t, bool) eval_const_exp(exp_t e) {
           case $(&AppType(&IntCon(sn, sz), _), {.Short_c = $(sn2, x)}):
             fallthru(sn, sz, sn2, x);
           case $(&AppType(&IntCon(sn, sz), _), {.Int_c = $(sn2, x)}):
-            if (sn != sn2)
-              ans[0] = Int_c(sn, x);
+            // The constant replaces the cast, so it must be as wide as the cast type.
+            long long v = sn2 == Unsigned ? (long long)(unsigned int)x : (long long)x;
+            switch (sz) {
+              case Char_sz:
+              case Short_sz:
+              case Int_sz:
+                if (sn != sn2)
+                  ans[0] = Int_c(sn, x);
+                break;
+              case Long_sz:
+                // Negative values wrap at 32 bits on some targets and 64 on others.
+                if (sn == Unsigned && v < 0)
+                  return $(Int_c(Signed, 0), false);
+                ans[0] = Long_c(sn, v);
+                break;
+              case LongLong_sz:
+                ans[0] = LongLong_c(sn, v);
+                break;
+              default:
+                // Keep the cast: no constant kind is that wide. The value is
+                // still known.
+                if (sn == Unsigned && v < 0)
+                  return $(Int_c(Signed, 0), false);
+                return $(Int_c(sn, x), true);
+            }
             break;
 
           // FIX: what about wide characters Wchar_c
@@ -544,6 +592,8 @@ static unsigned long long integral_const_to_long_long(cnst_t c) {
       return s;
     case {.Int_c = $(_, i)}:
       return i;
+    case {.Long_c = $(_, x)}:
+      return x;
     case {.LongLong_c = $(_, x)}:
       return x;
     default:

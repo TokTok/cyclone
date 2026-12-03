@@ -9,8 +9,8 @@ MACHINE = "-m64"
 
 # For the C that Cyclone generates, and the runtime that works with it. Generic
 # data is reached through the generic struct type even when an instantiation
-# made it, which C's aliasing rules forbid; this flag makes GCC and Clang allow
-# it.
+# made it, and generic fields through typed pointers, which C's aliasing rules
+# forbid; this flag makes GCC and Clang allow it.
 CYC_COPTS = [MACHINE, "-fno-strict-aliasing"]
 
 def _tool(tool, stage):

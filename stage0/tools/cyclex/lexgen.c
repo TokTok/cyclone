@@ -5,7 +5,7 @@ extern struct Cyc_List_List*Cyc_List_rev(struct Cyc_List_List*);
 # 179
 extern struct Cyc_List_List*Cyc_List_imp_rev(struct Cyc_List_List*);
 # 359
-extern struct _fat_ptr Cyc_List_to_array(struct Cyc_List_List*);struct Cyc_Dict_T;struct Cyc_Dict_Dict{const struct _CycFn*rel;struct _RegionHandle*r;const struct Cyc_Dict_T*t;};extern char Cyc_Dict_Absent[7U];struct Cyc_Dict_Absent_exn_struct{char*tag;};
+extern struct _fat_ptr Cyc_List_to_array(struct Cyc_List_List*);struct Cyc_Dict_T;struct Cyc_Dict_Dict{const struct _CycFn*rel;struct _RegionHandle*r;const struct Cyc_Dict_T*t;};extern char Cyc_Dict_Absent[7U];
 # 62 "./cyclone/library/std/dict.h"
 extern struct Cyc_Dict_Dict Cyc_Dict_empty(const struct _CycFn*);
 # 87
@@ -19,7 +19,7 @@ extern struct Cyc_Set_Set*Cyc_Set_insert(struct Cyc_Set_Set*,void*);
 # 76
 extern struct Cyc_Set_Set*Cyc_Set_union_two(struct Cyc_Set_Set*,struct Cyc_Set_Set*);
 # 98
-extern long Cyc_Set_is_empty(struct Cyc_Set_Set*);
+extern intptr_t Cyc_Set_is_empty(struct Cyc_Set_Set*);
 # 107
 extern int Cyc_Set_setcmp(struct Cyc_Set_Set*,struct Cyc_Set_Set*);
 # 115
@@ -108,16 +108,16 @@ return _TD;_TLD: _TE= _T11.f0;{struct Cyc_Lexgen_ToAction_Lexgen_transition_stru
 # 108
 return _T10;};}}
 # 112
-static long Cyc_Lexgen_nullable(void*r){void*_T0;int*_T1;unsigned _T2;void*_T3;void*_T4;void*_T5;int _T6;long _T7;void*_T8;void*_T9;void*_TA;int _TB;long _TC;void*_TD;void*_TE;_T0= r;_T1= (int*)_T0;_T2= *_T1;switch(_T2){case 0:
+static intptr_t Cyc_Lexgen_nullable(void*r){void*_T0;int*_T1;unsigned _T2;intptr_t _T3;intptr_t _T4;intptr_t _T5;void*_T6;void*_T7;void*_T8;int _T9;intptr_t _TA;intptr_t _TB;void*_TC;void*_TD;void*_TE;int _TF;intptr_t _T10;intptr_t _T11;intptr_t _T12;void*_T13;void*_T14;_T0= r;_T1= (int*)_T0;_T2= *_T1;switch(_T2){case 0: _T3= (intptr_t)1;
 # 114
- return 1;case 1:
- return 0;case 2:
- return 0;case 3: _T3= r;{struct Cyc_Lexgen_Seq_Lexgen_Regexp_struct*_TF=(struct Cyc_Lexgen_Seq_Lexgen_Regexp_struct*)_T3;_T4= _TF->f1;_TE= (void*)_T4;_T5= _TF->f2;_TD= (void*)_T5;}{void*r1=_TE;void*r2=_TD;_T7= 
-Cyc_Lexgen_nullable(r1);if(!_T7)goto _TL10;_T6= Cyc_Lexgen_nullable(r2);goto _TL11;_TL10: _T6= 0;_TL11: return _T6;}case 4: _T8= r;{struct Cyc_Lexgen_Alt_Lexgen_Regexp_struct*_TF=(struct Cyc_Lexgen_Alt_Lexgen_Regexp_struct*)_T8;_T9= _TF->f1;_TE= (void*)_T9;_TA= _TF->f2;_TD= (void*)_TA;}{void*r1=_TE;void*r2=_TD;_TC= 
-Cyc_Lexgen_nullable(r1);if(!_TC)goto _TL12;_TB= 1;goto _TL13;_TL12: _TB= Cyc_Lexgen_nullable(r2);_TL13: return _TB;}default:
- return 1;};}static int Cyc_Lexgen_transition_cmp(void*,void*);static void*Cyc_Lexgen_transition_cmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Lexgen_transition_cmp(a0,a1));}static const struct _CycFn Cyc_Lexgen_transition_cmp__fn={(void(*)(void))Cyc_Lexgen_transition_cmp__entry,(void(*)(void))Cyc_Lexgen_transition_cmp};
+return _T3;case 1: _T4= (intptr_t)0;
+return _T4;case 2: _T5= (intptr_t)0;
+return _T5;case 3: _T6= r;{struct Cyc_Lexgen_Seq_Lexgen_Regexp_struct*_T15=(struct Cyc_Lexgen_Seq_Lexgen_Regexp_struct*)_T6;_T7= _T15->f1;_T14= (void*)_T7;_T8= _T15->f2;_T13= (void*)_T8;}{void*r1=_T14;void*r2=_T13;_TA= 
+Cyc_Lexgen_nullable(r1);if(!_TA)goto _TL10;_T9= Cyc_Lexgen_nullable(r2);goto _TL11;_TL10: _T9= 0;_TL11: _TB= (intptr_t)_T9;return _TB;}case 4: _TC= r;{struct Cyc_Lexgen_Alt_Lexgen_Regexp_struct*_T15=(struct Cyc_Lexgen_Alt_Lexgen_Regexp_struct*)_TC;_TD= _T15->f1;_T14= (void*)_TD;_TE= _T15->f2;_T13= (void*)_TE;}{void*r1=_T14;void*r2=_T13;_T10= 
+Cyc_Lexgen_nullable(r1);if(!_T10)goto _TL12;_TF= 1;goto _TL13;_TL12: _TF= Cyc_Lexgen_nullable(r2);_TL13: _T11= (intptr_t)_TF;return _T11;}default: _T12= (intptr_t)1;
+return _T12;};}static int Cyc_Lexgen_transition_cmp(void*,void*);static int Cyc_Lexgen_transition_cmp__entry(const struct _CycFn*self,void*a0,void*a1){return Cyc_Lexgen_transition_cmp(a0,a1);}static const struct _CycFn Cyc_Lexgen_transition_cmp__fn={(void(*)(void))Cyc_Lexgen_transition_cmp__entry,(void(*)(void))Cyc_Lexgen_transition_cmp};
 # 123
-static struct Cyc_Set_Set*Cyc_Lexgen_firstpos(void*r){void*_T0;int*_T1;unsigned _T2;const struct _CycFn*_T3;struct Cyc_Set_Set*_T4;void*_T5;const struct _CycFn*_T6;struct Cyc_Set_Set*_T7;struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*_T8;void*_T9;struct Cyc_Set_Set*_TA;void*_TB;const struct _CycFn*_TC;struct Cyc_Set_Set*_TD;struct Cyc_Lexgen_ToAction_Lexgen_transition_struct*_TE;void*_TF;struct Cyc_Set_Set*_T10;void*_T11;void*_T12;void*_T13;long _T14;struct Cyc_Set_Set*_T15;struct Cyc_Set_Set*_T16;struct Cyc_Set_Set*_T17;struct Cyc_Set_Set*_T18;void*_T19;void*_T1A;void*_T1B;struct Cyc_Set_Set*_T1C;struct Cyc_Set_Set*_T1D;struct Cyc_Set_Set*_T1E;void*_T1F;void*_T20;struct Cyc_Set_Set*_T21;void*_T22;void*_T23;int _T24;_T0= r;_T1= (int*)_T0;_T2= *_T1;switch(_T2){case 0: _T3= & Cyc_Lexgen_transition_cmp__fn;_T4= 
+static struct Cyc_Set_Set*Cyc_Lexgen_firstpos(void*r){void*_T0;int*_T1;unsigned _T2;const struct _CycFn*_T3;struct Cyc_Set_Set*_T4;void*_T5;const struct _CycFn*_T6;struct Cyc_Set_Set*_T7;struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*_T8;void*_T9;struct Cyc_Set_Set*_TA;void*_TB;const struct _CycFn*_TC;struct Cyc_Set_Set*_TD;struct Cyc_Lexgen_ToAction_Lexgen_transition_struct*_TE;void*_TF;struct Cyc_Set_Set*_T10;void*_T11;void*_T12;void*_T13;intptr_t _T14;struct Cyc_Set_Set*_T15;struct Cyc_Set_Set*_T16;struct Cyc_Set_Set*_T17;struct Cyc_Set_Set*_T18;void*_T19;void*_T1A;void*_T1B;struct Cyc_Set_Set*_T1C;struct Cyc_Set_Set*_T1D;struct Cyc_Set_Set*_T1E;void*_T1F;void*_T20;struct Cyc_Set_Set*_T21;void*_T22;void*_T23;int _T24;_T0= r;_T1= (int*)_T0;_T2= *_T1;switch(_T2){case 0: _T3= & Cyc_Lexgen_transition_cmp__fn;_T4= 
 # 125
 Cyc_Set_empty(_T3);return _T4;case 1: _T5= r;{struct Cyc_Lexgen_Chars_Lexgen_Regexp_struct*_T25=(struct Cyc_Lexgen_Chars_Lexgen_Regexp_struct*)_T5;_T24= _T25->f1;}{int pos=_T24;_T6= & Cyc_Lexgen_transition_cmp__fn;_T7= 
 Cyc_Set_empty(_T6);{struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*_T25=_cycalloc(sizeof(struct Cyc_Lexgen_OnChars_Lexgen_transition_struct));_T25->tag= 0;_T25->f1= pos;_T8= (struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*)_T25;}_T9= (void*)_T8;_TA= Cyc_Set_insert(_T7,_T9);return _TA;}case 2: _TB= r;{struct Cyc_Lexgen_Action_Lexgen_Regexp_struct*_T25=(struct Cyc_Lexgen_Action_Lexgen_Regexp_struct*)_TB;_T24= _T25->f1;}{int act=_T24;_TC= & Cyc_Lexgen_transition_cmp__fn;_TD= 
@@ -129,7 +129,7 @@ _TL15: _T18= Cyc_Lexgen_firstpos(r1);return _T18;}case 4: _T19= r;{struct Cyc_Le
 Cyc_Lexgen_firstpos(r1);_T1D= Cyc_Lexgen_firstpos(r2);_T1E= Cyc_Set_union_two(_T1C,_T1D);return _T1E;}default: _T1F= r;{struct Cyc_Lexgen_Star_Lexgen_Regexp_struct*_T25=(struct Cyc_Lexgen_Star_Lexgen_Regexp_struct*)_T1F;_T20= _T25->f1;_T23= (void*)_T20;}{void*r1=_T23;_T21= 
 Cyc_Lexgen_firstpos(r1);return _T21;}};}
 # 137
-static struct Cyc_Set_Set*Cyc_Lexgen_lastpos(void*r){void*_T0;int*_T1;unsigned _T2;const struct _CycFn*_T3;struct Cyc_Set_Set*_T4;void*_T5;const struct _CycFn*_T6;struct Cyc_Set_Set*_T7;struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*_T8;void*_T9;struct Cyc_Set_Set*_TA;void*_TB;const struct _CycFn*_TC;struct Cyc_Set_Set*_TD;struct Cyc_Lexgen_ToAction_Lexgen_transition_struct*_TE;void*_TF;struct Cyc_Set_Set*_T10;void*_T11;void*_T12;void*_T13;long _T14;struct Cyc_Set_Set*_T15;struct Cyc_Set_Set*_T16;struct Cyc_Set_Set*_T17;struct Cyc_Set_Set*_T18;void*_T19;void*_T1A;void*_T1B;struct Cyc_Set_Set*_T1C;struct Cyc_Set_Set*_T1D;struct Cyc_Set_Set*_T1E;void*_T1F;void*_T20;struct Cyc_Set_Set*_T21;void*_T22;void*_T23;int _T24;_T0= r;_T1= (int*)_T0;_T2= *_T1;switch(_T2){case 0: _T3= & Cyc_Lexgen_transition_cmp__fn;_T4= 
+static struct Cyc_Set_Set*Cyc_Lexgen_lastpos(void*r){void*_T0;int*_T1;unsigned _T2;const struct _CycFn*_T3;struct Cyc_Set_Set*_T4;void*_T5;const struct _CycFn*_T6;struct Cyc_Set_Set*_T7;struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*_T8;void*_T9;struct Cyc_Set_Set*_TA;void*_TB;const struct _CycFn*_TC;struct Cyc_Set_Set*_TD;struct Cyc_Lexgen_ToAction_Lexgen_transition_struct*_TE;void*_TF;struct Cyc_Set_Set*_T10;void*_T11;void*_T12;void*_T13;intptr_t _T14;struct Cyc_Set_Set*_T15;struct Cyc_Set_Set*_T16;struct Cyc_Set_Set*_T17;struct Cyc_Set_Set*_T18;void*_T19;void*_T1A;void*_T1B;struct Cyc_Set_Set*_T1C;struct Cyc_Set_Set*_T1D;struct Cyc_Set_Set*_T1E;void*_T1F;void*_T20;struct Cyc_Set_Set*_T21;void*_T22;void*_T23;int _T24;_T0= r;_T1= (int*)_T0;_T2= *_T1;switch(_T2){case 0: _T3= & Cyc_Lexgen_transition_cmp__fn;_T4= 
 # 139
 Cyc_Set_empty(_T3);return _T4;case 1: _T5= r;{struct Cyc_Lexgen_Chars_Lexgen_Regexp_struct*_T25=(struct Cyc_Lexgen_Chars_Lexgen_Regexp_struct*)_T5;_T24= _T25->f1;}{int pos=_T24;_T6= & Cyc_Lexgen_transition_cmp__fn;_T7= 
 Cyc_Set_empty(_T6);{struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*_T25=_cycalloc(sizeof(struct Cyc_Lexgen_OnChars_Lexgen_transition_struct));_T25->tag= 0;_T25->f1= pos;_T8= (struct Cyc_Lexgen_OnChars_Lexgen_transition_struct*)_T25;}_T9= (void*)_T8;_TA= Cyc_Set_insert(_T7,_T9);return _TA;}case 2: _TB= r;{struct Cyc_Lexgen_Action_Lexgen_Regexp_struct*_T25=(struct Cyc_Lexgen_Action_Lexgen_Regexp_struct*)_TB;_T24= _T25->f1;}{int act=_T24;_TC= & Cyc_Lexgen_transition_cmp__fn;_TD= 
@@ -177,54 +177,55 @@ _T6->f0= 536870912;_T6->f1= 0;_T2= (struct _tuple7*)_T6;}_T3= (void*)_T2;_T4= Cy
 # 207
 static struct Cyc_Dict_Dict*Cyc_Lexgen_state_map=0;
 static struct Cyc_List_List*Cyc_Lexgen_todo=0;
-static int Cyc_Lexgen_next_state_num=0;extern int Cyc_Set_setcmp(struct Cyc_Set_Set*,struct Cyc_Set_Set*);void* __attribute__((weak )) Cyc_Set_setcmp__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_Set_setcmp((struct Cyc_Set_Set*)a0,(struct Cyc_Set_Set*)a1));}const struct _CycFn Cyc_Set_setcmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Set_setcmp__entry,(void(*)(void))Cyc_Set_setcmp};
+static int Cyc_Lexgen_next_state_num=0;extern int Cyc_Set_setcmp(struct Cyc_Set_Set*,struct Cyc_Set_Set*);int  __attribute__((weak )) Cyc_Set_setcmp__entry(const struct _CycFn*self,void*a0,void*a1){return Cyc_Set_setcmp((struct Cyc_Set_Set*)a0,(struct Cyc_Set_Set*)a1);}const struct _CycFn Cyc_Set_setcmp__fn  __attribute__((weak )) ={(void(*)(void))Cyc_Set_setcmp__entry,(void(*)(void))Cyc_Set_setcmp};
 # 211
 static void Cyc_Lexgen_reset_state_mem (void){struct Cyc_Dict_Dict*_T0;const struct _CycFn*_T1;{struct Cyc_Dict_Dict*_T2=_cycalloc(sizeof(struct Cyc_Dict_Dict));_T1= & Cyc_Set_setcmp__fn;
 ({__typeof__(Cyc_Dict_empty(_T1))_T3=Cyc_Dict_empty(_T1);*_T2= _T3;});_T0= (struct Cyc_Dict_Dict*)_T2;}Cyc_Lexgen_state_map= _T0;
 Cyc_Lexgen_todo= 0;
-Cyc_Lexgen_next_state_num= 0;}struct _tuple8{struct Cyc_Set_Set*f0;int f1;};
+Cyc_Lexgen_next_state_num= 0;}struct _tuple8{struct Cyc_Set_Set*f0;int f1;};struct _try_env48{int exit;int ret;struct Cyc_Set_Set**v0;};static void _try_body48(void*env_void){void*_T0;struct Cyc_Dict_Dict*_T1;struct Cyc_Dict_Dict _T2;struct _try_env48*_T3;struct Cyc_Set_Set**_T4;struct Cyc_Set_Set*_T5;void*_T6;void*_T7;long _T8;intptr_t _T9;struct _try_env48*_TA;struct _try_env48*_TB;_T0= env_void;{struct _try_env48*env=(struct _try_env48*)_T0;_T1= 
+# 218
+_check_null(Cyc_Lexgen_state_map);_T2= *_T1;_T3= env;_T4= _T3->v0;_T5= *_T4;_T6= (void*)_T5;_T7= Cyc_Dict_lookup(_T2,_T6);_T8= (long)_T7;_T9= (intptr_t)_T8;{int _TC=(int)_T9;_npop_handler(0);_TA= env;_TA->ret= _TC;_TB= env;_TB->exit= 1;return;}_pop_handler();}}
 # 217
-static int Cyc_Lexgen_get_state(struct Cyc_Set_Set*st){struct _handler_cons*_T0;int _T1;struct Cyc_Dict_Dict*_T2;struct Cyc_Dict_Dict _T3;struct Cyc_Set_Set*_T4;void*_T5;void*_T6;long _T7;void*_T8;struct Cyc_Dict_Absent_exn_struct*_T9;char*_TA;char*_TB;struct Cyc_Dict_Dict*_TC;struct Cyc_Dict_Dict*_TD;struct Cyc_Dict_Dict _TE;struct Cyc_Set_Set*_TF;void*_T10;int _T11;long _T12;void*_T13;struct Cyc_List_List*_T14;struct _tuple8*_T15;int _T16;int _T17;struct _handler_cons _T18;_T0= & _T18;_push_handler(_T0);{int _T19=0;_T1= setjmp(_T18.handler);if(!_T1)goto _TL29;_T19= 1;goto _TL2A;_TL29: _TL2A: if(_T19)goto _TL2B;else{goto _TL2D;}_TL2D: _T2= 
-_check_null(Cyc_Lexgen_state_map);_T3= *_T2;_T4= st;_T5= (void*)_T4;_T6= Cyc_Dict_lookup(_T3,_T5);_T7= (long)_T6;{int _T1A=(int)_T7;_npop_handler(0);return _T1A;}_pop_handler();goto _TL2C;_TL2B: _T8= Cyc_Core_get_exn_thrown();{void*_T1A=(void*)_T8;void*_T1B;_T9= (struct Cyc_Dict_Absent_exn_struct*)_T1A;_TA= _T9->tag;_TB= Cyc_Dict_Absent;if(_TA!=_TB)goto _TL2E;_TC= 
+static int Cyc_Lexgen_get_state(struct Cyc_Set_Set*st){void(*_T0)(void*env_void);struct _try_env48*_T1;int _T2;void*_T3;char**_T4;char*_T5;char*_T6;struct Cyc_Dict_Dict*_T7;struct Cyc_Dict_Dict*_T8;struct Cyc_Dict_Dict _T9;struct Cyc_Set_Set*_TA;void*_TB;int _TC;intptr_t _TD;long _TE;void*_TF;struct Cyc_List_List*_T10;struct _tuple8*_T11;int _T12;int _T13;int _T14;int _T15;struct _try_env48 _T16;_T16.exit= 0;_T16.v0= & st;_T0= _try_body48;_T1= & _T16;_T2= _cyc_try(_T0,_T1);if(!_T2)goto _TL29;_T3= Cyc_Core_get_exn_thrown();{void*_T17=(void*)_T3;void*_T18;_T4= (char**)_T17;_T5= *_T4;_T6= Cyc_Dict_Absent;if(_T5!=_T6)goto _TL2B;_T7= 
 # 221
-_check_null(Cyc_Lexgen_state_map);_TD= _check_null(Cyc_Lexgen_state_map);_TE= *_TD;_TF= st;_T10= (void*)_TF;_T11= Cyc_Lexgen_next_state_num;_T12= (long)_T11;_T13= (void*)_T12;({__typeof__(Cyc_Dict_insert(_TE,_T10,_T13))_T1C=Cyc_Dict_insert(_TE,_T10,_T13);*_TC= _T1C;});{struct Cyc_List_List*_T1C=_cycalloc(sizeof(struct Cyc_List_List));{struct _tuple8*_T1D=_cycalloc(sizeof(struct _tuple8));
-_T1D->f0= st;_T1D->f1= Cyc_Lexgen_next_state_num;_T15= (struct _tuple8*)_T1D;}_T1C->hd= _T15;_T1C->tl= Cyc_Lexgen_todo;_T14= (struct Cyc_List_List*)_T1C;}Cyc_Lexgen_todo= _T14;_T16= Cyc_Lexgen_next_state_num;
-Cyc_Lexgen_next_state_num= _T16 + 1;_T17= _T16;return _T17;_TL2E: _T1B= _T1A;{void*exn=_T1B;_rethrow(exn);};}_TL2C:;}}
+_check_null(Cyc_Lexgen_state_map);_T8= _check_null(Cyc_Lexgen_state_map);_T9= *_T8;_TA= st;_TB= (void*)_TA;_TC= Cyc_Lexgen_next_state_num;_TD= (intptr_t)_TC;_TE= (long)_TD;_TF= (void*)_TE;({__typeof__(Cyc_Dict_insert(_T9,_TB,_TF))_T19=Cyc_Dict_insert(_T9,_TB,_TF);*_T7= _T19;});{struct Cyc_List_List*_T19=_cycalloc(sizeof(struct Cyc_List_List));{struct _tuple8*_T1A=_cycalloc(sizeof(struct _tuple8));
+_T1A->f0= st;_T1A->f1= Cyc_Lexgen_next_state_num;_T11= (struct _tuple8*)_T1A;}_T19->hd= _T11;_T19->tl= Cyc_Lexgen_todo;_T10= (struct Cyc_List_List*)_T19;}Cyc_Lexgen_todo= _T10;_T12= Cyc_Lexgen_next_state_num;
+Cyc_Lexgen_next_state_num= _T12 + 1;_T13= _T12;return _T13;_TL2B: _T18= _T17;{void*exn=_T18;_rethrow(exn);};}goto _TL2A;_TL29: _T14= _T16.exit;if(_T14!=1)goto _TL2D;_T15= _T16.ret;return _T15;_TL2D: _TL2A:;}
 # 227
-static void*Cyc_Lexgen_goto_state(struct Cyc_Set_Set*st){long _T0;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_T1;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_T2;void*_T3;struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct*_T4;void*_T5;_T0= 
-Cyc_Set_is_empty(st);if(!_T0)goto _TL30;_T1= & Cyc_Lexgen_Backtrack_val;_T2= (struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*)_T1;_T3= (void*)_T2;
+static void*Cyc_Lexgen_goto_state(struct Cyc_Set_Set*st){intptr_t _T0;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_T1;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_T2;void*_T3;struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct*_T4;void*_T5;_T0= 
+Cyc_Set_is_empty(st);if(!_T0)goto _TL2F;_T1= & Cyc_Lexgen_Backtrack_val;_T2= (struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*)_T1;_T3= (void*)_T2;
 return _T3;
 # 231
-_TL30:{struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct*_T6=_cycalloc(sizeof(struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct));_T6->tag= 1;({__typeof__(Cyc_Lexgen_get_state(st))_T7=Cyc_Lexgen_get_state(st);_T6->f1= _T7;});_T4= (struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct*)_T6;}_T5= (void*)_T4;return _T5;}
+_TL2F:{struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct*_T6=_cycalloc(sizeof(struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct));_T6->tag= 1;({__typeof__(Cyc_Lexgen_get_state(st))_T7=Cyc_Lexgen_get_state(st);_T6->f1= _T7;});_T4= (struct Cyc_Lexgen_Goto_Lexgen_Automata_move_struct*)_T6;}_T5= (void*)_T4;return _T5;}
 # 234
-static struct _fat_ptr Cyc_Lexgen_transition_from(struct _fat_ptr chars,struct _fat_ptr follow,struct Cyc_List_List*pos_set){struct Cyc_Set_Set**_T0;struct Cyc_Set_Set**_T1;unsigned _T2;unsigned _T3;const struct _CycFn*_T4;void**_T5;void**_T6;unsigned _T7;unsigned _T8;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_T9;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_TA;struct Cyc_List_List*_TB;void*_TC;struct _fat_ptr _TD;int _TE;unsigned char*_TF;struct Cyc_List_List**_T10;struct Cyc_List_List*_T11;void*_T12;struct _fat_ptr _T13;unsigned char*_T14;struct Cyc_Set_Set**_T15;int _T16;struct _fat_ptr _T17;int _T18;unsigned char*_T19;struct Cyc_Set_Set**_T1A;struct Cyc_Set_Set*_T1B;struct _fat_ptr _T1C;int _T1D;unsigned char*_T1E;struct Cyc_Set_Set**_T1F;struct Cyc_Set_Set*_T20;struct Cyc_List_List*_T21;struct Cyc_List_List*_T22;struct _fat_ptr _T23;unsigned char*_T24;void**_T25;int _T26;struct _fat_ptr _T27;unsigned char*_T28;struct Cyc_Set_Set**_T29;int _T2A;struct Cyc_Set_Set*_T2B;struct _fat_ptr _T2C;{unsigned _T2D=257U;_T2= _check_times(_T2D,sizeof(struct Cyc_Set_Set*));{struct Cyc_Set_Set**_T2E=_cycalloc(_T2);{unsigned _T2F=_T2D;unsigned i;i= 0;_TL35: if(i < _T2F)goto _TL33;else{goto _TL34;}_TL33: _T3= i;_T4= & Cyc_Lexgen_transition_cmp__fn;
+static struct _fat_ptr Cyc_Lexgen_transition_from(struct _fat_ptr chars,struct _fat_ptr follow,struct Cyc_List_List*pos_set){struct Cyc_Set_Set**_T0;struct Cyc_Set_Set**_T1;unsigned _T2;unsigned _T3;const struct _CycFn*_T4;void**_T5;void**_T6;unsigned _T7;unsigned _T8;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_T9;struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*_TA;struct Cyc_List_List*_TB;void*_TC;intptr_t _TD;struct _fat_ptr _TE;int _TF;unsigned char*_T10;struct Cyc_List_List**_T11;struct Cyc_List_List*_T12;void*_T13;intptr_t _T14;struct _fat_ptr _T15;unsigned char*_T16;struct Cyc_Set_Set**_T17;int _T18;struct _fat_ptr _T19;int _T1A;unsigned char*_T1B;struct Cyc_Set_Set**_T1C;struct Cyc_Set_Set*_T1D;struct _fat_ptr _T1E;int _T1F;unsigned char*_T20;struct Cyc_Set_Set**_T21;struct Cyc_Set_Set*_T22;struct Cyc_List_List*_T23;struct Cyc_List_List*_T24;struct _fat_ptr _T25;unsigned char*_T26;void**_T27;int _T28;struct _fat_ptr _T29;unsigned char*_T2A;struct Cyc_Set_Set**_T2B;int _T2C;struct Cyc_Set_Set*_T2D;struct _fat_ptr _T2E;{unsigned _T2F=257U;_T2= _check_times(_T2F,sizeof(struct Cyc_Set_Set*));{struct Cyc_Set_Set**_T30=_cycalloc(_T2);{unsigned _T31=_T2F;unsigned i;i= 0;_TL34: if(i < _T31)goto _TL32;else{goto _TL33;}_TL32: _T3= i;_T4= & Cyc_Lexgen_transition_cmp__fn;
 # 237
-({__typeof__(Cyc_Set_empty(_T4))_T30=Cyc_Set_empty(_T4);_T2E[_T3]= _T30;});i= i + 1;goto _TL35;_TL34:;}_T1= (struct Cyc_Set_Set**)_T2E;}_T0= _T1;}{struct _fat_ptr tr=_tag_fat(_T0,sizeof(struct Cyc_Set_Set*),257U);{unsigned _T2D=257U;_T7= _check_times(_T2D,sizeof(void*));{void**_T2E=_cycalloc(_T7);{unsigned _T2F=_T2D;unsigned i;i= 0;_TL39: if(i < _T2F)goto _TL37;else{goto _TL38;}_TL37: _T8= i;_T9= & Cyc_Lexgen_Backtrack_val;_TA= (struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*)_T9;
-_T2E[_T8]= (void*)_TA;i= i + 1;goto _TL39;_TL38:;}_T6= (void**)_T2E;}_T5= _T6;}{struct _fat_ptr shift=_tag_fat(_T5,sizeof(void*),257U);
-_TL3D: if(pos_set!=0)goto _TL3B;else{goto _TL3C;}
-_TL3B: _TB= pos_set;_TC= _TB->hd;{int pos=(int)_TC;_TD= chars;_TE= pos;_TF= _check_fat_subscript(_TD,sizeof(struct Cyc_List_List*),_TE);_T10= (struct Cyc_List_List**)_TF;{
-struct Cyc_List_List*cs_pos=*_T10;_TL41: if(cs_pos!=0)goto _TL3F;else{goto _TL40;}
-_TL3F: _T11= cs_pos;_T12= _T11->hd;{int c=(int)_T12;_T13= tr;_T14= _T13.curr;_T15= (struct Cyc_Set_Set**)_T14;_T16= c;_T17= tr;_T18= c;_T19= _check_fat_subscript(_T17,sizeof(struct Cyc_Set_Set*),_T18);_T1A= (struct Cyc_Set_Set**)_T19;_T1B= *_T1A;_T1C= follow;_T1D= pos;_T1E= _check_fat_subscript(_T1C,sizeof(struct Cyc_Set_Set*),_T1D);_T1F= (struct Cyc_Set_Set**)_T1E;_T20= *_T1F;
-({__typeof__(Cyc_Set_union_two(_T1B,_T20))_T2D=Cyc_Set_union_two(_T1B,_T20);_T15[_T16]= _T2D;});}_T21= cs_pos;
+({__typeof__(Cyc_Set_empty(_T4))_T32=Cyc_Set_empty(_T4);_T30[_T3]= _T32;});i= i + 1;goto _TL34;_TL33:;}_T1= (struct Cyc_Set_Set**)_T30;}_T0= _T1;}{struct _fat_ptr tr=_tag_fat(_T0,sizeof(struct Cyc_Set_Set*),257U);{unsigned _T2F=257U;_T7= _check_times(_T2F,sizeof(void*));{void**_T30=_cycalloc(_T7);{unsigned _T31=_T2F;unsigned i;i= 0;_TL38: if(i < _T31)goto _TL36;else{goto _TL37;}_TL36: _T8= i;_T9= & Cyc_Lexgen_Backtrack_val;_TA= (struct Cyc_Lexgen_Backtrack_Lexgen_Automata_move_struct*)_T9;
+_T30[_T8]= (void*)_TA;i= i + 1;goto _TL38;_TL37:;}_T6= (void**)_T30;}_T5= _T6;}{struct _fat_ptr shift=_tag_fat(_T5,sizeof(void*),257U);
+_TL3C: if(pos_set!=0)goto _TL3A;else{goto _TL3B;}
+_TL3A: _TB= pos_set;_TC= _TB->hd;_TD= (intptr_t)_TC;{int pos=(int)_TD;_TE= chars;_TF= pos;_T10= _check_fat_subscript(_TE,sizeof(struct Cyc_List_List*),_TF);_T11= (struct Cyc_List_List**)_T10;{
+struct Cyc_List_List*cs_pos=*_T11;_TL40: if(cs_pos!=0)goto _TL3E;else{goto _TL3F;}
+_TL3E: _T12= cs_pos;_T13= _T12->hd;_T14= (intptr_t)_T13;{int c=(int)_T14;_T15= tr;_T16= _T15.curr;_T17= (struct Cyc_Set_Set**)_T16;_T18= c;_T19= tr;_T1A= c;_T1B= _check_fat_subscript(_T19,sizeof(struct Cyc_Set_Set*),_T1A);_T1C= (struct Cyc_Set_Set**)_T1B;_T1D= *_T1C;_T1E= follow;_T1F= pos;_T20= _check_fat_subscript(_T1E,sizeof(struct Cyc_Set_Set*),_T1F);_T21= (struct Cyc_Set_Set**)_T20;_T22= *_T21;
+({__typeof__(Cyc_Set_union_two(_T1D,_T22))_T2F=Cyc_Set_union_two(_T1D,_T22);_T17[_T18]= _T2F;});}_T23= cs_pos;
 # 241
-cs_pos= _T21->tl;goto _TL41;_TL40:;}}_T22= pos_set;
+cs_pos= _T23->tl;goto _TL40;_TL3F:;}}_T24= pos_set;
 # 239
-pos_set= _T22->tl;goto _TL3D;_TL3C:{
+pos_set= _T24->tl;goto _TL3C;_TL3B:{
 # 246
-int i=0;_TL45: if(i <= 256)goto _TL43;else{goto _TL44;}
-_TL43: _T23= shift;_T24= _T23.curr;_T25= (void**)_T24;_T26= i;_T27= tr;_T28= _T27.curr;_T29= (struct Cyc_Set_Set**)_T28;_T2A= i;_T2B= _T29[_T2A];({__typeof__(Cyc_Lexgen_goto_state(_T2B))_T2D=Cyc_Lexgen_goto_state(_T2B);_T25[_T26]= _T2D;});
+int i=0;_TL44: if(i <= 256)goto _TL42;else{goto _TL43;}
+_TL42: _T25= shift;_T26= _T25.curr;_T27= (void**)_T26;_T28= i;_T29= tr;_T2A= _T29.curr;_T2B= (struct Cyc_Set_Set**)_T2A;_T2C= i;_T2D= _T2B[_T2C];({__typeof__(Cyc_Lexgen_goto_state(_T2D))_T2F=Cyc_Lexgen_goto_state(_T2D);_T27[_T28]= _T2F;});
 # 246
-i= i + 1;goto _TL45;_TL44:;}_T2C= shift;
+i= i + 1;goto _TL44;_TL43:;}_T2E= shift;
 # 248
-return _T2C;}}}
+return _T2E;}}}
 # 251
 static void*Cyc_Lexgen_translate_state(struct _fat_ptr chars,struct _fat_ptr follow,struct Cyc_Set_Set*state){struct _tuple7*_T0;struct Cyc_List_List*_T1;struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*_T2;void*_T3;struct Cyc_Lexgen_Shift_Lexgen_Automata_struct*_T4;int _T5;unsigned _T6;unsigned _T7;struct Cyc_Lexgen_No_remember_Lexgen_Automata_trans_struct*_T8;struct Cyc_Lexgen_No_remember_Lexgen_Automata_trans_struct*_T9;struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct*_TA;void*_TB;
 # 254
-struct _tuple7*_TC=Cyc_Lexgen_split_trans_set(state);struct Cyc_List_List*_TD;int _TE;_T0= (struct _tuple7*)_TC;_T1= _T0->f1;if(_T1!=0)goto _TL46;{struct _tuple7 _TF=*_TC;_TE= _TF.f0;}{int n=_TE;{struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*_TF=_cycalloc(sizeof(struct Cyc_Lexgen_Perform_Lexgen_Automata_struct));_TF->tag= 0;
-_TF->f1= n;_T2= (struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*)_TF;}_T3= (void*)_T2;return _T3;}_TL46:{struct _tuple7 _TF=*_TC;_TE= _TF.f0;_TD= _TF.f1;}{int n=_TE;struct Cyc_List_List*ps=_TD;{struct Cyc_Lexgen_Shift_Lexgen_Automata_struct*_TF=_cycalloc(sizeof(struct Cyc_Lexgen_Shift_Lexgen_Automata_struct));_TF->tag= 1;_T5= n;_T6= (unsigned)_T5;_T7= 1U << 29;
-if(_T6!=_T7)goto _TL48;_T8= & Cyc_Lexgen_No_remember_val;_T9= (struct Cyc_Lexgen_No_remember_Lexgen_Automata_trans_struct*)_T8;
-_TF->f1= (void*)_T9;goto _TL49;_TL48:{struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct*_T10=_cycalloc(sizeof(struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct));_T10->tag= 1;
-_T10->f1= n;_TA= (struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct*)_T10;}_TF->f1= (void*)_TA;_TL49:
+struct _tuple7*_TC=Cyc_Lexgen_split_trans_set(state);struct Cyc_List_List*_TD;int _TE;_T0= (struct _tuple7*)_TC;_T1= _T0->f1;if(_T1!=0)goto _TL45;{struct _tuple7 _TF=*_TC;_TE= _TF.f0;}{int n=_TE;{struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*_TF=_cycalloc(sizeof(struct Cyc_Lexgen_Perform_Lexgen_Automata_struct));_TF->tag= 0;
+_TF->f1= n;_T2= (struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*)_TF;}_T3= (void*)_T2;return _T3;}_TL45:{struct _tuple7 _TF=*_TC;_TE= _TF.f0;_TD= _TF.f1;}{int n=_TE;struct Cyc_List_List*ps=_TD;{struct Cyc_Lexgen_Shift_Lexgen_Automata_struct*_TF=_cycalloc(sizeof(struct Cyc_Lexgen_Shift_Lexgen_Automata_struct));_TF->tag= 1;_T5= n;_T6= (unsigned)_T5;_T7= 1U << 29;
+if(_T6!=_T7)goto _TL47;_T8= & Cyc_Lexgen_No_remember_val;_T9= (struct Cyc_Lexgen_No_remember_Lexgen_Automata_trans_struct*)_T8;
+_TF->f1= (void*)_T9;goto _TL48;_TL47:{struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct*_T10=_cycalloc(sizeof(struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct));_T10->tag= 1;
+_T10->f1= n;_TA= (struct Cyc_Lexgen_Remember_Lexgen_Automata_trans_struct*)_T10;}_TF->f1= (void*)_TA;_TL48:
 ({__typeof__(Cyc_Lexgen_transition_from(chars,follow,ps))_T10=Cyc_Lexgen_transition_from(chars,follow,ps);_TF->f2= _T10;});_T4= (struct Cyc_Lexgen_Shift_Lexgen_Automata_struct*)_TF;}_TB= (void*)_T4;
 # 256
 return _TB;};}struct _tuple9{struct Cyc_List_List*f0;struct _fat_ptr f1;};struct _tuple10{void*f0;int f1;};
@@ -235,8 +236,8 @@ struct _tuple4*_T23=Cyc_Lexgen_encode_lexdef(lexdef);struct Cyc_List_List*_T24;s
 _get_fat_size(_T0,sizeof(struct Cyc_List_List*));_T2= (int)_T1;_T3= entry_list;{struct _fat_ptr follow=Cyc_Lexgen_followpos(_T2,_T3);
 Cyc_Lexgen_reset_state_mem();{
 struct Cyc_List_List*initial_states=0;
-_TL4D: if(entry_list!=0)goto _TL4B;else{goto _TL4C;}
-_TL4B: _T4= entry_list;_T5= _T4->hd;{struct Cyc_Lexgen_Lexer_entry*le=(struct Cyc_Lexgen_Lexer_entry*)_T5;{struct Cyc_List_List*_T26=_cycalloc(sizeof(struct Cyc_List_List));{struct Cyc_Lexgen_Automata_entry*_T27=_cycalloc(sizeof(struct Cyc_Lexgen_Automata_entry));_T8= le;
+_TL4C: if(entry_list!=0)goto _TL4A;else{goto _TL4B;}
+_TL4A: _T4= entry_list;_T5= _T4->hd;{struct Cyc_Lexgen_Lexer_entry*le=(struct Cyc_Lexgen_Lexer_entry*)_T5;{struct Cyc_List_List*_T26=_cycalloc(sizeof(struct Cyc_List_List));{struct Cyc_Lexgen_Automata_entry*_T27=_cycalloc(sizeof(struct Cyc_Lexgen_Automata_entry));_T8= le;
 _T27->name= _T8->name;_T9= le;
 _T27->type= _T9->type;_TA= le;
 _T27->extra_arg= _TA->extra_arg;_TB= le;_TC= _TB->regexp;_TD= 
@@ -249,22 +250,22 @@ _T26->tl= initial_states;_T6= (struct Cyc_List_List*)_T26;}
 # 271
 initial_states= _T6;}_TF= entry_list;
 # 269
-entry_list= _TF->tl;goto _TL4D;_TL4C:
+entry_list= _TF->tl;goto _TL4C;_TL4B:
 # 278
  initial_states= Cyc_List_imp_rev(initial_states);{
 struct Cyc_List_List*states=0;
-_TL4E: if(Cyc_Lexgen_todo!=0)goto _TL4F;else{goto _TL50;}
-_TL4F: _T10= Cyc_Lexgen_todo;_T11= _T10->hd;{struct _tuple8*_T26=(struct _tuple8*)_T11;int _T27;struct Cyc_Set_Set*_T28;{struct _tuple8 _T29=*_T26;_T28= _T29.f0;_T27= _T29.f1;}{struct Cyc_Set_Set*st=_T28;int i=_T27;_T12= Cyc_Lexgen_todo;
+_TL4D: if(Cyc_Lexgen_todo!=0)goto _TL4E;else{goto _TL4F;}
+_TL4E: _T10= Cyc_Lexgen_todo;_T11= _T10->hd;{struct _tuple8*_T26=(struct _tuple8*)_T11;int _T27;struct Cyc_Set_Set*_T28;{struct _tuple8 _T29=*_T26;_T28= _T29.f0;_T27= _T29.f1;}{struct Cyc_Set_Set*st=_T28;int i=_T27;_T12= Cyc_Lexgen_todo;
 Cyc_Lexgen_todo= _T12->tl;{struct Cyc_List_List*_T29=_cycalloc(sizeof(struct Cyc_List_List));{struct _tuple10*_T2A=_cycalloc(sizeof(struct _tuple10));
-({__typeof__(Cyc_Lexgen_translate_state(chars,follow,st))_T2B=Cyc_Lexgen_translate_state(chars,follow,st);_T2A->f0= _T2B;});_T2A->f1= i;_T14= (struct _tuple10*)_T2A;}_T29->hd= _T14;_T29->tl= states;_T13= (struct Cyc_List_List*)_T29;}states= _T13;}}goto _TL4E;_TL50:
+({__typeof__(Cyc_Lexgen_translate_state(chars,follow,st))_T2B=Cyc_Lexgen_translate_state(chars,follow,st);_T2A->f0= _T2B;});_T2A->f1= i;_T14= (struct _tuple10*)_T2A;}_T29->hd= _T14;_T29->tl= states;_T13= (struct Cyc_List_List*)_T29;}states= _T13;}}goto _TL4D;_TL4F:
 # 285
- states= Cyc_List_imp_rev(states);_T16= Cyc_Lexgen_next_state_num;{unsigned _T26=(unsigned)_T16;_T18= _check_times(_T26,sizeof(void*));{void**_T27=_cycalloc(_T18);{unsigned _T28=_T26;unsigned i;i= 0;_TL54: if(i < _T28)goto _TL52;else{goto _TL53;}_TL52: _T19= i;{struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*_T29=_cycalloc(sizeof(struct Cyc_Lexgen_Perform_Lexgen_Automata_struct));_T29->tag= 0;
-_T29->f1= 0;_T1A= (struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*)_T29;}_T27[_T19]= (void*)_T1A;i= i + 1;goto _TL54;_TL53:;}_T17= (void**)_T27;}_T15= _tag_fat(_T17,sizeof(void*),_T26);}{struct _fat_ptr actions=_T15;
-_TL58: if(states!=0)goto _TL56;else{goto _TL57;}
-_TL56: _T1B= states;_T1C= _T1B->hd;{struct _tuple10*_T26=(struct _tuple10*)_T1C;int _T27;void*_T28;{struct _tuple10 _T29=*_T26;_T28= _T29.f0;_T27= _T29.f1;}{void*act=_T28;int i=_T27;_T1D= actions;_T1E= i;_T1F= _check_fat_subscript(_T1D,sizeof(void*),_T1E);_T20= (void**)_T1F;
+ states= Cyc_List_imp_rev(states);_T16= Cyc_Lexgen_next_state_num;{unsigned _T26=(unsigned)_T16;_T18= _check_times(_T26,sizeof(void*));{void**_T27=_cycalloc(_T18);{unsigned _T28=_T26;unsigned i;i= 0;_TL53: if(i < _T28)goto _TL51;else{goto _TL52;}_TL51: _T19= i;{struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*_T29=_cycalloc(sizeof(struct Cyc_Lexgen_Perform_Lexgen_Automata_struct));_T29->tag= 0;
+_T29->f1= 0;_T1A= (struct Cyc_Lexgen_Perform_Lexgen_Automata_struct*)_T29;}_T27[_T19]= (void*)_T1A;i= i + 1;goto _TL53;_TL52:;}_T17= (void**)_T27;}_T15= _tag_fat(_T17,sizeof(void*),_T26);}{struct _fat_ptr actions=_T15;
+_TL57: if(states!=0)goto _TL55;else{goto _TL56;}
+_TL55: _T1B= states;_T1C= _T1B->hd;{struct _tuple10*_T26=(struct _tuple10*)_T1C;int _T27;void*_T28;{struct _tuple10 _T29=*_T26;_T28= _T29.f0;_T27= _T29.f1;}{void*act=_T28;int i=_T27;_T1D= actions;_T1E= i;_T1F= _check_fat_subscript(_T1D,sizeof(void*),_T1E);_T20= (void**)_T1F;
 *_T20= act;}}_T21= states;
 # 287
-states= _T21->tl;goto _TL58;_TL57:
+states= _T21->tl;goto _TL57;_TL56:
 # 291
  Cyc_Lexgen_reset_state_mem();{struct _tuple9*_T26=_cycalloc(sizeof(struct _tuple9));
 _T26->f0= initial_states;_T26->f1= actions;_T22= (struct _tuple9*)_T26;}return _T22;}}}}}}

@@ -136,8 +136,8 @@ static string_t exp2string(seg_t loc, exp_t e) {
   }
 }
 
-static list_t<int> exps2ints(seg_t loc, list_t<exp_t> es) {
-  list_t<int> ints = NULL;
+static list_t<intptr_t> exps2ints(seg_t loc, list_t<exp_t> es) {
+  list_t<intptr_t> ints = NULL;
   for (; es != NULL; es = es->tl)
     ints = new List(exp2int(loc, es->hd), ints);
   return imp_rev(ints);
@@ -319,16 +319,16 @@ static bool fnTypeAttsRangeOK(seg_t loc, int i, int nargs, attribute_t att) {
   return true;
 }
 
-static void fnTypeAttsOverlap(seg_t loc, int i, $(list_t<int>, string_t) lst1,
-                              $(list_t<int>, string_t) lst2) {
+static void fnTypeAttsOverlap(seg_t loc, int i, $(list_t<intptr_t>, string_t) lst1,
+                              $(list_t<intptr_t>, string_t) lst2) {
   if (List::memq(lst2[0], i))
     Warn::err(loc, "incompatible %s() and %s() attributes on parameter %d", lst1[1], lst2[1], i);
 }
 
 void fnTypeAttsOK(seg_t loc, type_t t) {
-  $(list_t<int>, string_t) init_params          = $(NULL, "initializes");
-  $(list_t<int>, string_t) nolive_unique_params = $(NULL, "noliveunique");
-  $(list_t<int>, string_t) consume_params       = $(NULL, "consume");
+  $(list_t<intptr_t>, string_t) init_params          = $(NULL, "initializes");
+  $(list_t<intptr_t>, string_t) nolive_unique_params = $(NULL, "noliveunique");
+  $(list_t<intptr_t>, string_t) consume_params       = $(NULL, "consume");
 
   switch (compress(t)) {
     case &FnType(FnInfo{.attributes = atts, .args = args, .qual_bnd = aqb, ...}):
@@ -520,7 +520,7 @@ int attribute_cmp(attribute_t att1, attribute_t att2) {
     case $(&Section_att(s1), &Section_att(s2)):
       return strcmp(s1, s2);
     case $(&Nonnull_att(l1), &Nonnull_att(l2)):
-      return List::list_cmp(Core::intcmp, l1, l2);
+      return List::list_cmp(Core::intptrcmp, l1, l2);
     case $(&Format_att(ft1, i1, j1), &Format_att(ft2, i2, j2)):
       let ftc = Core::intcmp((unsigned)ft1, (unsigned)ft2);
       if (ftc != 0)

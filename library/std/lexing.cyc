@@ -120,7 +120,7 @@ Lexbuf<Function_lexbuf_state<FILE @`r>> from_file(FILE @`r f) {
 
 static void set_eof(Lexbuf lbuf) { lbuf->lex_eof_reached = true; }
 
-Lexbuf<long> from_string(mstring_t s) {
+Lexbuf<intptr_t> from_string(mstring_t s) {
   return new lexbuf(set_eof,
                     0,          // ignored but can't instantiate with void
                     strdup(s),  // copy to keep lexer shielded from updates

@@ -41,7 +41,7 @@ static int cmp_pair($(int,int)@`H x, $(int,int)@`H y) {
 
 static int hash_pair($(int,int)@`H x) {
   let $(s,t) = *x;
-  return (s << 16) != 0 || (t & 0xffff) != 0;
+  return (int)(((unsigned)s << 16) | ((unsigned)t & 0xffff));
 }
 
 int main(int argc, const char ?`H ? argv) {
@@ -49,7 +49,7 @@ int main(int argc, const char ?`H ? argv) {
   FILE @inf = stdin;
   int lineno = 1;
   // hash table maps state*token pairs to linenumbers
-  table_t<$(int,int)@`H,int> table = create(101,cmp_pair,hash_pair);
+  table_t<$(int,int)@`H,intptr_t> table = create(101,cmp_pair,hash_pair);
 
   argv++;
   if (*argv != NULL && strcmp(*argv,"-c") == 0) {
@@ -126,7 +126,7 @@ int main(int argc, const char ?`H ? argv) {
     let p = new $(state,token);
     let r = lookup_opt(table,p);
     if (r != NULL) {
-      error("duplicate parse states for input lines %d and %d\n",*r,lineno);
+      error("duplicate parse states for input lines %ld and %d\n",*r,lineno);
     } else {
       insert(table, p, lineno);
     }

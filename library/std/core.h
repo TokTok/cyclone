@@ -56,8 +56,19 @@ __noinference__ {
   /** [buffer_t] is a non-zero-terminated dynamically sized buffer */
   typedef char ?@aqual(`q) @nozeroterm `r mbuffer_t<`r, `q>;
 
-  typedef long bool;
-/** In Cyclone, we use [bool] as a synonym for [int].  We also define
+#ifndef _intptr_t_def_
+#define _intptr_t_def_
+  typedef __intptr_t intptr_t;
+#endif
+#ifndef _uintptr_t_def_
+#define _uintptr_t_def_
+  typedef __uintptr_t uintptr_t;
+#endif
+  /** [intptr_t] and [uintptr_t] are as wide as a pointer.  They are the
+      integers that can stand for a boxed type variable.  */
+
+  typedef intptr_t bool;
+/** In Cyclone, we use [bool] as a synonym for [intptr_t].  We also define
     macros [true] and [false], which are 1 and 0, respectively.  */
 #define false ((bool)0)
 #define true ((bool)1)
@@ -116,6 +127,8 @@ __noinference__ {
         returns a number less than, equal to, or greater than 0
         according to whether [i1] is less than, equal to, or greater
         than [i2].  */
+    int intptrcmp(intptr_t, intptr_t);
+    /** [intptrcmp] is [intcmp] on [intptr_t].  */
     int charcmp(char, char);
     /** [charcmp] is a comparison function on [char]. */
     int ptrcmp(`a::A\T @ `r, `a @ `r);

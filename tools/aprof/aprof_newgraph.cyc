@@ -246,16 +246,16 @@ char ?print_bytes(double f) {
 /////////////////////////////// EVENT PROCESSING
 
 /* Table for remembering how much was allocated at an address */
-static struct Hashtable::Table<unsigned int, $(const char ?, unsigned int) @> *
+static struct Hashtable::Table<uintptr_t, $(const char ?, unsigned int) @> *
 allocation_at_address_table = NULL;
 /* Table for remembering how much was allocated into a region */
-static struct Hashtable::Table<const char ?@, unsigned int> *allocation_in_region_table = NULL;
+static struct Hashtable::Table<const char ?@, uintptr_t> *allocation_in_region_table = NULL;
 /* Array of events -- (region name, delta_y) pairs */
 struct Xarray::Xarray<$(const char ?, int) @> *events = NULL;
 
-static int uint_cmp(unsigned int i, unsigned int j) { return (i < j) ? (-1) : ((i > j) ? 1 : 0); }
+static int uint_cmp(uintptr_t i, uintptr_t j) { return (i < j) ? (-1) : ((i > j) ? 1 : 0); }
 
-static int uint_hash(unsigned int i) { return (int)i; }
+static int uint_hash(uintptr_t i) { return (int)i; }
 
 static void init_globals() {
   allocation_at_address_table = Hashtable::create(101, uint_cmp, uint_hash);

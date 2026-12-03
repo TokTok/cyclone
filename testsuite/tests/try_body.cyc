@@ -1,0 +1,146 @@
+#include "cyclone/library/std/core.h"
+#include "cyclone/testsuite/cyctest.h"
+
+// Regression tests for try bodies, which run in a function of their own: the
+// locals they change, also through pointers, and the jumps out of them.
+
+CT_SUITE_BEGIN(TryBody)
+
+void begin() { }
+void end() { }
+
+static void set(int @p) { *p = 1; }
+static void fail() { throw new Core::Failure("fail"); }
+
+void test_locals() {
+  int x  = 0;
+  int y  = 0;
+  int a[2] = {0, 0};
+  try {
+    x = 1;
+    set(&y);
+    a[1] = 1;
+    fail();
+  } catch {
+    default:
+      break;
+  }
+  CT_ASSERT(x == 1 && y == 1 && a[0] == 0 && a[1] == 1);
+}
+
+struct Pair {
+  int x;
+  int y;
+};
+
+void test_pattern() {
+  struct Pair s = {0, 0};
+  switch (&s) {
+    case &Pair{*x, _}:
+      try {
+        set(x);
+        fail();
+      } catch {
+        default:
+          break;
+      }
+      break;
+  }
+  CT_ASSERT(s.x == 1 && s.y == 0);
+}
+
+static int ret(int n) {
+  try {
+    if (n > 0)
+      return n + 1;
+  } catch {
+    default:
+      return -1;
+  }
+  return 0;
+}
+
+static int nested(int n) {
+  try {
+    try {
+      if (n == 1)
+        return 10;
+      if (n == 2)
+        fail();
+    } catch {
+      default:
+        return 20;
+    }
+    if (n == 3)
+      fail();
+  } catch {
+    default:
+      return 30;
+  }
+  return 40;
+}
+
+void test_return() {
+  CT_ASSERT(ret(1) == 2);
+  CT_ASSERT(ret(0) == 0);
+  CT_ASSERT(nested(1) == 10);
+  CT_ASSERT(nested(2) == 20);
+  CT_ASSERT(nested(3) == 30);
+  CT_ASSERT(nested(4) == 40);
+}
+
+void test_loops() {
+  int sum = 0;
+  for (int i = 0; i < 10; i++) {
+    try {
+      if (i == 2)
+        continue;
+      if (i == 5)
+        break;
+      sum += i;
+    } catch {
+      default:
+        break;
+    }
+  }
+  CT_ASSERT(sum == 0 + 1 + 3 + 4);
+  try {
+    goto out;
+  } catch {
+    default:
+      break;
+  }
+  sum = -1;
+out:
+  CT_ASSERT(sum == 8);
+}
+
+void test_rethrow() {
+  int caught = 0;
+  try {
+    try {
+      fail();
+    } catch {
+      case &Core::Failure(_):
+        caught = 1;
+        throw new Core::Failure("again");
+    }
+  } catch {
+    case &Core::Failure(_):
+      caught++;
+      break;
+  }
+  CT_ASSERT(caught == 2);
+}
+
+CT_SUITE_INIT
+CT_ADD_TEST(test_locals)
+CT_ADD_TEST(test_pattern)
+CT_ADD_TEST(test_return)
+CT_ADD_TEST(test_loops)
+CT_ADD_TEST(test_rethrow)
+CT_SUITE_END
+
+CT_MAIN_BEGIN(print_level)
+CT_SUITE_REGISTER(TryBody);
+CT_MAIN_END(print_level)

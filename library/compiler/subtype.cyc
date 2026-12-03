@@ -224,7 +224,7 @@ static bool alias_qual_subtype(aqualtype_t aq_sub, aqualtype_t aq_sup, int mode)
 static bool isomorphic(type_t t1, type_t t2) {
   switch ($(compress(t1), compress(t2))) {
     case $(&AppType(&IntCon(_, b1), _), &AppType(&IntCon(_, b2), _)):
-      return b1 == b2 || (b1 == Int_sz && b2 == Long_sz) || (b1 == Long_sz && b2 == Int_sz);
+      return b1 == b2;
     default:
       return false;
   }
@@ -659,6 +659,7 @@ static $(coercion_t, list_t<constraint_t>, bool) constraint_subtype(
       break;
     case $(_, &AppType(&IntCon(_, Int_sz), _)):
     case $(_, &AppType(&IntCon(_, Long_sz), _)):
+    case $(_, &AppType(&IntCon(_, IntPtr_sz), _)):
       if (type_kind(t1)->kind == BoxKind)
         return $(Other_coercion, NULL, false);
       if (is_pointer_type(t1)) {
@@ -823,6 +824,7 @@ static $(coercion_t, list_t<constraint_t>, bool) constraint_subtype(
           break;
       }
       fallthru;
+    case $(&AppType(&TagCon, _), _):
     case $(&AppType(&IntCon(_, _), _), _):
     case $(&AppType(&FloatCon(_), _), _):
       return Tcutil::is_strict_arithmetic_type(t2) ? $(No_coercion, NULL, true) : CSUB_FAIL;

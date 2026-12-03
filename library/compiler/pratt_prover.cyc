@@ -684,7 +684,7 @@ static int num_of_nodes(graph_t @g) {
 // shortest path from S to all the nodes in the graph,
 // If there is a negative cycle in the graph, it should be reachable
 // from S and bellman-ford algorithm will be able to detect it
-static void bellman_ford(int dummy, graph_t @g) {
+static void bellman_ford(intptr_t dummy, graph_t @g) {
 #ifdef PROVER_DEBUG
   fprintf(stderr, "bellman-ford algorithm\n");
 #endif
@@ -1608,7 +1608,7 @@ LOOP:
 
 // Try to reduce as many terms as possible using the graph to
 // establish [in]equalities.
-static void reduce_terms(int dummy, graph_t @g) {
+static void reduce_terms(intptr_t dummy, graph_t @g) {
   for (let rs = g->rows; rs != NULL; rs = rs->next) {
     let t = rs->rep;
     switch (t) {
@@ -1736,7 +1736,7 @@ static $(bool, term_t, int) break_term(graph_t @g, term_t t, bool is_signed) {
   return $(false, t, 0u);
 }
 
-static void break_term_in_graph(int dummy, graph_t @g) {
+static void break_term_in_graph(intptr_t dummy, graph_t @g) {
   for (let rs = g->rows; rs != NULL; rs = rs->next) {
     if (!rs->broken_as_signed) {
       let $(ok, t1, c1) = break_term(g, rs->rep, true);
@@ -1814,7 +1814,7 @@ static int range_of_term(graph_t @g, node_t @`H t) {
 // and that        tgt u> INT_MAX or tgt s< 0
 // then u[src] - u[tgt] <= c if and only if
 //      s[src] - s[tgt] <= c
-static void associate_ud_sd_in_graph(int dummy, graph_t @g) {
+static void associate_ud_sd_in_graph(intptr_t dummy, graph_t @g) {
   int range_of_src, range_of_tgt;
   for (let rs = g->rows; rs != NULL; rs = rs->next) {
     range_of_src = range_of_term(g, rs);
@@ -2053,7 +2053,7 @@ static graph_t *add_type_assns(graph_t *`H gs) {
 }
 
 // if c < numelts(x) then 0 < numelts(x+k) for all k < c.
-static void add_numelts_info(int dummy, graph_t @`H g) {
+static void add_numelts_info(intptr_t dummy, graph_t @`H g) {
   let zeronode = term2node(g, zero());
   // look for terms of the form numelts(x+k)
   for (let n = g->rows; n != NULL; n = n->next) {

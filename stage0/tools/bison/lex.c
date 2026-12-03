@@ -237,7 +237,7 @@ void Cyc_unlex(int token){
 Cyc_unlexed= token;
 Cyc_unlexed_symval= Cyc_symval;}
 # 303
-int Cyc_lex (void){int _T0;unsigned char*_T1;char*_T2;int _T3;unsigned _T4;unsigned char*_T5;char*_T6;struct _fat_ptr _T7;unsigned char*_T8;char*_T9;unsigned _TA;unsigned char*_TB;char*_TC;int _TD;int _TE;struct _fat_ptr _TF;struct _fat_ptr _T10;int _T11;struct _fat_ptr _T12;unsigned char*_T13;char*_T14;struct _fat_ptr _T15;int _T16;struct _fat_ptr _T17;unsigned char*_T18;char*_T19;struct _fat_ptr*_T1A;unsigned char*_T1B;char*_T1C;int _T1D;unsigned _T1E;unsigned char*_T1F;char*_T20;struct Cyc___cycFILE*_T21;unsigned char*_T22;char*_T23;unsigned _T24;unsigned char*_T25;char*_T26;int _T27;struct Cyc___cycFILE*_T28;int _T29;struct _fat_ptr _T2A;unsigned char*_T2B;char*_T2C;struct _fat_ptr _T2D;int _T2E;struct _fat_ptr _T2F;unsigned char*_T30;char*_T31;struct _fat_ptr*_T32;unsigned char*_T33;char*_T34;int _T35;unsigned _T36;unsigned char*_T37;char*_T38;int _T39;int _T3A;int _T3B;struct Cyc___cycFILE*_T3C;unsigned char*_T3D;char*_T3E;unsigned _T3F;unsigned char*_T40;char*_T41;int _T42;struct Cyc___cycFILE*_T43;struct _fat_ptr*_T44;unsigned char*_T45;char*_T46;unsigned _T47;unsigned char*_T48;char*_T49;struct _fat_ptr*_T4A;struct _fat_ptr*_T4B;int*_T4C;char*_T4D;char*_T4E;unsigned _T4F;unsigned _T50;struct _fat_ptr _T51;struct _fat_ptr*_T52;struct _fat_ptr*_T53;int*_T54;int _T55;struct _fat_ptr*_T56;unsigned char*_T57;char*_T58;unsigned _T59;unsigned char*_T5A;char*_T5B;unsigned char*_T5C;char*_T5D;unsigned _T5E;unsigned char*_T5F;char*_T60;struct Cyc_bucket*_T61;struct Cyc_bucket*_T62;short _T63;int _T64;struct Cyc_bucket*_T65;int _T66;struct _fat_ptr*_T67;unsigned char*_T68;char*_T69;unsigned _T6A;unsigned char*_T6B;char*_T6C;struct _fat_ptr*_T6D;struct _fat_ptr*_T6E;int*_T6F;int _T70;struct _fat_ptr _T71;unsigned char*_T72;char*_T73;struct _fat_ptr _T74;int _T75;struct _fat_ptr _T76;unsigned char*_T77;char*_T78;unsigned char*_T79;char*_T7A;unsigned _T7B;unsigned char*_T7C;char*_T7D;struct Cyc_bucket*_T7E;struct Cyc___cycFILE*_T7F;struct _fat_ptr _T80;struct _fat_ptr _T81;int _T82;struct Cyc___cycFILE*_T83;struct Cyc___cycFILE*_T84;int _T85;int _T86;struct _fat_ptr _T87;struct _fat_ptr _T88;int _T89;struct Cyc___cycFILE*_T8A;struct _fat_ptr _T8B;struct _fat_ptr _T8C;unsigned char*_T8D;char*_T8E;struct _fat_ptr _T8F;int _T90;struct _fat_ptr _T91;unsigned char*_T92;char*_T93;struct _fat_ptr*_T94;unsigned char*_T95;char*_T96;int _T97;unsigned _T98;unsigned char*_T99;char*_T9A;struct Cyc___cycFILE*_T9B;unsigned char*_T9C;char*_T9D;unsigned _T9E;unsigned char*_T9F;char*_TA0;int _TA1;
+int Cyc_lex (void){int _T0;unsigned char*_T1;char*_T2;int _T3;unsigned _T4;unsigned char*_T5;char*_T6;struct _fat_ptr _T7;unsigned char*_T8;char*_T9;unsigned _TA;unsigned char*_TB;char*_TC;int _TD;int _TE;struct _fat_ptr _TF;struct _fat_ptr _T10;int _T11;struct _fat_ptr _T12;unsigned char*_T13;char*_T14;struct _fat_ptr _T15;int _T16;struct _fat_ptr _T17;unsigned char*_T18;char*_T19;struct _fat_ptr*_T1A;unsigned char*_T1B;char*_T1C;int _T1D;unsigned _T1E;unsigned char*_T1F;char*_T20;struct Cyc___cycFILE*_T21;unsigned char*_T22;char*_T23;unsigned _T24;unsigned char*_T25;char*_T26;int _T27;struct Cyc___cycFILE*_T28;int _T29;struct _fat_ptr _T2A;unsigned char*_T2B;char*_T2C;struct _fat_ptr _T2D;int _T2E;struct _fat_ptr _T2F;unsigned char*_T30;char*_T31;struct _fat_ptr*_T32;unsigned char*_T33;char*_T34;int _T35;unsigned _T36;unsigned char*_T37;char*_T38;int _T39;int _T3A;int _T3B;struct Cyc___cycFILE*_T3C;unsigned char*_T3D;char*_T3E;unsigned _T3F;unsigned char*_T40;char*_T41;int _T42;struct Cyc___cycFILE*_T43;struct _fat_ptr*_T44;unsigned char*_T45;char*_T46;unsigned _T47;unsigned char*_T48;char*_T49;struct _fat_ptr*_T4A;struct _fat_ptr*_T4B;int*_T4C;char*_T4D;char*_T4E;unsigned _T4F;unsigned _T50;struct _fat_ptr _T51;struct _fat_ptr*_T52;struct _fat_ptr*_T53;int*_T54;int _T55;struct _fat_ptr*_T56;unsigned char*_T57;char*_T58;unsigned _T59;unsigned char*_T5A;char*_T5B;unsigned char*_T5C;char*_T5D;unsigned _T5E;unsigned char*_T5F;char*_T60;struct Cyc_bucket*_T61;struct Cyc_bucket*_T62;short _T63;struct Cyc_bucket*_T64;int _T65;struct _fat_ptr*_T66;unsigned char*_T67;char*_T68;unsigned _T69;unsigned char*_T6A;char*_T6B;struct _fat_ptr*_T6C;struct _fat_ptr*_T6D;int*_T6E;int _T6F;struct _fat_ptr _T70;unsigned char*_T71;char*_T72;struct _fat_ptr _T73;int _T74;struct _fat_ptr _T75;unsigned char*_T76;char*_T77;unsigned char*_T78;char*_T79;unsigned _T7A;unsigned char*_T7B;char*_T7C;struct Cyc_bucket*_T7D;struct Cyc___cycFILE*_T7E;struct _fat_ptr _T7F;struct _fat_ptr _T80;int _T81;struct Cyc___cycFILE*_T82;struct Cyc___cycFILE*_T83;int _T84;int _T85;struct _fat_ptr _T86;struct _fat_ptr _T87;int _T88;struct Cyc___cycFILE*_T89;struct _fat_ptr _T8A;struct _fat_ptr _T8B;unsigned char*_T8C;char*_T8D;struct _fat_ptr _T8E;int _T8F;struct _fat_ptr _T90;unsigned char*_T91;char*_T92;struct _fat_ptr*_T93;unsigned char*_T94;char*_T95;int _T96;unsigned _T97;unsigned char*_T98;char*_T99;struct Cyc___cycFILE*_T9A;unsigned char*_T9B;char*_T9C;unsigned _T9D;unsigned char*_T9E;char*_T9F;int _TA0;
 # 306
 register int c;
 struct _fat_ptr p;
@@ -249,7 +249,7 @@ c= Cyc_unlexed;
 Cyc_unlexed= - 1;_T0= c;
 return _T0;_TL9D:
 # 317
- c= Cyc_skip_white_space();{struct _fat_ptr _TA2=Cyc_token_buffer;_T1= _check_fat_subscript(_TA2,sizeof(char),0U);_T2= (char*)_T1;{char _TA3=*_T2;_T3= c;{char _TA4=(char)_T3;_T4= _get_fat_size(_TA2,sizeof(char));if(_T4!=1U)goto _TL9F;if(_TA3!=0)goto _TL9F;if(_TA4==0)goto _TL9F;_throw_arraybounds();goto _TLA0;_TL9F: _TLA0: _T5= _TA2.curr;_T6= (char*)_T5;*_T6= _TA4;}}}_T7= Cyc_token_buffer;{struct _fat_ptr _TA2=_fat_ptr_plus(_T7,sizeof(char),1);_T8= _check_fat_subscript(_TA2,sizeof(char),0U);_T9= (char*)_T8;{char _TA3=*_T9;char _TA4='\000';_TA= _get_fat_size(_TA2,sizeof(char));if(_TA!=1U)goto _TLA1;if(_TA3!=0)goto _TLA1;if(_TA4==0)goto _TLA1;_throw_arraybounds();goto _TLA2;_TLA1: _TLA2: _TB= _TA2.curr;_TC= (char*)_TB;*_TC= _TA4;}}_TD= c;_TE= (int)_TD;switch(_TE){case -1: _TF= Cyc_token_buffer;_T10= 
+ c= Cyc_skip_white_space();{struct _fat_ptr _TA1=Cyc_token_buffer;_T1= _check_fat_subscript(_TA1,sizeof(char),0U);_T2= (char*)_T1;{char _TA2=*_T2;_T3= c;{char _TA3=(char)_T3;_T4= _get_fat_size(_TA1,sizeof(char));if(_T4!=1U)goto _TL9F;if(_TA2!=0)goto _TL9F;if(_TA3==0)goto _TL9F;_throw_arraybounds();goto _TLA0;_TL9F: _TLA0: _T5= _TA1.curr;_T6= (char*)_T5;*_T6= _TA3;}}}_T7= Cyc_token_buffer;{struct _fat_ptr _TA1=_fat_ptr_plus(_T7,sizeof(char),1);_T8= _check_fat_subscript(_TA1,sizeof(char),0U);_T9= (char*)_T8;{char _TA2=*_T9;char _TA3='\000';_TA= _get_fat_size(_TA1,sizeof(char));if(_TA!=1U)goto _TLA1;if(_TA2!=0)goto _TLA1;if(_TA3==0)goto _TLA1;_throw_arraybounds();goto _TLA2;_TLA1: _TLA2: _TB= _TA1.curr;_TC= (char*)_TB;*_TC= _TA3;}}_TD= c;_TE= (int)_TD;switch(_TE){case -1: _TF= Cyc_token_buffer;_T10= 
 # 324
 _tag_fat("EOF",sizeof(char),4U);Cyc_strcpy(_TF,_T10);
 return 0;case 65: goto _LL6;case 66: _LL6: goto _LL8;case 67: _LL8: goto _LLA;case 68: _LLA: goto _LLC;case 69: _LLC: goto _LLE;case 70: _LLE: goto _LL10;case 71: _LL10: goto _LL12;case 72: _LL12: goto _LL14;case 73: _LL14: goto _LL16;case 74: _LL16: goto _LL18;case 75: _LL18: goto _LL1A;case 76: _LL1A: goto _LL1C;case 77: _LL1C: goto _LL1E;case 78: _LL1E: goto _LL20;case 79: _LL20: goto _LL22;case 80: _LL22: goto _LL24;case 81: _LL24: goto _LL26;case 82: _LL26: goto _LL28;case 83: _LL28: goto _LL2A;case 84: _LL2A: goto _LL2C;case 85: _LL2C: goto _LL2E;case 86: _LL2E: goto _LL30;case 87: _LL30: goto _LL32;case 88: _LL32: goto _LL34;case 89: _LL34: goto _LL36;case 90: _LL36: goto _LL38;case 97: _LL38: goto _LL3A;case 98: _LL3A: goto _LL3C;case 99: _LL3C: goto _LL3E;case 100: _LL3E: goto _LL40;case 101: _LL40: goto _LL42;case 102: _LL42: goto _LL44;case 103: _LL44: goto _LL46;case 104: _LL46: goto _LL48;case 105: _LL48: goto _LL4A;case 106: _LL4A: goto _LL4C;case 107: _LL4C: goto _LL4E;case 108: _LL4E: goto _LL50;case 109: _LL50: goto _LL52;case 110: _LL52: goto _LL54;case 111: _LL54: goto _LL56;case 112: _LL56: goto _LL58;case 113: _LL58: goto _LL5A;case 114: _LL5A: goto _LL5C;case 115: _LL5C: goto _LL5E;case 116: _LL5E: goto _LL60;case 117: _LL60: goto _LL62;case 118: _LL62: goto _LL64;case 119: _LL64: goto _LL66;case 120: _LL66: goto _LL68;case 121: _LL68: goto _LL6A;case 122: _LL6A: goto _LL6C;case 46: _LL6C: goto _LL6E;case 95: _LL6E:
@@ -258,10 +258,10 @@ return 0;case 65: goto _LL6;case 66: _LL6: goto _LL8;case 67: _LL8: goto _LLA;ca
 _TLA4: _T11= isalnum(c);if(_T11)goto _TLA5;else{goto _TLA8;}_TLA8: if(c==95)goto _TLA5;else{goto _TLA7;}_TLA7: if(c==46)goto _TLA5;else{goto _TLA6;}
 # 343
 _TLA5: _T12= p;_T13= _T12.curr;_T14= (char*)_T13;_T15= Cyc_token_buffer;_T16= Cyc_maxtoken;_T17= _fat_ptr_plus(_T15,sizeof(char),_T16);_T18= _T17.curr;_T19= (char*)_T18;if(_T14!=_T19)goto _TLA9;
-p= Cyc_grow_token_buffer(p);goto _TLAA;_TLA9: _TLAA: _T1A= & p;{struct _fat_ptr _TA2=
+p= Cyc_grow_token_buffer(p);goto _TLAA;_TLA9: _TLAA: _T1A= & p;{struct _fat_ptr _TA1=
 # 346
-_fat_ptr_inplace_plus_post(_T1A,sizeof(char),1);_T1B= _check_fat_subscript(_TA2,sizeof(char),0U);_T1C= (char*)_T1B;{char _TA3=*_T1C;_T1D= c;{char _TA4=(char)_T1D;_T1E= _get_fat_size(_TA2,sizeof(char));if(_T1E!=1U)goto _TLAB;if(_TA3!=0)goto _TLAB;if(_TA4==0)goto _TLAB;_throw_arraybounds();goto _TLAC;_TLAB: _TLAC: _T1F= _TA2.curr;_T20= (char*)_T1F;*_T20= _TA4;}}}_T21= 
-_check_null(Cyc_finput);c= Cyc_getc(_T21);goto _TLA4;_TLA6:{struct _fat_ptr _TA2=p;_T22= _check_fat_subscript(_TA2,sizeof(char),0U);_T23= (char*)_T22;{char _TA3=*_T23;char _TA4='\000';_T24= _get_fat_size(_TA2,sizeof(char));if(_T24!=1U)goto _TLAD;if(_TA3!=0)goto _TLAD;if(_TA4==0)goto _TLAD;_throw_arraybounds();goto _TLAE;_TLAD: _TLAE: _T25= _TA2.curr;_T26= (char*)_T25;*_T26= _TA4;}}_T27= c;_T28= 
+_fat_ptr_inplace_plus_post(_T1A,sizeof(char),1);_T1B= _check_fat_subscript(_TA1,sizeof(char),0U);_T1C= (char*)_T1B;{char _TA2=*_T1C;_T1D= c;{char _TA3=(char)_T1D;_T1E= _get_fat_size(_TA1,sizeof(char));if(_T1E!=1U)goto _TLAB;if(_TA2!=0)goto _TLAB;if(_TA3==0)goto _TLAB;_throw_arraybounds();goto _TLAC;_TLAB: _TLAC: _T1F= _TA1.curr;_T20= (char*)_T1F;*_T20= _TA3;}}}_T21= 
+_check_null(Cyc_finput);c= Cyc_getc(_T21);goto _TLA4;_TLA6:{struct _fat_ptr _TA1=p;_T22= _check_fat_subscript(_TA1,sizeof(char),0U);_T23= (char*)_T22;{char _TA2=*_T23;char _TA3='\000';_T24= _get_fat_size(_TA1,sizeof(char));if(_T24!=1U)goto _TLAD;if(_TA2!=0)goto _TLAD;if(_TA3==0)goto _TLAD;_throw_arraybounds();goto _TLAE;_TLAD: _TLAE: _T25= _TA1.curr;_T26= (char*)_T25;*_T26= _TA3;}}_T27= c;_T28= 
 # 351
 _check_null(Cyc_finput);Cyc_ungetc(_T27,_T28);
 Cyc_symval= Cyc_getsym(Cyc_token_buffer);
@@ -273,11 +273,11 @@ p= Cyc_token_buffer;
 _TLAF: _T29= isdigit(c);if(_T29)goto _TLB0;else{goto _TLB1;}
 # 363
 _TLB0: _T2A= p;_T2B= _T2A.curr;_T2C= (char*)_T2B;_T2D= Cyc_token_buffer;_T2E= Cyc_maxtoken;_T2F= _fat_ptr_plus(_T2D,sizeof(char),_T2E);_T30= _T2F.curr;_T31= (char*)_T30;if(_T2C!=_T31)goto _TLB2;
-p= Cyc_grow_token_buffer(p);goto _TLB3;_TLB2: _TLB3: _T32= & p;{struct _fat_ptr _TA2=
+p= Cyc_grow_token_buffer(p);goto _TLB3;_TLB2: _TLB3: _T32= & p;{struct _fat_ptr _TA1=
 # 366
-_fat_ptr_inplace_plus_post(_T32,sizeof(char),1);_T33= _check_fat_subscript(_TA2,sizeof(char),0U);_T34= (char*)_T33;{char _TA3=*_T34;_T35= c;{char _TA4=(char)_T35;_T36= _get_fat_size(_TA2,sizeof(char));if(_T36!=1U)goto _TLB4;if(_TA3!=0)goto _TLB4;if(_TA4==0)goto _TLB4;_throw_arraybounds();goto _TLB5;_TLB4: _TLB5: _T37= _TA2.curr;_T38= (char*)_T37;*_T38= _TA4;}}}_T39= Cyc_numval * 10;_T3A= c;_T3B= _T39 + _T3A;
+_fat_ptr_inplace_plus_post(_T32,sizeof(char),1);_T33= _check_fat_subscript(_TA1,sizeof(char),0U);_T34= (char*)_T33;{char _TA2=*_T34;_T35= c;{char _TA3=(char)_T35;_T36= _get_fat_size(_TA1,sizeof(char));if(_T36!=1U)goto _TLB4;if(_TA2!=0)goto _TLB4;if(_TA3==0)goto _TLB4;_throw_arraybounds();goto _TLB5;_TLB4: _TLB5: _T37= _TA1.curr;_T38= (char*)_T37;*_T38= _TA3;}}}_T39= Cyc_numval * 10;_T3A= c;_T3B= _T39 + _T3A;
 Cyc_numval= _T3B - 48;_T3C= 
-_check_null(Cyc_finput);c= Cyc_getc(_T3C);goto _TLAF;_TLB1:{struct _fat_ptr _TA2=p;_T3D= _check_fat_subscript(_TA2,sizeof(char),0U);_T3E= (char*)_T3D;{char _TA3=*_T3E;char _TA4='\000';_T3F= _get_fat_size(_TA2,sizeof(char));if(_T3F!=1U)goto _TLB6;if(_TA3!=0)goto _TLB6;if(_TA4==0)goto _TLB6;_throw_arraybounds();goto _TLB7;_TLB6: _TLB7: _T40= _TA2.curr;_T41= (char*)_T40;*_T41= _TA4;}}_T42= c;_T43= 
+_check_null(Cyc_finput);c= Cyc_getc(_T3C);goto _TLAF;_TLB1:{struct _fat_ptr _TA1=p;_T3D= _check_fat_subscript(_TA1,sizeof(char),0U);_T3E= (char*)_T3D;{char _TA2=*_T3E;char _TA3='\000';_T3F= _get_fat_size(_TA1,sizeof(char));if(_T3F!=1U)goto _TLB6;if(_TA2!=0)goto _TLB6;if(_TA3==0)goto _TLB6;_throw_arraybounds();goto _TLB7;_TLB6: _TLB7: _T40= _TA1.curr;_T41= (char*)_T40;*_T41= _TA3;}}_T42= c;_T43= 
 # 371
 _check_null(Cyc_finput);Cyc_ungetc(_T42,_T43);
 return 22;case 39:
@@ -286,37 +286,37 @@ return 22;case 39:
 # 381
 int code=0;int discode=0;
 struct _fat_ptr discard;struct _fat_ptr dp;
-p= Cyc_token_buffer;_T44= & p;{struct _fat_ptr _TA2=
-_fat_ptr_inplace_plus_post(_T44,sizeof(char),1);_T45= _check_fat_subscript(_TA2,sizeof(char),0U);_T46= (char*)_T45;{char _TA3=*_T46;char _TA4='\'';_T47= _get_fat_size(_TA2,sizeof(char));if(_T47!=1U)goto _TLB8;if(_TA3!=0)goto _TLB8;if(_TA4==0)goto _TLB8;_throw_arraybounds();goto _TLB9;_TLB8: _TLB9: _T48= _TA2.curr;_T49= (char*)_T48;*_T49= _TA4;}}_T4A= & p;_T4B= (struct _fat_ptr*)_T4A;_T4C= & code;
-Cyc_literalchar(_T4B,_T4C,'\'');{unsigned _TA2=10U + 1U;_T4F= _check_times(_TA2,sizeof(char));{char*_TA3=_cycalloc_atomic(_T4F);{unsigned _TA4=_TA2 - 1U;unsigned _new2_cyclone;_new2_cyclone= 0;_TLBD: if(_new2_cyclone < _TA4)goto _TLBB;else{goto _TLBC;}_TLBB: _T50= _new2_cyclone;
-_TA3[_T50]= '\000';_new2_cyclone= _new2_cyclone + 1;goto _TLBD;_TLBC: _TA3[_TA4]= 0;}_T4E= (char*)_TA3;}_T4D= _T4E;}discard= _tag_fat(_T4D,sizeof(char),11U);
+p= Cyc_token_buffer;_T44= & p;{struct _fat_ptr _TA1=
+_fat_ptr_inplace_plus_post(_T44,sizeof(char),1);_T45= _check_fat_subscript(_TA1,sizeof(char),0U);_T46= (char*)_T45;{char _TA2=*_T46;char _TA3='\'';_T47= _get_fat_size(_TA1,sizeof(char));if(_T47!=1U)goto _TLB8;if(_TA2!=0)goto _TLB8;if(_TA3==0)goto _TLB8;_throw_arraybounds();goto _TLB9;_TLB8: _TLB9: _T48= _TA1.curr;_T49= (char*)_T48;*_T49= _TA3;}}_T4A= & p;_T4B= (struct _fat_ptr*)_T4A;_T4C= & code;
+Cyc_literalchar(_T4B,_T4C,'\'');{unsigned _TA1=10U + 1U;_T4F= _check_times(_TA1,sizeof(char));{char*_TA2=_cycalloc_atomic(_T4F);{unsigned _TA3=_TA1 - 1U;unsigned _new2_cyclone;_new2_cyclone= 0;_TLBD: if(_new2_cyclone < _TA3)goto _TLBB;else{goto _TLBC;}_TLBB: _T50= _new2_cyclone;
+_TA2[_T50]= '\000';_new2_cyclone= _new2_cyclone + 1;goto _TLBD;_TLBC: _TA2[_TA3]= 0;}_T4E= (char*)_TA2;}_T4D= _T4E;}discard= _tag_fat(_T4D,sizeof(char),11U);
 c= Cyc_getc(Cyc_finput);
 if(c==39)goto _TLBE;_T51= 
 # 390
 _tag_fat("use \"...\" for multi-character literal tokens",sizeof(char),45U);Cyc_warn(_T51);
 dp= discard;
-_TLC0: _T52= & dp;_T53= (struct _fat_ptr*)_T52;_T54= & discode;_T55= Cyc_literalchar(_T53,_T54,'\'');if(_T55)goto _TLC1;else{goto _TLC2;}_TLC1: goto _TLC0;_TLC2: goto _TLBF;_TLBE: _TLBF: _T56= & p;{struct _fat_ptr _TA2=
+_TLC0: _T52= & dp;_T53= (struct _fat_ptr*)_T52;_T54= & discode;_T55= Cyc_literalchar(_T53,_T54,'\'');if(_T55)goto _TLC1;else{goto _TLC2;}_TLC1: goto _TLC0;_TLC2: goto _TLBF;_TLBE: _TLBF: _T56= & p;{struct _fat_ptr _TA1=
 # 394
-_fat_ptr_inplace_plus_post(_T56,sizeof(char),1);_T57= _TA2.curr;_T58= (char*)_T57;{char _TA3=*_T58;char _TA4='\'';_T59= _get_fat_size(_TA2,sizeof(char));if(_T59!=1U)goto _TLC3;if(_TA3!=0)goto _TLC3;if(_TA4==0)goto _TLC3;_throw_arraybounds();goto _TLC4;_TLC3: _TLC4: _T5A= _TA2.curr;_T5B= (char*)_T5A;*_T5B= _TA4;}}{struct _fat_ptr _TA2=p;_T5C= _TA2.curr;_T5D= (char*)_T5C;{char _TA3=*_T5D;char _TA4='\000';_T5E= _get_fat_size(_TA2,sizeof(char));if(_T5E!=1U)goto _TLC5;if(_TA3!=0)goto _TLC5;if(_TA4==0)goto _TLC5;_throw_arraybounds();goto _TLC6;_TLC5: _TLC6: _T5F= _TA2.curr;_T60= (char*)_T5F;*_T60= _TA4;}}
+_fat_ptr_inplace_plus_post(_T56,sizeof(char),1);_T57= _TA1.curr;_T58= (char*)_T57;{char _TA2=*_T58;char _TA3='\'';_T59= _get_fat_size(_TA1,sizeof(char));if(_T59!=1U)goto _TLC3;if(_TA2!=0)goto _TLC3;if(_TA3==0)goto _TLC3;_throw_arraybounds();goto _TLC4;_TLC3: _TLC4: _T5A= _TA1.curr;_T5B= (char*)_T5A;*_T5B= _TA3;}}{struct _fat_ptr _TA1=p;_T5C= _TA1.curr;_T5D= (char*)_T5C;{char _TA2=*_T5D;char _TA3='\000';_T5E= _get_fat_size(_TA1,sizeof(char));if(_T5E!=1U)goto _TLC5;if(_TA2!=0)goto _TLC5;if(_TA3==0)goto _TLC5;_throw_arraybounds();goto _TLC6;_TLC5: _TLC6: _T5F= _TA1.curr;_T60= (char*)_T5F;*_T60= _TA3;}}
 # 396
 Cyc_symval= Cyc_getsym(Cyc_token_buffer);_T61= Cyc_symval;
-_T61->class= '\001';_T62= Cyc_symval;_T63= _T62->user_token_number;_T64= (int)_T63;
-if(_T64)goto _TLC7;else{goto _TLC9;}
-_TLC9: _T65= Cyc_symval;_T66= code;_T65->user_token_number= (short)_T66;goto _TLC8;_TLC7: _TLC8:
+_T61->class= '\001';_T62= Cyc_symval;_T63= _T62->user_token_number;
+if(_T63)goto _TLC7;else{goto _TLC9;}
+_TLC9: _T64= Cyc_symval;_T65= code;_T64->user_token_number= (short)_T65;goto _TLC8;_TLC7: _TLC8:
  return 1;}case 34:
 # 407
  Cyc_translations= - 1;{
 # 409
 int code=0;
-p= Cyc_token_buffer;_T67= & p;{struct _fat_ptr _TA2=
-_fat_ptr_inplace_plus_post(_T67,sizeof(char),1);_T68= _check_fat_subscript(_TA2,sizeof(char),0U);_T69= (char*)_T68;{char _TA3=*_T69;char _TA4='"';_T6A= _get_fat_size(_TA2,sizeof(char));if(_T6A!=1U)goto _TLCA;if(_TA3!=0)goto _TLCA;if(_TA4==0)goto _TLCA;_throw_arraybounds();goto _TLCB;_TLCA: _TLCB: _T6B= _TA2.curr;_T6C= (char*)_T6B;*_T6C= _TA4;}}
-_TLCC: _T6D= & p;_T6E= (struct _fat_ptr*)_T6D;_T6F= & code;_T70= Cyc_literalchar(_T6E,_T6F,'"');if(_T70)goto _TLCD;else{goto _TLCE;}
+p= Cyc_token_buffer;_T66= & p;{struct _fat_ptr _TA1=
+_fat_ptr_inplace_plus_post(_T66,sizeof(char),1);_T67= _check_fat_subscript(_TA1,sizeof(char),0U);_T68= (char*)_T67;{char _TA2=*_T68;char _TA3='"';_T69= _get_fat_size(_TA1,sizeof(char));if(_T69!=1U)goto _TLCA;if(_TA2!=0)goto _TLCA;if(_TA3==0)goto _TLCA;_throw_arraybounds();goto _TLCB;_TLCA: _TLCB: _T6A= _TA1.curr;_T6B= (char*)_T6A;*_T6B= _TA3;}}
+_TLCC: _T6C= & p;_T6D= (struct _fat_ptr*)_T6C;_T6E= & code;_T6F= Cyc_literalchar(_T6D,_T6E,'"');if(_T6F)goto _TLCD;else{goto _TLCE;}
 # 414
-_TLCD: _T71= p;_T72= _T71.curr;_T73= (char*)_T72;_T74= Cyc_token_buffer;_T75= Cyc_maxtoken - 4;_T76= _fat_ptr_plus(_T74,sizeof(char),_T75);_T77= _T76.curr;_T78= (char*)_T77;if(_T73 < _T78)goto _TLCF;
-p= Cyc_grow_token_buffer(p);goto _TLD0;_TLCF: _TLD0: goto _TLCC;_TLCE:{struct _fat_ptr _TA2=p;_T79= _check_fat_subscript(_TA2,sizeof(char),0U);_T7A= (char*)_T79;{char _TA3=*_T7A;char _TA4='\000';_T7B= _get_fat_size(_TA2,sizeof(char));if(_T7B!=1U)goto _TLD1;if(_TA3!=0)goto _TLD1;if(_TA4==0)goto _TLD1;_throw_arraybounds();goto _TLD2;_TLD1: _TLD2: _T7C= _TA2.curr;_T7D= (char*)_T7C;*_T7D= _TA4;}}
+_TLCD: _T70= p;_T71= _T70.curr;_T72= (char*)_T71;_T73= Cyc_token_buffer;_T74= Cyc_maxtoken - 4;_T75= _fat_ptr_plus(_T73,sizeof(char),_T74);_T76= _T75.curr;_T77= (char*)_T76;if(_T72 < _T77)goto _TLCF;
+p= Cyc_grow_token_buffer(p);goto _TLD0;_TLCF: _TLD0: goto _TLCC;_TLCE:{struct _fat_ptr _TA1=p;_T78= _check_fat_subscript(_TA1,sizeof(char),0U);_T79= (char*)_T78;{char _TA2=*_T79;char _TA3='\000';_T7A= _get_fat_size(_TA1,sizeof(char));if(_T7A!=1U)goto _TLD1;if(_TA2!=0)goto _TLD1;if(_TA3==0)goto _TLD1;_throw_arraybounds();goto _TLD2;_TLD1: _TLD2: _T7B= _TA1.curr;_T7C= (char*)_T7B;*_T7C= _TA3;}}
 # 419
-Cyc_symval= Cyc_getsym(Cyc_token_buffer);_T7E= 
-_check_null(Cyc_symval);_T7E->class= '\001';
+Cyc_symval= Cyc_getsym(Cyc_token_buffer);_T7D= 
+_check_null(Cyc_symval);_T7D->class= '\001';
 # 422
 return 1;}case 44:
 # 426
@@ -330,30 +330,30 @@ return 1;}case 44:
 # 438
  return 6;case 61:
 # 443
- _TLD3: _T7F= _check_null(Cyc_finput);c= Cyc_getc(_T7F);
+ _TLD3: _T7E= _check_null(Cyc_finput);c= Cyc_getc(_T7E);
 if(c!=10)goto _TLD5;Cyc_lineno= Cyc_lineno + 1;goto _TLD6;_TLD5: _TLD6:
 # 441
  if(c==32)goto _TLD3;else{goto _TLD8;}_TLD8: if(c==10)goto _TLD3;else{goto _TLD7;}_TLD7: if(c==9)goto _TLD3;else{goto _TLD4;}_TLD4:
 # 448
- if(c!=123)goto _TLD9;_T80= Cyc_token_buffer;_T81= 
+ if(c!=123)goto _TLD9;_T7F= Cyc_token_buffer;_T80= 
 # 450
-_tag_fat("={",sizeof(char),3U);Cyc_strcpy(_T80,_T81);
+_tag_fat("={",sizeof(char),3U);Cyc_strcpy(_T7F,_T80);
 return 6;
 # 455
-_TLD9: _T82= c;_T83= _check_null(Cyc_finput);Cyc_ungetc(_T82,_T83);
+_TLD9: _T81= c;_T82= _check_null(Cyc_finput);Cyc_ungetc(_T81,_T82);
 return 28;case 60:  {
 # 460
 int level=0;
-p= Cyc_token_buffer;_T84= 
-_check_null(Cyc_finput);c= Cyc_getc(_T84);
+p= Cyc_token_buffer;_T83= 
+_check_null(Cyc_finput);c= Cyc_getc(_T83);
 _TLDB: if(c!=62)goto _TLDC;else{goto _TLDE;}_TLDE: if(level > 0)goto _TLDC;else{goto _TLDD;}
 # 465
-_TLDC: _T85= c;_T86= - 1;if(_T85!=_T86)goto _TLDF;_T87= 
-_tag_fat("unterminated type name at end of file",sizeof(char),38U);Cyc_fatal(_T87);goto _TLE0;_TLDF: _TLE0:
- if(c!=10)goto _TLE1;_T88= 
+_TLDC: _T84= c;_T85= - 1;if(_T84!=_T85)goto _TLDF;_T86= 
+_tag_fat("unterminated type name at end of file",sizeof(char),38U);Cyc_fatal(_T86);goto _TLE0;_TLDF: _TLE0:
+ if(c!=10)goto _TLE1;_T87= 
 # 469
-_tag_fat("unterminated type name",sizeof(char),23U);Cyc_warn(_T88);_T89= c;_T8A= 
-_check_null(Cyc_finput);Cyc_ungetc(_T89,_T8A);goto _TLDD;_TLE1:
+_tag_fat("unterminated type name",sizeof(char),23U);Cyc_warn(_T87);_T88= c;_T89= 
+_check_null(Cyc_finput);Cyc_ungetc(_T88,_T89);goto _TLDD;_TLE1:
 # 473
  if(c!=60)goto _TLE3;
 # 475
@@ -362,25 +362,25 @@ level= level + 1;goto _TLE4;_TLE3: _TLE4:
  if(c!=62)goto _TLE5;
 # 479
 level= level + -1;
-if(level >= 0)goto _TLE7;_T8B= 
-_tag_fat("unmatched <> inside type definition",sizeof(char),36U);Cyc_warn(_T8B);
-Cyc_ungetc(c,Cyc_finput);goto _TLDD;_TLE7: goto _TLE6;_TLE5: _TLE6: _T8C= p;_T8D= _T8C.curr;_T8E= (char*)_T8D;_T8F= Cyc_token_buffer;_T90= Cyc_maxtoken;_T91= 
+if(level >= 0)goto _TLE7;_T8A= 
+_tag_fat("unmatched <> inside type definition",sizeof(char),36U);Cyc_warn(_T8A);
+Cyc_ungetc(c,Cyc_finput);goto _TLDD;_TLE7: goto _TLE6;_TLE5: _TLE6: _T8B= p;_T8C= _T8B.curr;_T8D= (char*)_T8C;_T8E= Cyc_token_buffer;_T8F= Cyc_maxtoken;_T90= 
 # 487
-_fat_ptr_plus(_T8F,sizeof(char),_T90);_T92= _T91.curr;_T93= (char*)_T92;if(_T8E!=_T93)goto _TLE9;
-p= Cyc_grow_token_buffer(p);goto _TLEA;_TLE9: _TLEA: _T94= & p;{struct _fat_ptr _TA2=
+_fat_ptr_plus(_T8E,sizeof(char),_T8F);_T91= _T90.curr;_T92= (char*)_T91;if(_T8D!=_T92)goto _TLE9;
+p= Cyc_grow_token_buffer(p);goto _TLEA;_TLE9: _TLEA: _T93= & p;{struct _fat_ptr _TA1=
 # 490
-_fat_ptr_inplace_plus_post(_T94,sizeof(char),1);_T95= _check_fat_subscript(_TA2,sizeof(char),0U);_T96= (char*)_T95;{char _TA3=*_T96;_T97= c;{char _TA4=(char)_T97;_T98= _get_fat_size(_TA2,sizeof(char));if(_T98!=1U)goto _TLEB;if(_TA3!=0)goto _TLEB;if(_TA4==0)goto _TLEB;_throw_arraybounds();goto _TLEC;_TLEB: _TLEC: _T99= _TA2.curr;_T9A= (char*)_T99;*_T9A= _TA4;}}}_T9B= 
-_check_null(Cyc_finput);c= Cyc_getc(_T9B);goto _TLDB;_TLDD:{struct _fat_ptr _TA2=p;_T9C= _check_fat_subscript(_TA2,sizeof(char),0U);_T9D= (char*)_T9C;{char _TA3=*_T9D;char _TA4='\000';_T9E= _get_fat_size(_TA2,sizeof(char));if(_T9E!=1U)goto _TLED;if(_TA3!=0)goto _TLED;if(_TA4==0)goto _TLED;_throw_arraybounds();goto _TLEE;_TLED: _TLEE: _T9F= _TA2.curr;_TA0= (char*)_T9F;*_TA0= _TA4;}}
+_fat_ptr_inplace_plus_post(_T93,sizeof(char),1);_T94= _check_fat_subscript(_TA1,sizeof(char),0U);_T95= (char*)_T94;{char _TA2=*_T95;_T96= c;{char _TA3=(char)_T96;_T97= _get_fat_size(_TA1,sizeof(char));if(_T97!=1U)goto _TLEB;if(_TA2!=0)goto _TLEB;if(_TA3==0)goto _TLEB;_throw_arraybounds();goto _TLEC;_TLEB: _TLEC: _T98= _TA1.curr;_T99= (char*)_T98;*_T99= _TA3;}}}_T9A= 
+_check_null(Cyc_finput);c= Cyc_getc(_T9A);goto _TLDB;_TLDD:{struct _fat_ptr _TA1=p;_T9B= _check_fat_subscript(_TA1,sizeof(char),0U);_T9C= (char*)_T9B;{char _TA2=*_T9C;char _TA3='\000';_T9D= _get_fat_size(_TA1,sizeof(char));if(_T9D!=1U)goto _TLED;if(_TA2!=0)goto _TLED;if(_TA3==0)goto _TLED;_throw_arraybounds();goto _TLEE;_TLED: _TLEE: _T9E= _TA1.curr;_T9F= (char*)_T9E;*_T9F= _TA3;}}
 # 494
-return 21;}case 37: _TA1= 
+return 21;}case 37: _TA0= 
 # 498
-Cyc_parse_percent_token();return _TA1;default:
+Cyc_parse_percent_token();return _TA0;default:
 # 501
  return 28;};}struct Cyc_percent_table_struct{struct _fat_ptr name;void*setflag;int retval;};static char _TmpG0[6U]="token";static char _TmpG1[5U]="term";static char _TmpG2[6U]="nterm";static char _TmpG3[5U]="type";static char _TmpG4[6U]="guard";static char _TmpG5[6U]="union";static char _TmpG6[7U]="expect";static char _TmpG7[10U]="expect_rr";static char _TmpG8[6U]="thong";static char _TmpG9[6U]="start";static char _TmpGA[5U]="left";static char _TmpGB[6U]="right";static char _TmpGC[9U]="nonassoc";static char _TmpGD[7U]="binary";static char _TmpGE[16U]="semantic_parser";static char _TmpGF[12U]="pure_parser";static char _TmpG10[5U]="prec";static char _TmpG11[9U]="no_lines";static char _TmpG12[4U]="raw";static char _TmpG13[12U]="token_table";
 # 514
 struct Cyc_percent_table_struct Cyc_percent_table[21U]={{{(unsigned char*)_TmpG0,(unsigned char*)_TmpG0,(unsigned char*)_TmpG0 + 6U},0,9},{{(unsigned char*)_TmpG1,(unsigned char*)_TmpG1,(unsigned char*)_TmpG1 + 5U},0,9},{{(unsigned char*)_TmpG2,(unsigned char*)_TmpG2,(unsigned char*)_TmpG2 + 6U},0,10},{{(unsigned char*)_TmpG3,(unsigned char*)_TmpG3,(unsigned char*)_TmpG3 + 5U},0,12},{{(unsigned char*)_TmpG4,(unsigned char*)_TmpG4,(unsigned char*)_TmpG4 + 6U},0,11},{{(unsigned char*)_TmpG5,(unsigned char*)_TmpG5,(unsigned char*)_TmpG5 + 6U},0,13},{{(unsigned char*)_TmpG6,(unsigned char*)_TmpG6,(unsigned char*)_TmpG6 + 7U},0,23},{{(unsigned char*)_TmpG7,(unsigned char*)_TmpG7,(unsigned char*)_TmpG7 + 10U},0,24},{{(unsigned char*)_TmpG8,(unsigned char*)_TmpG8,(unsigned char*)_TmpG8 + 6U},0,25},{{(unsigned char*)_TmpG9,(unsigned char*)_TmpG9,(unsigned char*)_TmpG9 + 6U},0,14},{{(unsigned char*)_TmpGA,(unsigned char*)_TmpGA,(unsigned char*)_TmpGA + 5U},0,15},{{(unsigned char*)_TmpGB,(unsigned char*)_TmpGB,(unsigned char*)_TmpGB + 6U},0,16},{{(unsigned char*)_TmpGC,(unsigned char*)_TmpGC,(unsigned char*)_TmpGC + 9U},0,17},{{(unsigned char*)_TmpGD,(unsigned char*)_TmpGD,(unsigned char*)_TmpGD + 7U},0,17},{{(unsigned char*)_TmpGE,(unsigned char*)_TmpGE,(unsigned char*)_TmpGE + 16U},0,19},{{(unsigned char*)_TmpGF,(unsigned char*)_TmpGF,(unsigned char*)_TmpGF + 12U},0,20},{{(unsigned char*)_TmpG10,(unsigned char*)_TmpG10,(unsigned char*)_TmpG10 + 5U},0,18},{{(unsigned char*)_TmpG11,(unsigned char*)_TmpG11,(unsigned char*)_TmpG11 + 9U},(void*)& Cyc_nolinesflag,26},{{(unsigned char*)_TmpG12,(unsigned char*)_TmpG12,(unsigned char*)_TmpG12 + 4U},(void*)& Cyc_rawtoknumflag,26},{{(unsigned char*)_TmpG13,(unsigned char*)_TmpG13,(unsigned char*)_TmpG13 + 12U},(void*)& Cyc_toknumflag,26},{{(void*)0,(void*)0,(void*)(0 + 0)},0,28}};
 # 565 "cyclone/tools/bison/lex.cyc"
-int Cyc_parse_percent_token (void){struct Cyc___cycFILE*_T0;struct _fat_ptr*_T1;unsigned char*_T2;char*_T3;unsigned _T4;unsigned char*_T5;char*_T6;struct _fat_ptr*_T7;unsigned char*_T8;char*_T9;int _TA;unsigned _TB;unsigned char*_TC;char*_TD;unsigned char*_TE;char*_TF;unsigned _T10;unsigned char*_T11;char*_T12;int _T13;int _T14;int _T15;struct _fat_ptr*_T16;unsigned char*_T17;char*_T18;unsigned _T19;unsigned char*_T1A;char*_T1B;int _T1C;struct _fat_ptr _T1D;unsigned char*_T1E;char*_T1F;struct _fat_ptr _T20;int _T21;struct _fat_ptr _T22;unsigned char*_T23;char*_T24;struct _fat_ptr*_T25;unsigned char*_T26;char*_T27;int _T28;unsigned _T29;unsigned char*_T2A;char*_T2B;struct Cyc___cycFILE*_T2C;int _T2D;struct Cyc___cycFILE*_T2E;unsigned char*_T2F;char*_T30;unsigned _T31;unsigned char*_T32;char*_T33;struct Cyc_percent_table_struct*_T34;struct _fat_ptr _T35;unsigned char*_T36;struct Cyc_percent_table_struct*_T37;struct _fat_ptr _T38;unsigned char*_T39;unsigned long long _T3A;struct _fat_ptr _T3B;struct _fat_ptr _T3C;struct _fat_ptr _T3D;unsigned char*_T3E;struct Cyc_percent_table_struct*_T3F;struct _fat_ptr _T40;int _T41;struct _fat_ptr*_T42;struct _fat_ptr _T43;unsigned char*_T44;struct Cyc_percent_table_struct*_T45;int _T46;
+int Cyc_parse_percent_token (void){struct Cyc___cycFILE*_T0;struct _fat_ptr*_T1;unsigned char*_T2;char*_T3;unsigned _T4;unsigned char*_T5;char*_T6;struct _fat_ptr*_T7;unsigned char*_T8;char*_T9;int _TA;unsigned _TB;unsigned char*_TC;char*_TD;unsigned char*_TE;char*_TF;unsigned _T10;unsigned char*_T11;char*_T12;int _T13;int _T14;int _T15;struct _fat_ptr*_T16;unsigned char*_T17;char*_T18;unsigned _T19;unsigned char*_T1A;char*_T1B;int _T1C;struct _fat_ptr _T1D;unsigned char*_T1E;char*_T1F;struct _fat_ptr _T20;int _T21;struct _fat_ptr _T22;unsigned char*_T23;char*_T24;struct _fat_ptr*_T25;unsigned char*_T26;char*_T27;int _T28;unsigned _T29;unsigned char*_T2A;char*_T2B;struct Cyc___cycFILE*_T2C;int _T2D;struct Cyc___cycFILE*_T2E;unsigned char*_T2F;char*_T30;unsigned _T31;unsigned char*_T32;char*_T33;struct Cyc_percent_table_struct*_T34;struct _fat_ptr _T35;unsigned char*_T36;struct Cyc_percent_table_struct*_T37;struct _fat_ptr _T38;unsigned char*_T39;uintptr_t _T3A;struct _fat_ptr _T3B;struct _fat_ptr _T3C;struct _fat_ptr _T3D;unsigned char*_T3E;struct Cyc_percent_table_struct*_T3F;struct _fat_ptr _T40;int _T41;struct _fat_ptr*_T42;struct _fat_ptr _T43;unsigned char*_T44;struct Cyc_percent_table_struct*_T45;int _T46;
 # 568
 register int c;
 struct _fat_ptr p;
@@ -421,7 +421,7 @@ _check_null(Cyc_finput);c= Cyc_getc(_T2C);goto _TLFB;_TLFD: _T2D= c;_T2E=
 # 619
 _check_null(Cyc_finput);Cyc_ungetc(_T2D,_T2E);{struct _fat_ptr _T47=p;_T2F= _check_fat_subscript(_T47,sizeof(char),0U);_T30= (char*)_T2F;{char _T48=*_T30;char _T49='\000';_T31= _get_fat_size(_T47,sizeof(char));if(_T31!=1U)goto _TL106;if(_T48!=0)goto _TL106;if(_T49==0)goto _TL106;_throw_arraybounds();goto _TL107;_TL106: _TL107: _T32= _T47.curr;_T33= (char*)_T32;*_T33= _T49;}}_T34= Cyc_percent_table;
 # 624
-tx= _tag_fat(_T34,sizeof(struct Cyc_percent_table_struct),21U);_TL10B: _T35= tx;_T36= _check_fat_subscript(_T35,sizeof(struct Cyc_percent_table_struct),0U);_T37= (struct Cyc_percent_table_struct*)_T36;_T38= _T37->name;_T39= _T38.curr;_T3A= (unsigned long long)_T39;if(_T3A)goto _TL109;else{goto _TL10A;}
+tx= _tag_fat(_T34,sizeof(struct Cyc_percent_table_struct),21U);_TL10B: _T35= tx;_T36= _check_fat_subscript(_T35,sizeof(struct Cyc_percent_table_struct),0U);_T37= (struct Cyc_percent_table_struct*)_T36;_T38= _T37->name;_T39= _T38.curr;_T3A= (uintptr_t)_T39;if(_T3A)goto _TL109;else{goto _TL10A;}
 _TL109: _T3B= Cyc_token_buffer;_T3C= _fat_ptr_plus(_T3B,sizeof(char),1);_T3D= tx;_T3E= _T3D.curr;_T3F= (struct Cyc_percent_table_struct*)_T3E;_T40= _T3F->name;_T41= Cyc_strcmp(_T3C,_T40);if(_T41!=0)goto _TL10C;goto _TL10A;_TL10C: _T42= & tx;
 # 624
 _fat_ptr_inplace_plus(_T42,sizeof(struct Cyc_percent_table_struct),1);goto _TL10B;_TL10A: _T43= tx;_T44= _T43.curr;_T45= (struct Cyc_percent_table_struct*)_T44;_T46= _T45->retval;

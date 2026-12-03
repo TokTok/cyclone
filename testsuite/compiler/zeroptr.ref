@@ -1,4 +1,0 @@
-COMPILER STAGE translation to C (unexpected exception)
-
-COMPILATION FAILED!
-uncaught exception: Cyc_Null_Exception from cyclone/library/compiler/toc.cyc, line 2128

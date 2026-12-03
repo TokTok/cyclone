@@ -78,6 +78,7 @@ namespace Absynpp {
 
   // These are only exposed so Absyndump can use them:
   bool is_anon_aggrtype(type_t);
+  bool is_not_compared(primop_t, list_t<exp_t>);
   extern string_t cyc_string;
   extern stringptr_t cyc_stringptr;
   int exp_prec(exp_t);

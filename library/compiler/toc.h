@@ -65,8 +65,8 @@ namespace Toc {
   // Context for the translation pass
   struct TocContext {
     list_t<decl_t> result_decls;
-    table_t<fndecl_t, table_t<stmt_t, int>> *pop_tables;
-    table_t<stmt_t, int> *fn_pop_table;
+    table_t<fndecl_t, table_t<stmt_t, intptr_t>> *pop_tables;
+    table_t<stmt_t, intptr_t> *fn_pop_table;
 
     // Global state moved from toc.cyc
     int tuple_type_counter;
@@ -117,10 +117,13 @@ namespace Toc {
   typedef struct Env<`r> @`r env_t<`r>;
 
   // translate the declarations to C
-  list_t<decl_t> toc(toc_context_t ctxt, table_t<fndecl_t, table_t<stmt_t, int>> pop_tables, list_t<decl_t>);
+  list_t<decl_t> toc(toc_context_t ctxt, table_t<fndecl_t, table_t<stmt_t, intptr_t>> pop_tables, list_t<decl_t>);
 
   // translate a Cyclone type to a C type (functionally)
   type_t typ_to_c(toc_context_t, type_t);
+  // typ_to_c, but a function pointer is a C function pointer, not a function
+  // value.
+  type_t typ_to_c_raw(toc_context_t, type_t);
   
   env_t<`r> empty_env(region_t<`r> r, toc_context_t ctxt);
   void exp_to_c(env_t, exp_t);

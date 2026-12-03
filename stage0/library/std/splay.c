@@ -1,6 +1,6 @@
 #include <cyc_include.h>
  extern char Cyc_Core_Invalid_argument[17U];struct Cyc_Core_Invalid_argument_exn_struct{char*tag;struct _fat_ptr f1;};
-# 166 "cyclone/library/std/core.h"
+# 179 "cyclone/library/std/core.h"
 extern struct _RegionHandle*Cyc_Core_heap_region;struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};struct Cyc_Splay_node;struct Cyc_Splay_noderef{struct Cyc_Splay_node*v;};struct Cyc_Splay_Node_Splay_tree_struct{int tag;struct Cyc_Splay_noderef*f1;};struct Cyc_Splay_node{void*key;void*data;void*left;void*right;};
 # 43 "cyclone/library/std/splay.cyc"
 enum Cyc_Splay_direction{Cyc_Splay_LEFT =0U,Cyc_Splay_RIGHT =1U};
@@ -52,26 +52,26 @@ Cyc_Splay_rotate_left(r,grandparent);goto _LL15;_TLF:
  Cyc_Splay_rotate_right(r,grandparent);
 Cyc_Splay_rotate_right(r,grandparent);goto _LL15;_LL15: goto _LLB;_LLB:;}}}}goto _TL4;_TL6:;}
 # 149
-long Cyc_Splay_rsplay(struct _RegionHandle*r,const struct _CycFn*reln,void*reln_first_arg,void*tree){void*_T0;int*_T1;int _T2;void*_T3;struct Cyc_Splay_noderef*_T4;int _T5;void(*_T6)(void);void*(*_T7)(const struct _CycFn*self,void*,void*);void*_T8;struct Cyc_Splay_node*_T9;void*_TA;void*_TB;long _TC;struct Cyc_List_List*_TD;struct _RegionHandle*_TE;struct _tuple0*_TF;struct _RegionHandle*_T10;struct Cyc_Splay_node*_T11;struct Cyc_List_List*_T12;struct _RegionHandle*_T13;struct _tuple0*_T14;struct _RegionHandle*_T15;struct Cyc_Splay_node*_T16;struct _RegionHandle*_T17;struct Cyc_List_List*_T18;struct Cyc_List_List*_T19;struct _RegionHandle _T1A=_new_region(0U,"temp");struct _RegionHandle*temp=& _T1A;_push_region(temp);{
+intptr_t Cyc_Splay_rsplay(struct _RegionHandle*r,const struct _CycFn*reln,void*reln_first_arg,void*tree){intptr_t _T0;void*_T1;int*_T2;int _T3;void*_T4;struct Cyc_Splay_noderef*_T5;int _T6;void(*_T7)(void);int(*_T8)(const struct _CycFn*self,void*,void*);void*_T9;struct Cyc_Splay_node*_TA;void*_TB;struct Cyc_List_List*_TC;struct _RegionHandle*_TD;struct _tuple0*_TE;struct _RegionHandle*_TF;struct Cyc_Splay_node*_T10;struct Cyc_List_List*_T11;struct _RegionHandle*_T12;struct _tuple0*_T13;struct _RegionHandle*_T14;struct Cyc_Splay_node*_T15;struct _RegionHandle*_T16;struct Cyc_List_List*_T17;struct Cyc_List_List*_T18;struct _RegionHandle _T19=_new_region(0U,"temp");struct _RegionHandle*temp=& _T19;_push_region(temp);{
 # 152
 struct Cyc_List_List*path=0;
-_TL11: if(1)goto _TL12;else{goto _TL13;}
-_TL12:{struct Cyc_Splay_noderef*_T1B;_T0= tree;_T1= (int*)_T0;_T2= *_T1;if(_T2!=1)goto _TL14;_T3= tree;{struct Cyc_Splay_Node_Splay_tree_struct*_T1C=(struct Cyc_Splay_Node_Splay_tree_struct*)_T3;_T1B= _T1C->f1;}{struct Cyc_Splay_noderef*nr=_T1B;_T4= nr;{
+_TL11: _T0= (intptr_t)1;if(_T0)goto _TL12;else{goto _TL13;}
+_TL12:{struct Cyc_Splay_noderef*_T1A;_T1= tree;_T2= (int*)_T1;_T3= *_T2;if(_T3!=1)goto _TL14;_T4= tree;{struct Cyc_Splay_Node_Splay_tree_struct*_T1B=(struct Cyc_Splay_Node_Splay_tree_struct*)_T4;_T1A= _T1B->f1;}{struct Cyc_Splay_noderef*nr=_T1A;_T5= nr;{
 # 156
-struct Cyc_Splay_node*n=_T4->v;{const struct _CycFn*_T1C=reln;_T6= _T1C->call;_T7= (void*(*)(const struct _CycFn*self,void*,void*))_T6;_T8= reln_first_arg;_T9= n;_TA= _T9->key;_TB= _T7(_T1C,_T8,_TA);_TC= (long)_TB;_T5= (int)_TC;}{
-int comp=_T5;
+struct Cyc_Splay_node*n=_T5->v;{const struct _CycFn*_T1B=reln;_T7= _T1B->call;_T8= (int(*)(const struct _CycFn*self,void*,void*))_T7;_T9= reln_first_arg;_TA= n;_TB= _TA->key;_T6= _T8(_T1B,_T9,_TB);}{
+int comp=_T6;
 if(comp!=0)goto _TL16;
-Cyc_Splay_lift(r,path);{long _T1C=1;_npop_handler(0);return _T1C;}
+Cyc_Splay_lift(r,path);{intptr_t _T1B=(intptr_t)1;_npop_handler(0);return _T1B;}
 # 161
-_TL16: if(comp >= 0)goto _TL18;_TE= temp;{struct Cyc_List_List*_T1C=_region_malloc(_TE,0U,sizeof(struct Cyc_List_List));_T10= temp;{struct _tuple0*_T1D=_region_malloc(_T10,0U,sizeof(struct _tuple0));
-_T1D->f0= 0U;_T1D->f1= nr;_TF= (struct _tuple0*)_T1D;}_T1C->hd= _TF;_T1C->tl= path;_TD= (struct Cyc_List_List*)_T1C;}path= _TD;_T11= n;
-tree= _T11->left;goto _TL19;
+_TL16: if(comp >= 0)goto _TL18;_TD= temp;{struct Cyc_List_List*_T1B=_region_malloc(_TD,0U,sizeof(struct Cyc_List_List));_TF= temp;{struct _tuple0*_T1C=_region_malloc(_TF,0U,sizeof(struct _tuple0));
+_T1C->f0= 0U;_T1C->f1= nr;_TE= (struct _tuple0*)_T1C;}_T1B->hd= _TE;_T1B->tl= path;_TC= (struct Cyc_List_List*)_T1B;}path= _TC;_T10= n;
+tree= _T10->left;goto _TL19;
 # 165
-_TL18: _T13= temp;{struct Cyc_List_List*_T1C=_region_malloc(_T13,0U,sizeof(struct Cyc_List_List));_T15= temp;{struct _tuple0*_T1D=_region_malloc(_T15,0U,sizeof(struct _tuple0));_T1D->f0= 1U;_T1D->f1= nr;_T14= (struct _tuple0*)_T1D;}_T1C->hd= _T14;_T1C->tl= path;_T12= (struct Cyc_List_List*)_T1C;}path= _T12;_T16= n;
-tree= _T16->right;_TL19: goto _LL0;}}}_TL14:
+_TL18: _T12= temp;{struct Cyc_List_List*_T1B=_region_malloc(_T12,0U,sizeof(struct Cyc_List_List));_T14= temp;{struct _tuple0*_T1C=_region_malloc(_T14,0U,sizeof(struct _tuple0));_T1C->f0= 1U;_T1C->f1= nr;_T13= (struct _tuple0*)_T1C;}_T1B->hd= _T13;_T1B->tl= path;_T11= (struct Cyc_List_List*)_T1B;}path= _T11;_T15= n;
+tree= _T15->right;_TL19: goto _LL0;}}}_TL14:
 # 170
- if(path==0)goto _TL1A;_T17= r;_T18= path;_T19= _T18->tl;
-Cyc_Splay_lift(_T17,_T19);goto _TL1B;_TL1A: _TL1B:{long _T1C=0;_npop_handler(0);return _T1C;}_LL0:;}goto _TL11;_TL13:;}_pop_region();}
+ if(path==0)goto _TL1A;_T16= r;_T17= path;_T18= _T17->tl;
+Cyc_Splay_lift(_T16,_T18);goto _TL1B;_TL1A: _TL1B:{intptr_t _T1B=(intptr_t)0;_npop_handler(0);return _T1B;}_LL0:;}goto _TL11;_TL13:;}_pop_region();}
 # 179
-long Cyc_Splay_splay(const struct _CycFn*reln,void*reln_first_arg,void*tree){struct _RegionHandle*_T0;const struct _CycFn*_T1;void*_T2;void*_T3;long _T4;_T0= Cyc_Core_heap_region;_T1= reln;_T2= reln_first_arg;_T3= tree;_T4= 
+intptr_t Cyc_Splay_splay(const struct _CycFn*reln,void*reln_first_arg,void*tree){struct _RegionHandle*_T0;const struct _CycFn*_T1;void*_T2;void*_T3;intptr_t _T4;_T0= Cyc_Core_heap_region;_T1= reln;_T2= reln_first_arg;_T3= tree;_T4= 
 Cyc_Splay_rsplay(_T0,_T1,_T2,_T3);return _T4;}

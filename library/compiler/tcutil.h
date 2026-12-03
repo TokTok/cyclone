@@ -41,6 +41,7 @@ namespace Tcutil {
   bool is_pointer_type(type_t);            // pointer type
   bool is_array_type(type_t);              // array type
   bool is_boxed(type_t);                   // boxed type
+  bool is_word_size(size_of_t);            // integer size that is boxed
 
   // Predicates that may constrain things
   bool is_fat_ptr(type_t);                          // fat pointer type

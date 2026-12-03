@@ -560,7 +560,7 @@ static void print_symbol(Obj_t<symbol_t> @`H self, struct Printer<`p> @`r p) {
 // parse a symbol -- we skip white space at the front and at the end,
 // The symbol can contain any character except whitespace or ')'.
 static Obj_t<symbol_t> @parse_symbol(struct Parser<`a> @p) {
-  List::list_t<int> chars = NULL;
+  List::list_t<intptr_t> chars = NULL;
   int ch                  = pgetc(p);
   while (whitespace(ch))
     ch = pgetc(p);
@@ -624,7 +624,7 @@ static int cmp_symbol(Obj_t<symbol_t> @x, Obj_t<symbol_t> @y) { return strcmp(x-
 // or '\' unless escaped.
 static Obj_t<str_t> @parse_str(struct Parser<`a> @p) {
   expectws(p, '"');
-  List::list_t<int> chars = NULL;
+  List::list_t<intptr_t> chars = NULL;
   while (true) {
     int ch = pgetc(p);
     if (ch == EOF)

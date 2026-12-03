@@ -2182,8 +2182,8 @@ cycstub pthread_create {
       // Then the type of join() could be changed to properly
       // communicate the type back to the caller.
   namespace Cpthread {
-    extern "C" int pthread_cycfun_wrap($(`a (*__start_routine) (`b),
-				       `b arg) @`H);
+    extern "C" `a pthread_cycfun_wrap($(`a (*__start_routine) (`b),
+				      `b arg) @`H);
     extern "C" int pthread_create (pthread_t @thread, const pthread_attr_t *attr,
 				   `a (*__start_routine) (`b), `b arg)
           __attribute__((initializes(1)));
@@ -2652,8 +2652,6 @@ include {
   uint_fast16_t
   uint_fast32_t
   uint_fast64_t
-  intptr_t
-  uintptr_t
   intmax_t
   uintmax_t
   INTN_MIN
@@ -2686,9 +2684,16 @@ include {
   UINTMAX_C
 }
 hstub {
-  // Note that intptr_t, uintptr_t, and related macros
-  // all involve casting to and from void *, so they
-  // are probably useless in Cyclone
+  // intptr_t and uintptr_t are built into Cyclone, so
+  // they don't depend on the host headers.
+#ifndef _intptr_t_def_
+#define _intptr_t_def_
+  typedef __intptr_t intptr_t;
+#endif
+#ifndef _uintptr_t_def_
+#define _uintptr_t_def_
+  typedef __uintptr_t uintptr_t;
+#endif
 }
 ;
 

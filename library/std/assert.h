@@ -38,7 +38,8 @@ extern `a __assert_fail(string_t assertion, string_t file, unsigned int line)
 #endif
 
 #define __STRING(x) #x
-#define assert(expr) ((expr) ? 0 : (__assert_fail(__STRING(expr), __FILE2__, __LINE__)))
+// Not `(expr) ? 0 : __assert_fail(...)`: __assert_fail's `a can't be an int.
+#define assert(expr) ((expr) ? 0 : (__assert_fail(__STRING(expr), __FILE2__, __LINE__), 0))
 
 #endif
 #endif

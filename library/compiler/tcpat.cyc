@@ -1802,7 +1802,7 @@ static void not_exhaust_err(seg_t loc, term_desc_t desc) {
       break;
   }
 }
-static void rule_occurs(int dummy, rhs_t rhs) { rhs->used = true; }
+static void rule_occurs(intptr_t dummy, rhs_t rhs) { rhs->used = true; }
 
 void check_switch_exhaustive(seg_t loc, tenv_t te, list_t<switch_clause_t> swcs,
                              decision_opt_t @dopt) {
@@ -1845,7 +1845,7 @@ static void not_exhaust_warn($(seg_t, bool) @pr, term_desc_t desc) {
       break;
   }
 }
-static void dummy_fn(int i, rhs_t rhs) { return; }
+static void dummy_fn(intptr_t i, rhs_t rhs) { return; }
 
 bool check_let_pat_exhaustive(seg_t loc, tenv_t te, pat_t p, decision_opt_t @dopt) {
   rhs_t rhs       = new Rhs{false, p->loc, skip_stmt(0)};

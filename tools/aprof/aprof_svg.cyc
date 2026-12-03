@@ -200,16 +200,16 @@ static char ?print_bytes(double f) { return print_units(f, "B"); }
 /////////////////////////////// EVENT PROCESSING
 
 /* Table for remembering how much was allocated at an address */
-static struct Hashtable::Table<unsigned int, $(const char ?, unsigned int) @> *
+static struct Hashtable::Table<uintptr_t, $(const char ?, unsigned int) @> *
 allocation_at_address_table = NULL;
 /* Table for remembering how much was allocated into a region */
-static struct Hashtable::Table<const char ?@, unsigned int> *allocation_in_region_table = NULL;
+static struct Hashtable::Table<const char ?@, uintptr_t> *allocation_in_region_table = NULL;
 /* Array of events -- (region name, x, delta_y) pairs */
 static struct Xarray::Xarray<$(const char ?, clock_t, int) @> *events = NULL;
 
-static int uint_cmp(unsigned int i, unsigned int j) { return i < j ? -1 : i > j ? 1 : 0; }
+static int uint_cmp(uintptr_t i, uintptr_t j) { return i < j ? -1 : i > j ? 1 : 0; }
 
-static int uint_hash(unsigned int i) { return (int)i; }
+static int uint_hash(uintptr_t i) { return (int)i; }
 
 static void init_globals() {
   if (black_and_white)
@@ -987,12 +987,12 @@ int generate_svg(string_t<`H> file) {
 /**********************************************************************/
 
 /* Map address to time and amount of allocation */
-static struct Hashtable::Table<unsigned int, $(const char ?, clock_t, unsigned int) @> *
+static struct Hashtable::Table<uintptr_t, $(const char ?, clock_t, unsigned int) @> *
 allocations_table = NULL;
 
 /* Map region to addresses allocated in that region */
 static struct Hashtable::Table<const char ?@,
-    Set::set_t<unsigned int>> *regionaddresses_table = NULL;
+    Set::set_t<uintptr_t>> *regionaddresses_table = NULL;
 
 /* Array of rects for later printing */
 struct Rect {
@@ -1052,7 +1052,7 @@ add_rect (const char ?`H rname,
 }
 
 static void
-finish_rect (unsigned int addr,
+finish_rect (uintptr_t addr,
              $(const char ?, clock_t, unsigned int)@v)
 {
   clock_t end_time                 = max_x;
@@ -1065,28 +1065,6 @@ finish_rect (unsigned int addr,
 }
 
 static list_t<$(clock_t, unsigned int, unsigned int) @> gc_blocks = NULL;
-// An allocation at addr in the freed region rname. Not inline in proc_event2:
-// it takes the address of addr, so addr can't be in scope at a try there.
-static void reclaim(string_t rname, unsigned int addr, clock_t time) {
-  try {
-    let &$(rname2, start_time, count) = Hashtable::lookup((_ @)allocations_table, addr);
-    Hashtable::remove((_ @)allocations_table, addr);
-    if (strcmp(rname, rname2) != 0)
-      fprintf(stderr,
-              "error: freed region %s seems to contain an allocation "
-              "from another region %s\n",
-              rname, rname2);
-    else {
-      bytes_freed_other += count;
-      add_rect("other", start_time, addr, time, count);
-    }
-  } catch {
-    case &Not_found:
-      fprintf(stderr, "error: reclaim event %x without (remembered) allocation\n", addr);
-      break;
-  }
-}
-
 static bool proc_event2(aprof_event_t event) {
   switch (event) {
     case &AllocE(AllocEvent(time, _, rname, count, *rstats, addr)):
@@ -1166,10 +1144,27 @@ static bool proc_event2(aprof_event_t event) {
       try {
         let aset = Hashtable::lookup((_ @)regionaddresses_table, rname_p);
         Hashtable::remove((_ @)regionaddresses_table, rname_p);
-        let i             = Set::make_iter(Core::heap_region, aset);
-        unsigned int addr = 0;
-        while (Iter::next(i, &addr))
-          reclaim(rname, addr, time);
+        let i          = Set::make_iter(Core::heap_region, aset);
+        uintptr_t addr = 0;
+        while (Iter::next(i, &addr)) {
+          try {
+            let &$(rname2, start_time, count) = Hashtable::lookup((_ @)allocations_table, addr);
+            Hashtable::remove((_ @)allocations_table, addr);
+            if (strcmp(rname, rname2) != 0)
+              fprintf(stderr,
+                      "error: freed region %s seems to contain an allocation "
+                      "from another region %s\n",
+                      rname, rname2);
+            else {
+              bytes_freed_other += count;
+              add_rect("other", start_time, addr, time, count);
+            }
+          } catch {
+            case &Not_found:
+              fprintf(stderr, "error: reclaim event %x without (remembered) allocation\n", addr);
+              break;
+          }
+        }
       } catch {
         case &Not_found:
           fprintf(stderr, "error: free of an unknown region %s\n", rname);
@@ -1343,10 +1338,10 @@ int generate_svg2(string_t<`H> file) {
 /**********************************************************************/
 
 /* Map address to time that address was allocated */
-static struct Hashtable::Table<unsigned int, clock_t> *starttimes_table = NULL;
+static struct Hashtable::Table<uintptr_t, intptr_t> *starttimes_table = NULL;
 
 /* Map lifetime to number of objects with that lifetime */
-static struct Hashtable::Table<unsigned int, unsigned int> *lifetimes_table = NULL;
+static struct Hashtable::Table<uintptr_t, uintptr_t> *lifetimes_table = NULL;
 
 static void init_globals3() {
   if (black_and_white)
@@ -1358,14 +1353,14 @@ static void init_globals3() {
 }
 
 static void increment_lifetime(unsigned int lifetime) {
-  unsigned int lcount = 0;
+  uintptr_t lcount = 0;
 
   if (Hashtable::try_lookup((_ @)lifetimes_table, lifetime, &lcount))
     Hashtable::remove((_ @)lifetimes_table, lifetime);
   Hashtable::insert((_ @)lifetimes_table, lifetime, lcount + 1);
 }
 
-static void finish_lifetimes(unsigned int addr, clock_t start_time) {
+static void finish_lifetimes(uintptr_t addr, intptr_t start_time) {
   unsigned int lifetime = (unsigned int)(max_time - start_time);
 
   increment_lifetime(lifetime);
@@ -1436,7 +1431,7 @@ static bool proc_event3(aprof_event_t event) {
         let aset = Hashtable::lookup((_ @)regionaddresses_table, rname_p);
         Hashtable::remove((_ @)regionaddresses_table, rname_p);
         let i             = Set::make_iter(Core::heap_region, aset);
-        unsigned int addr = 0;
+        uintptr_t addr = 0;
         while (Iter::next(i, &addr)) {
           let start_time = Hashtable::lookup((_ @)starttimes_table, addr);
           Hashtable::remove((_ @)starttimes_table, addr);
@@ -1464,7 +1459,9 @@ static unsigned int max_lifetime                         = 0;
 static unsigned int max_lcount                           = 0;
 static unsigned int cumulative_lcount                    = 0;
 static list_t<$(unsigned int, unsigned int) @> lifetimes = NULL;
-static void record_lifetime(unsigned int lifetime, unsigned int lcount) {
+static void record_lifetime(uintptr_t lifetime_l, uintptr_t lcount_l) {
+  unsigned int lifetime = (unsigned int)lifetime_l;
+  unsigned int lcount   = (unsigned int)lcount_l;
   if (max_lifetime < lifetime)
     max_lifetime = lifetime;
   if (max_lcount < lcount)

@@ -29,11 +29,12 @@ namespace Position {
   extern string_t get_position_file();
 
   //////// Location Tracking /////////
-  typedef unsigned int seg_t;
+  // As wide as a pointer, so it can be in a List or a Dict.
+  typedef uintptr_t seg_t;
   extern seg_t loc_to_seg(unsigned int);
   extern seg_t segment_join(seg_t, seg_t);
   extern bool segment_equals(seg_t, seg_t);
-  extern mstring_t string_of_loc(unsigned int);
+  extern mstring_t string_of_loc(seg_t);
   extern mstring_t string_of_segment(seg_t);
   extern List::list_t<mstringptr_t> strings_of_segments(List::list_t<seg_t>);
 

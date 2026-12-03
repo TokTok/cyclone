@@ -61,7 +61,7 @@ void foo(int i) {
 #define THREADS 100
 static int exn_caught[THREADS];
 
-void* runthread(int i) {
+void* runthread(intptr_t i) {
   try {
     if(i%3 == 0) {
 #ifdef __linux__

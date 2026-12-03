@@ -20,8 +20,16 @@ void mkthin_test() {
   let Core::ThinRes{buf2,x2} = Core::mkthin(dyn2,sizeof(int));
   CT_ASSERT(x2 == 0);
 }
+
+void intcmp_test() {
+  int min = -2147483647 - 1, max = 2147483647;
+  CT_ASSERT(Core::intcmp(min, 1) < 0);
+  CT_ASSERT(Core::intcmp(max, -1) > 0);
+  CT_ASSERT(Core::intcmp(3, 3) == 0);
+}
 CT_SUITE_INIT
 CT_ADD_TEST(mkthin_test)
+CT_ADD_TEST(intcmp_test)
 CT_SUITE_END
 
 

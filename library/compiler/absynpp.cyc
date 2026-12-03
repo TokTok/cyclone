@@ -599,10 +599,10 @@ doc_t noncallconv2doc(attributes_t atts) {
     return cat(text(" __declspec("), group("", "", " ", List::map(noncallatt2doc, atts)), text(")"));
   }
   
-  static list_t<stringptr_t> ints2strings(list_t<int> l) {
+  static list_t<stringptr_t> ints2strings(list_t<intptr_t> l) {
     list_t<stringptr_t> res = NULL;
     for (; l != NULL; l = l->tl) {
-      res = new List(new (string_t)aprintf("%d", l->hd), res);
+      res = new List(new (string_t)aprintf("%ld", l->hd), res);
     }
     return imp_rev(res);
   }
@@ -1140,6 +1140,11 @@ doc_t ntyp2doc(type_t t) {
           let kw = text(is_x ? "@extensible datatype " : "datatype ");
           return cat(kw, qvar2doc(tname), text("."), qvar2doc(fname));
       }
+    case &AppType(&IntCon(sn, IntPtr_sz), _):
+      // C has these from <stdint.h>.
+      if (qvar_to_Cids)
+        return text(sn == Unsigned ? "uintptr_t" : "intptr_t");
+      return text(sn == Unsigned ? "__uintptr_t" : "__intptr_t");
     case &AppType(&IntCon(sn, sz), _):
       string_t sns;
       string_t ts;
@@ -1691,7 +1696,7 @@ static bool is_clean_cast(type_t nt, exp_t e) {
   }
 }
 
-doc_t exp2doc_prec(int inprec, exp_t e) {
+doc_t exp2doc_prec(intptr_t inprec, exp_t e) {
   int myprec = exp_prec(e);
   doc_t s;
 
@@ -2006,6 +2011,29 @@ string_t longlong2string(unsigned long long i) {
   return x + index + 1;
 }
 
+// Cyclone's printf can't print a long long.
+static string_t ull2string(unsigned long long u) {
+  char ? x = new { for i < 21 : '\0' };
+  int k    = 19;
+  do {
+    x[k--] = (char)('0' + u % 10);
+    u /= 10;
+  } while (u != 0);
+  return x + k + 1;
+}
+
+// C gives the constant the same type because of the suffix.
+static string_t int_const2string(sign_t sn, long long i, string_t suffix) {
+  if (sn == Unsigned)
+    return aprintf("%sU%s", ull2string((unsigned long long)i), suffix);
+  if (i >= 0)
+    return aprintf("%s%s", ull2string((unsigned long long)i), suffix);
+  // -9223372036854775808LL would negate a constant that doesn't fit.
+  if (((unsigned long long)i << 1) == 0)
+    return aprintf("(-9223372036854775807%s - 1)", suffix);
+  return aprintf("-%s%s", ull2string(-(unsigned long long)i), suffix);
+}
+
 // FIX: take care of sign for Char_c and Short_c
 doc_t cnst2doc(cnst_t c) {
   switch (c) {
@@ -2023,8 +2051,11 @@ doc_t cnst2doc(cnst_t c) {
         return text(aprintf("%uU", (unsigned)i));
       return text(aprintf("%d", i));
 
-    case {.LongLong_c = $(sg, i)}:
-      return text(longlong2string(i));  // FIX: use sign!
+    case {.Long_c = $(sn, i)}:
+      return text(int_const2string(sn, i, "L"));
+
+    case {.LongLong_c = $(sn, i)}:
+      return text(int_const2string(sn, i, "LL"));
 
     case {.Int128_c = $(sg, i)}:
       return text(longlong2string(i));  // FIX: use sign!
@@ -2040,6 +2071,32 @@ doc_t cnst2doc(cnst_t c) {
 
     case {.Wstring_c = s}:
       return cat(text("L\""), text(s), text("\""));
+  }
+}
+
+// True for !a == b and the other comparisons with a ! on the left. C compilers
+// warn about them, because !(a == b) is usually meant, so they get parentheses.
+bool is_not_compared(primop_t p, list_t<exp_t> es) {
+  switch (p) {
+    case Eq:
+    case Neq:
+    case Gt:
+    case Lt:
+    case Gte:
+    case Lte:
+    case UGt:
+    case ULt:
+    case UGte:
+    case ULte:
+      break;
+    default:
+      return false;
+  }
+  switch (es) {
+    case &List{&Exp(_, &Primop_e(Not, _), ...), _}:
+      return true;
+    default:
+      return false;
   }
 }
 
@@ -2064,7 +2121,8 @@ doc_t primapp2doc(int inprec, primop_t p, list_t<exp_t> es) {
   if (ds->tl->tl != NULL)
     Warn::impos("Absynpp::primapp2doc: %s with more than 2 args", string_of_doc(ps, 72));
 
-  return cat(ds->hd, text(" "), ps, text(" "), ds->tl->hd);
+  let lhs = is_not_compared(p, es) ? cat(text("("), ds->hd, text(")")) : ds->hd;
+  return cat(lhs, text(" "), ps, text(" "), ds->tl->hd);
 }
 
 string_t prim2str(primop_t p) {
@@ -2201,6 +2259,34 @@ doc_t stmt2doc(stmt_t st, bool stmtexp, list_t<qvar_t, `H> varsinblock, bool pre
         return cats(List::imp_rev(ds));
       }
 
+      // Lowered code has thousands of statements in a row. Loop over them:
+      // recursion would run out of stack.
+      {
+        list_t<doc_t> ds = NULL;
+        stmt_t curr      = st;
+        while (true) {
+          let next = curr;
+          switch (curr->r) {
+            case &Seq_s(a, b):
+              if (!is_declaration(a) && !is_declaration(b)) {
+                let d = stmt2doc(a, false, varsinblock, curr == st ? prevdecl : false);
+                ds    = new List(line_doc(), new List(d, ds));
+                next  = b;
+              }
+              break;
+            default:
+              break;
+          }
+          if (next == curr)
+            break;
+          curr = next;
+        }
+        if (curr != st) {
+          ds = new List(stmt2doc(curr, stmtexp, varsinblock, false), ds);
+          return cats(List::imp_rev(ds));
+        }
+      }
+
       if (is_declaration(s1))
         return cat(block(false, stmt2doc(s1, false, NULL, prevdecl)),
                    is_declaration(s2)
@@ -2264,13 +2350,36 @@ doc_t stmt2doc(stmt_t st, bool stmtexp, list_t<qvar_t, `H> varsinblock, bool pre
 
     case &Decl_s(d, s1):
       let $(newblock, newvarsinblock) = shadows(d, varsinblock);
-      doc_t s = cat(decl2doc(d), line_doc(), stmt2doc(s1, stmtexp, newvarsinblock, true));
-      if (newblock || gen_clean_cyclone)
-        s = block(stmtexp, s);
+      if (newblock || gen_clean_cyclone) {
+        doc_t s = cat(decl2doc(d), line_doc(), stmt2doc(s1, stmtexp, newvarsinblock, true));
 #if 0
       (gen_clean_cyclone && (!prevdecl || is_region_decl (d))))
 #endif
-      return s;
+        return block(stmtexp, s);
+      }
+      // Loop over a row of declarations too, as for Seq_s above.
+      list_t<doc_t> ds = list(line_doc(), decl2doc(d));
+      stmt_t rest      = s1;
+      let vars         = newvarsinblock;
+      bool more        = true;
+      while (more) {
+        more = false;
+        switch (rest->r) {
+          case &Decl_s(d2, s2):
+            let $(nb, nv) = shadows(d2, vars);
+            if (nb || gen_clean_cyclone)
+              break;
+            ds   = new List(line_doc(), new List(decl2doc(d2), ds));
+            vars = nv;
+            rest = s2;
+            more = true;
+            break;
+          default:
+            break;
+        }
+      }
+      ds = new List(stmt2doc(rest, stmtexp, vars, true), ds);
+      return cats(List::imp_rev(ds));
 
     case &Label_s(x, s1):
       if (decls_first && is_declaration(s1))

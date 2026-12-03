@@ -580,6 +580,7 @@ loop:
 }
 
 static int cmp_index($(int,`a) @x, $(int,`a) @y) { return x->f0 - y->f0; }
+static term_t index_term($(int, term_t) @x) { return x->f1; }
 
 exp_checks_t @exp2ctxt_checks(assn_info_t assn_info, Absyn::exp_t e) {
   let result = Hashtable::lookup_opt(*assn_info, e);
@@ -1479,7 +1480,7 @@ static $(term_t, assn_map_t) vcgen_rexp_inner(env_t env, exp_t e, assn_map_t ami
         }
       }
       dlvs    = rimp_merge_sort(cmp_index, dlvs);
-      let vs  = map(Core::snd, dlvs);
+      let vs  = map(index_term, dlvs);
       let res = (ak == Absyn::UnionA) ? union_aggr(tag, vs, e->topt) : struct_aggr(vs, e->topt);
       return $(res, amin);
     case &Absyn::Comprehension_e(vd, e1, e2, _):

@@ -362,10 +362,10 @@ static void update_heap_stats(struct ProcEnv @env, struct RegionStats @s) {
   env->heap_live = add_point(env->cnt, heap_live, env->heap_live);
 }
 
-static struct Hashtable::Table<unsigned int, unsigned int> *tab = NULL;
-static int uint_cmp(unsigned int i, unsigned int j) { return (i < j) ? (-1) : ((i > j) ? 1 : 0); }
+static struct Hashtable::Table<uintptr_t, uintptr_t> *tab = NULL;
+static int uint_cmp(uintptr_t i, uintptr_t j) { return (i < j) ? (-1) : ((i > j) ? 1 : 0); }
 
-static int uint_hash(unsigned int i) { return (int)i; }
+static int uint_hash(uintptr_t i) { return (int)i; }
 
 static void init_table() { tab = Hashtable::create(101, uint_cmp, uint_hash); }
 
@@ -437,7 +437,7 @@ static bool proc_event(struct ProcEnv @env, aprof_event_t event) {
     case &ReclaimE(ReclaimEvent(time, addr)):
       // this is a unique pointer object that got garbage collected
       try {
-        unsigned int count = Hashtable::lookup((Hashtable::table_t)tab, addr);
+        unsigned int count = (unsigned int)Hashtable::lookup((Hashtable::table_t)tab, addr);
         env->unique_live_bytes -= count;
         env->unique_live = add_point(env->cnt, env->unique_live_bytes, env->unique_live);
         Hashtable::remove((Hashtable::table_t)tab, addr);

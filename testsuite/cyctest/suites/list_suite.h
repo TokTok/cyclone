@@ -14,15 +14,15 @@ void end() {
 
 void list_test() {
   // x = list from 1 to 10, backwards
-  list_t<int> x = NULL;
+  list_t<intptr_t> x = NULL;
   for (int i=1; i<11; i++) x = new List(i,x);
   // xrev = list from 1 to 10, forwards
-  list_t<int> xrev = NULL;
+  list_t<intptr_t> xrev = NULL;
   for (int i=1; i<11; i++) xrev = new List(11-i,xrev);
   CT_ASSERT(0==test_list_cmp(int_cmp,List::rev(x),xrev));
 
   // xrev2 = [1;1;2;2; ...;10;10]
-  list_t<int> xrev2 = NULL;
+  list_t<intptr_t> xrev2 = NULL;
   for (int i=1; i<11; i++) xrev2 = new List(11-i,new List(11-i,xrev2));
   // test mergesort and append
   CT_ASSERT(0==test_list_cmp(int_cmp,xrev2,
@@ -34,10 +34,10 @@ void list_test() {
                                                    List::filter(odd,xrev2)))));
 
   // increment x in place
-  for (list_t<int> y = x; y != NULL; y=y->tl)
+  for (list_t<intptr_t> y = x; y != NULL; y=y->tl)
     y->hd = y->hd + 1;
   // xplus = list from 2 to 11, backwards
-  list_t<int> xplus = NULL;
+  list_t<intptr_t> xplus = NULL;
   for (int i=1; i<11; i++) xplus = new List(i+1,xplus);
   CT_ASSERT(0==test_list_cmp(int_cmp,x,xplus));
 
@@ -47,8 +47,8 @@ void list_test() {
   let rlist = List::rev(slist);
   CT_ASSERT(0==test_list_cmp(strptrcmp,slist,List::rev(rlist)));
 
-  list_t<int> xx = NULL;
-  list_t<int> yy = NULL;
+  list_t<intptr_t> xx = NULL;
+  list_t<intptr_t> yy = NULL;
   // xx = list from 1 to 10, backwards
   for (int i=1; i<11; i++) xx = new List(i,xx);
   // yy = list of 10 11's

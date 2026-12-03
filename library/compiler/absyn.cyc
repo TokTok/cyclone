@@ -263,6 +263,9 @@ MAKE_INT_TYPE(nlonglong_type, None, LongLong_sz);
 MAKE_INT_TYPE(sint128_type, Signed, Int128_sz);
 MAKE_INT_TYPE(uint128_type, Unsigned, Int128_sz);
 MAKE_INT_TYPE(nint128_type, None, Int128_sz);
+MAKE_INT_TYPE(sintptr_type, Signed, IntPtr_sz);
+MAKE_INT_TYPE(uintptr_type, Unsigned, IntPtr_sz);
+MAKE_INT_TYPE(nintptr_type, None, IntPtr_sz);
 
 MAKE_FLOAT_TYPE(float_type, 0);
 MAKE_FLOAT_TYPE(double_type, 1);
@@ -390,6 +393,8 @@ type_t int_type(sign_t sn, size_of_t sz) {
           return slonglong_type;
         case Int128_sz:
           return sint128_type;
+        case IntPtr_sz:
+          return sintptr_type;
         default:
           return slonglong_type;
       }
@@ -408,6 +413,8 @@ type_t int_type(sign_t sn, size_of_t sz) {
           return ulonglong_type;
         case Int128_sz:
           return uint128_type;
+        case IntPtr_sz:
+          return uintptr_type;
         default:
           return ulonglong_type;
       }
@@ -427,6 +434,8 @@ type_t int_type(sign_t sn, size_of_t sz) {
           return nlonglong_type;
         case Int128_sz:
           return nint128_type;
+        case IntPtr_sz:
+          return nintptr_type;
         default:
           return nlonglong_type;
       }
@@ -755,6 +764,7 @@ cnst_t Char_c(sign_t sn, char c) { return Cnst{.Char_c = $(sn, c)}; }
 cnst_t Wchar_c(string_t<`H> s) { return Cnst{.Wchar_c = s}; }
 cnst_t Short_c(sign_t sn, short s) { return Cnst{.Short_c = $(sn, s)}; }
 cnst_t Int_c(sign_t sn, int i) { return Cnst{.Int_c = $(sn, i)}; }
+cnst_t Long_c(sign_t sn, long long l) { return Cnst{.Long_c = $(sn, l)}; }
 cnst_t LongLong_c(sign_t sn, long long l) { return Cnst{.LongLong_c = $(sn, l)}; }
 cnst_t Float_c(string_t<`H> s, int i) { return Cnst{.Float_c = $(s, i)}; }
 cnst_t String_c(string_t<`H> s) { return Cnst{.String_c = s}; }
@@ -1720,10 +1730,10 @@ void visit_stmt(bool(@f1)(`a, exp_t), bool(@f2)(`a, stmt_t),
  */
 
 static void i_visit_type(bool(@f)(`a, type_t),
-                          `a env, type_t t, Hashtable::table_t<type_t, int>);
+                          `a env, type_t t, Hashtable::table_t<type_t, intptr_t>);
 
 static void i_visit_tycon_types(bool(@f)(`a, type_t),
-                     `a env, tycon_t t, Hashtable::table_t<type_t, int> seen) {
+                     `a env, tycon_t t, Hashtable::table_t<type_t, intptr_t> seen) {
   switch (t) {
     case &DatatypeFieldCon({.KnownDatatypefield = $(dtd, dtf)}):
       let ts = dtf->typs;
@@ -1764,7 +1774,7 @@ static void i_visit_tycon_types(bool(@f)(`a, type_t),
 
 // walk over the structure of a type
 static void i_visit_type(bool(@f)(`a, type_t),
-              `a env, type_t t, Hashtable::table_t<type_t, int> seen) {
+              `a env, type_t t, Hashtable::table_t<type_t, intptr_t> seen) {
   if (Hashtable::lookup_opt(seen, t))
     return;
   Hashtable::insert(seen, t, 1);
@@ -1867,13 +1877,16 @@ static void i_visit_type(bool(@f)(`a, type_t),
   }
 }
 
-int cmp_ptr(`a a, `a b) { return (unsigned int)a - (unsigned int)b; }
+int cmp_ptr(`a a, `a b) {
+  uintptr_t x = (uintptr_t)a, y = (uintptr_t)b;
+  return (x > y) - (x < y);
+}
 
 int hash_ptr(`a a) { return (unsigned int)a; }
 
 void visit_type(bool(@f)(`a, type_t), `a env, type_t t) {
   region r;
-  Hashtable::table_t<type_t, int> seen = Hashtable::rcreate(r, 20, cmp_ptr, hash_ptr);
+  Hashtable::table_t<type_t, intptr_t> seen = Hashtable::rcreate(r, 20, cmp_ptr, hash_ptr);
   i_visit_type(f, env, t, seen);
 }
 

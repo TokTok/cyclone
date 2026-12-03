@@ -136,6 +136,8 @@ static char cnst2char(cnst_t cnst, Lexing::Lexbuf lb) {
   switch (cnst) {
     case {.Int_c = $(_, i)}:
       return (char)i;
+    case {.Long_c = $(_, i)}:
+      return (char)i;
     case {.LongLong_c = $(_, i)}:
       return (char)i;
     case {.Char_c = $(_, c)}:
@@ -196,7 +198,9 @@ static $(string_t, short, bool) rw_array[] = {
   $("__inline",             INLINE,          true ),
   $("int",                  INT,             true ),
   $("__int128_t",           INT128_T,        true ),
+  $("__intptr_t",           INTPTR_T,        false),
   $("__uint128_t",          UINT128_T,       true ),
+  $("__uintptr_t",          UINTPTR_T,       false),
   $("let",                  LET,             false),
   $("long",                 LONG,            true ),
   $("malloc",               MALLOC,          false),
@@ -344,7 +348,7 @@ static int do_possible_qualifier(Lexing::Lexbuf lexbuf) {
 }
 
 ///////////////////////// Trie manipulation ///////////////////////
-static trie_t<`d> empty_trie(region_t<`d> d, int dummy) { return rnew(d) Trie(Zero(), false); }
+static trie_t<`d> empty_trie(region_t<`d> d, intptr_t dummy) { return rnew(d) Trie(Zero(), false); }
 
 //     ['0'-'9'] --> [0,9]
 //     ['A'-'Z'] --> [10, 35]
@@ -405,7 +409,7 @@ static trie_t<`r> trie_lookup(region_t<`r> r, trie_t<`r> t, string_t buff, int o
   return t;
 }
 
-static int str_index_body(region_t<`d> d, $(trie_t<`d>, Xarray::xarray_t<stringptr_t<`H, `H>, `d>,
+static intptr_t str_index_body(region_t<`d> d, $(trie_t<`d>, Xarray::xarray_t<stringptr_t<`H, `H>, `d>,
                                             string_t buff, int offset, int len) @env) {
   let $(tree, symbols, buff, offset, len) = *env;
   let t = trie_lookup(d, tree, buff, offset, len);
@@ -428,14 +432,14 @@ static int str_index(string_t buff, int offset, int len) {
   let res = open_region(dyn, &env, str_index_body);
   *idt = DynTrieSymbols{dyn, t, symbols};
   idt :=: ids_trie;
-  return res;
+  return (int)res;
 }
 
 static int str_index_lbuf(Lexing::Lexbuf lbuf) {
   return str_index(lbuf->lex_buffer, lbuf->lex_start_pos, lbuf->lex_curr_pos - lbuf->lex_start_pos);
 }
 
-static int insert_typedef_body(region_t<`d> h, $(trie_t<`d>, string_t s) @arg) {
+static intptr_t insert_typedef_body(region_t<`d> h, $(trie_t<`d>, string_t s) @arg) {
   let $(t, s) = *arg;
   let t_node = trie_lookup(h, t, s, 0, numelts(s) - 1);
   t_node->shared_str = true;
@@ -492,60 +496,59 @@ static int int_of_char(char c) {
   throw new Invalid_argument("string to integer conversion");
 }
 
+// C gives an integer constant the first type from a list that can hold the
+// value. The list depends on the suffix and the base. Here int and long count
+// as 32 bits wide and long long as 64, as on the smallest target, so a long
+// that needs more bits is a long long.
 static cnst_t intconst(Lexing::Lexbuf lbuf, int start, int end, int base) {
-  sign_t sn = None;
-
   start += lbuf->lex_start_pos;
   mstring_t buff = lbuf->lex_buffer + start;
   int end2 = lbuf->lex_curr_pos - end;
   int len = end2 - start;
-  size_of_t size = Int_sz;
-  bool declared_size = false;
-  cnst_t res;
 
-  if (len >= 1 && (buff[len - 1] == 'l' || buff[len - 1] == 'L')) {
-    // size is at least long (default), but could be long long
-    len -= 1;
-    declared_size = true;
-    if (len >= 1 && (buff[len - 1] == 'l' || buff[len - 1] == 'L')) {
-      len -= 1;
-      size = LongLong_sz;
-    }
-  }
-  if (len >= 1 && (buff[len - 1] == 'u' || buff[len - 1] == 'U')) {
-    len -= 1;
-    sn = Unsigned;
-  }
-  if (sn == Unsigned) {
-    unsigned long long int n = 0;
-    for (int i = 0; i < len; i++)
-      n = n * base + (unsigned long long int)int_of_char(buff[i]);
-    if (n > ((unsigned long long int)0xffffffff)) {
-      if (declared_size && size == Int_sz)
-        err("integer constant too large", lbuf);
-      size = LongLong_sz;
-    }
-    if (size == Int_sz)
-      res = Cnst{.Int_c = $(sn, (unsigned)n)};
+  int longs = 0;
+  bool is_unsigned = false;
+  while (len >= 1) {
+    let c = buff[len - 1];
+    if ((c == 'l' || c == 'L') && longs < 2)
+      longs++;
+    else if ((c == 'u' || c == 'U') && !is_unsigned)
+      is_unsigned = true;
     else
-      res = Cnst{.LongLong_c = $(sn, n)};
-  } else {
-    long long int n = 0;
-    for (int i = 0; i < len; i++) {
-      n = n * base + (long long int)int_of_char(buff[i]);
-    }
-    long long unsigned x = ((unsigned long long)n >> 32);
-    if (x != 0xffffffff && x != 0x00000000) {
-      if (declared_size && size == Int_sz)
-        err("integer constant too large", lbuf);
-      size = LongLong_sz;
-    }
-    if (size == Int_sz)
-      res = Cnst{.Int_c = $(sn, (int)n)};
-    else
-      res = Cnst{.LongLong_c = $(sn, n)};
+      break;
+    len--;
   }
-  return res;
+
+  unsigned long long max = 0;
+  unsigned long long n   = 0;
+  max                    = ~max;  // not a constant: older compilers fold it to 32 bits
+  for (int i = 0; i < len; i++) {
+    unsigned long long d = (unsigned long long)int_of_char(buff[i]);
+    if (n > (max - d) / (unsigned long long)base) {
+      err("integer constant too large", lbuf);
+      return Int_c(None, 0);
+    }
+    n = n * base + d;
+  }
+
+  // Octal and hex constants may also be unsigned when they don't fit.
+  bool may_be_unsigned = is_unsigned || base != 10;
+  bool signed_ok       = !is_unsigned;
+  if (longs == 0) {
+    if (signed_ok && n <= 0x7fffffff)
+      return Int_c(None, (int)n);
+    if (may_be_unsigned && n <= 0xffffffffU)
+      return Int_c(Unsigned, (int)n);
+  }
+  if (longs == 1) {
+    if (signed_ok && n <= 0x7fffffff)
+      return Long_c(None, (long long)n);
+    if (may_be_unsigned && n <= 0xffffffffU)
+      return Long_c(Unsigned, (long long)n);
+  }
+  if (signed_ok && n <= max >> 1)
+    return LongLong_c(None, (long long)n);
+  return LongLong_c(Unsigned, (long long)n);
 }
 
 // ************************* STRING CONSTANTS *************************
@@ -1207,7 +1210,7 @@ void pos_init() {
   pos_info = NULL;
 }
 
-static Xarray::xarray_t<stringptr_t, `d> empty_xarray(region_t<`d> id_rgn, int dummy) {
+static Xarray::xarray_t<stringptr_t, `d> empty_xarray(region_t<`d> id_rgn, intptr_t dummy) {
   Xarray::xarray_t<stringptr_t, `d> symbols = Xarray::rcreate(id_rgn, 101, new ((string_t) ""));
   // don't use first entry b/c 0 means "not a symbol"
   Xarray::add(symbols, &bogus_string);

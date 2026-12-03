@@ -154,15 +154,18 @@ bool is_typedef_type(type_t t) {
   }
 }
 bool is_boxed(type_t t) { return type_kind(t)->kind == BoxKind; }
+// Only an integer as wide as a pointer can stand for a boxed type variable,
+// which is a void * in C.
+bool is_word_size(size_of_t sz) { return sz == IntPtr_sz; }
 
 /////////////////////////////////////////////////////////////
 // The following predicates may constrain things as indicated
 
-// side effect: constrains an evar to signed int
+// side effect: constrains an evar to signed int, or to intptr_t if it's boxed
 bool is_integral(exp_t e) {
   switch (compress((type_t)e->topt)) {
     case &Evar(...):
-      return unify((type_t)e->topt, sint_type);
+      return unify((type_t)e->topt, sint_type) || unify((type_t)e->topt, sintptr_type);
     case t:
       return is_integral_type(t);
   }
@@ -785,7 +788,6 @@ static kind_t field_kind(type_t field_type, list_t<type_t> ts, list_t<tvar_t> tv
 // Note that both Evars and VarTypes should have their kinds established
 // by this point.
 kind_t type_kind(type_t t) {
-  // FIX: we're assuming sizeof(int) = sizeof(long) = sizeof(void *) here
   switch (compress(t)) {
     case &Cvar(k, ...):
       fallthru(k);
@@ -800,7 +802,7 @@ kind_t type_kind(type_t t) {
         case &VoidCon:
           return &Kinds::mk;
         case &IntCon(_, sz):
-          return (sz == Int_sz || sz == Long_sz) ? &Kinds::bk : &Kinds::mk;
+          return is_word_size(sz) ? &Kinds::bk : &Kinds::mk;
         case &ComplexCon:
         case &FloatCon(_):
           return &Kinds::mk;
@@ -818,7 +820,7 @@ kind_t type_kind(type_t t) {
         case &BuiltinCon(_, k):
           return k;
         case &TagCon:
-          return &Kinds::bk;
+          return &Kinds::mk;  // an unsigned int in C
         case &JoinCon:
         case &RgnsCon:
           return &Kinds::ek;
@@ -1268,7 +1270,7 @@ bool subset_effect(bool may_constrain_evars, type_t e1, type_t e2) {
           // within e2 -- if we don't find it, try unifying something, and
           // failing that, just try to pin it down to something without regions.
           return (type_in_effect(may_constrain_evars, t2, e2) ||
-                  (may_constrain_evars && unify(t2, sint_type)));
+                  (may_constrain_evars && (unify(t2, sint_type) || unify(t2, sintptr_type))));
         case e:
           return subset_effect(may_constrain_evars, e, e2);
       }
@@ -1646,11 +1648,11 @@ static int tycon2int(tycon_t t) {
     case &IntCon(None, Int_sz):
       return 509;
     case &IntCon(Unsigned, Long_sz):
-      return 507;  // NB: treating long == int
+      return 510;
     case &IntCon(Signed, Long_sz):
-      return 508;
+      return 511;
     case &IntCon(None, Long_sz):
-      return 509;
+      return 512;
     case &IntCon(Unsigned, LongLong_sz):
       return 513;
     case &IntCon(Signed, LongLong_sz):
@@ -1669,6 +1671,12 @@ static int tycon2int(tycon_t t) {
       return 520;
     case &IntCon(None, Int128_sz):
       return 521;
+    case &IntCon(Unsigned, IntPtr_sz):
+      return 522;
+    case &IntCon(Signed, IntPtr_sz):
+      return 523;
+    case &IntCon(None, IntPtr_sz):
+      return 524;
     default:
       return tagof(t);
   }
@@ -1987,6 +1995,12 @@ bool will_lose_precision(type_t t1, type_t t2) {
           return false;
         case $(&IntCon(_, LongLong_sz), _):
           return true;  // see prev cases
+        case $(&IntCon(_, IntPtr_sz), &IntCon(_, IntPtr_sz)):
+        case $(&IntCon(_, IntPtr_sz), &IntCon(_, LongLong_sz)):
+        case $(&IntCon(_, IntPtr_sz), &IntCon(_, Int128_sz)):
+          return false;
+        case $(&IntCon(_, IntPtr_sz), _):
+          return true;  // wider than long on Windows, and than int on 64-bit targets
 
           // FIX:  assuming sizeof(int) = sizeof(long)
         case $(&IntCon(_, Long_sz), &IntCon(_, Int_sz)):
@@ -2043,6 +2057,16 @@ type_t max_arithmetic_type(type_t t1, type_t t2) {
         case $(_, &IntCon(_, LongLong_sz)):
           return slonglong_type;
 
+        // On every target, long <= intptr_t <= long long.
+        case $(&IntCon(Unsigned, IntPtr_sz), _):
+        case $(_, &IntCon(Unsigned, IntPtr_sz)):
+        case $(&IntCon(_, IntPtr_sz), &IntCon(Unsigned, Long_sz)):
+        case $(&IntCon(Unsigned, Long_sz), &IntCon(_, IntPtr_sz)):
+          return uintptr_type;
+        case $(&IntCon(_, IntPtr_sz), _):
+        case $(_, &IntCon(_, IntPtr_sz)):
+          return sintptr_type;
+
         case $(&IntCon(Unsigned, Long_sz), _):
         case $(_, &IntCon(Unsigned, Long_sz)):
           return ulong_type;
@@ -2078,8 +2102,9 @@ bool coerce_list(aqualbnds_t aqb, type_t t, list_t<exp_t> es) {
       if (max_arith_type == NULL || will_lose_precision(t1, max_arith_type->v))
         max_arith_type = new Opt(t1);
   }
-  // unify the max arithmetic type with the result type t
-  if (max_arith_type != NULL)
+  // unify the max arithmetic type with the result type t, unless t is already
+  // an arithmetic type the elements convert to
+  if (max_arith_type != NULL && !is_arithmetic_type(t))
     if (!unify(t, max_arith_type->v))
       return false;  // FIX? Why no error?
   // now coerce each expression to the type t as if by assignment
@@ -2091,19 +2116,20 @@ bool coerce_list(aqualbnds_t aqb, type_t t, list_t<exp_t> es) {
   return true;
 }
 
-// coerce e to have type "bool" (int) -- used in conditionals
+// coerce e to have type "bool" -- used in conditionals
 // Note: explicit cast is needed only for fat pointers, I think.
 bool coerce_to_bool(exp_t e) {
-  if (!coerce_sint_type(e))
-    switch (compress((type_t)e->topt)) {
-      case &PointerType(_):
-        // TODO(iphydf): Get a uintptr_type here.
-        unchecked_cast(e, ulonglong_type, Other_coercion);
-        break;
-      default:
-        return false;
-    }
-  return true;
+  // C tests any integer against 0. A cast to int would drop the high bits of a
+  // wider one.
+  if (unify((type_t)e->topt, sint_type) || is_integral_type((type_t)e->topt))
+    return true;
+  switch (compress((type_t)e->topt)) {
+    case &PointerType(_):
+      unchecked_cast(e, uintptr_type, Other_coercion);
+      return true;
+    default:
+      return false;
+  }
 }
 
 static bool coerce_Xint_type(type_t Xint_type, exp_t e) {
@@ -2256,6 +2282,7 @@ bool is_zero(exp_t e) {
     case &Const_e({.Int_c = $(_, 0)}):
     case &Const_e({.Char_c = $(_, 0)}):
     case &Const_e({.Short_c = $(_, 0)}):
+    case &Const_e({.Long_c = $(_, 0)}):
     case &Const_e({.LongLong_c = $(_, 0)}):
     case &Const_e({.Int128_c = $(_, 0)}):
     case &Pragma_e(...):
@@ -2288,12 +2315,13 @@ bool is_zero(exp_t e) {
 bool zero_to_null(type_t t2, exp_t e1) {
   if (!is_zero(e1))
     return false;
-  switch (compress(t2)) {
+  let t = compress(t2);
+  switch (t) {
     case &PointerType(PtrInfo(_, _, PtrAtts(_, nbl, ...))):
       if (!force_type2bool(true, nbl))
         return false;
       e1->r    = null_exp(0)->r;
-      e1->topt = t2;
+      e1->topt = t;  // toc needs the pointer type here, not the typedef
       return true;
     default:
       return false;
@@ -2416,6 +2444,28 @@ bool coerce_arg(aqualbnds_t aqb, exp_t e, type_t t2, bool *alias_coercion) {
 
   if (zero_to_null(t2, e))
     return true;
+
+  // Integers given for boxed type variables become intptr_t, or uintptr_t if
+  // they're unsigned.
+  if (is_integral_type(t1) && !is_boxed(t1))
+    switch ($(compress(t1), compress(t2))) {
+      case $(t1c, &Evar(&Opt(k), ...)) && k->kind == BoxKind:
+        let word = sintptr_type;
+        switch (t1c) {
+          case &AppType(&IntCon(Unsigned, _), _):
+            word = uintptr_type;
+            break;
+          default:
+            break;
+        }
+        if (unify(t2, word)) {
+          unchecked_cast(e, word, No_coercion);
+          return true;
+        }
+        break;
+      default:
+        break;
+    }
 
   bool do_alias_coercion = false;
   // do this before unification -- because the region type can change after
@@ -3071,6 +3121,7 @@ void check_bitfield(seg_t loc, type_t field_type, exp_opt_t width, stringptr_t<`
           case Short_sz:
             bad = (w > 16);
             break;
+          case IntPtr_sz:
           case Long_sz:
           case Int_sz:
             bad = (w > 32);
@@ -3854,7 +3905,7 @@ static void replace_cvar_fn(type_t *b, type_t env) {
   }
 }
 
-static void revert_one_cvar(type_t *b, int ignore) {
+static void revert_one_cvar(type_t *b, intptr_t ignore) {
   switch (*b) {
     case &Cvar(_, _, _, _, _, _, ovfat):
       if (!ovfat) {

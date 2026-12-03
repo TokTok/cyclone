@@ -194,6 +194,10 @@ static type_t tcConst(Tc::tc_context_t ctx, tenv_t te, seg_t loc, type_t *topt, 
       return ushort_type;
     case {.Short_c = _}:
       return sshort_type;
+    case {.Long_c = $(Unsigned, _)}:
+      return ulong_type;
+    case {.Long_c = _}:
+      return slong_type;
     case {.LongLong_c = $(Unsigned, _)}:
       return ulonglong_type;
     case {.LongLong_c = _}:
@@ -228,6 +232,8 @@ static type_t tcConst(Tc::tc_context_t ctx, tenv_t te, seg_t loc, type_t *topt, 
           *c = Short_c(sn, (short)i);  // truncate i
           return tcConst(ctx, te, loc, NULL, c, e);
         case &AppType(&IntCon(sn, Int_sz), _):
+          fallthru(sn);
+        case &AppType(&IntCon(sn, IntPtr_sz), _):
           fallthru(sn);
         case &AppType(&IntCon(sn, Long_sz), _):
           // we must update the sign on the constant so that we pretty-print
@@ -335,7 +341,7 @@ static type_t tcVar(Tc::tc_context_t ctx, tenv_t te, seg_t loc, type_t *topt, ex
 }
 
 static void check_format_args(Tc::tc_context_t ctx, tenv_t te, exp_t fmt, opt_t<list_t<exp_t>> opt_args, int arg_cnt,
-                              list_t<int,`H> @alias_arg_exps, bool isCproto,
+                              list_t<intptr_t,`H> @alias_arg_exps, bool isCproto,
                               list_t<type_t> type_getter<`r::E>(tenv_t, string_t<`r>, bool,
                                                                 seg_t)) {
   // check the format string and get the types it requires
@@ -1231,7 +1237,7 @@ static bool inst_with_joineff(list_t<$(tvar_t, type_t) @> orig,
 // e(es)
 static type_t tcFnCall(Tc::tc_context_t ctx, tenv_t te_orig, seg_t loc, type_t *topt, exp_t call, exp_t e,
                        list_t<exp_t,`H> args, vararg_call_info_t *`H @vararg_call_info,
-                       list_t<int,`H> @alias_arg_exps) {
+                       list_t<intptr_t,`H> @alias_arg_exps) {
   // if e is a vararg function then we need to declare a new local
   // region block -- we just do it always here.
   let es      = args;
@@ -1353,9 +1359,7 @@ static type_t tcFnCall(Tc::tc_context_t ctx, tenv_t te_orig, seg_t loc, type_t *
                   bool alias_coercion = false;
                   exp_t e1            = es->hd;
                   vci->num_varargs++;
-                  // Not &vt: vt is in scope at a try below.
-                  type_t expected = vt;
-                  tcExp(ctx, te, &expected, e1);
+                  tcExp(ctx, te, &vt, e1);
                   if (!coerce_arg(curr_aquals_bounds(te), e1, vt, &alias_coercion))
                     err_and_explain(loc, "vararg requires type ", vt, " but argument has type ",
                                     e1->topt);
@@ -2058,6 +2062,9 @@ static type_t tcArray(Tc::tc_context_t ctx, tenv_t te, seg_t loc, type_t *elt_to
 
   for (_ es2 = es; es2 != NULL; es2 = es2->tl)
     tcExpInitializer(ctx, te, elt_topt, es2->hd);
+  // As in C, the elements convert to a declared arithmetic element type.
+  if (elt_topt != NULL && Tcutil::is_arithmetic_type(*elt_topt))
+    Unify::unify(res, *elt_topt);
 
   if (!coerce_list(curr_aquals_bounds(te), res, es))
     // JGMFIX: lousy error messages...
@@ -2128,6 +2135,10 @@ static type_t tcComprehension(Tc::tc_context_t ctx, tenv_t te, seg_t loc, type_t
 
   // type-check the body in the new environment
   type_t t = tcExp(ctx, te, topt2, body);
+  // As in C, the body converts to a declared arithmetic element type.
+  if (topt2 != NULL && Tcutil::is_arithmetic_type(*topt2) && Tcutil::is_arithmetic_type(t) &&
+      coerce_assign(curr_aquals_bounds(te), body, *topt2))
+    t = *topt2;
   // must ensure unique pointers aren't copied out of non-unique paths
   check_consume(body->loc, curr_aquals_bounds(te), t, body);
   if (te->le == NULL) {
@@ -2747,8 +2758,8 @@ static type_t tcSwap(Tc::tc_context_t ctx, tenv_t te, seg_t loc, type_t *topt, e
     default:
       break;
   }
-  // check to see that the type is word-sized or a pointer
-  if (!is_boxed(t1) && !is_pointer_type(t1))
+  // check to see that the type is an integer, word-sized or a pointer
+  if (!is_boxed(t1) && !is_pointer_type(t1) && !is_integral_type(t1))
     Warn::err2(loc, "swap not allowed for non-pointer or non-word-sized types");
   // Check to see if e1 is an lvalue after typechecking, so that
   // UnknownIds have been resolved.
@@ -3088,7 +3099,7 @@ static type_t tcExpNoPromote(Tc::tc_context_t ctx, tenv_t te, type_t *topt, exp_
 // that, and then update the expression e.  Assumes that
 // alias_arg_exps is sorted in ascending order.
 // bool return value indicates if the recheck has any chance of success
-static bool insert_alias_stmts(tenv_t te, exp_t e, exp_t fn_exp, list_t<int> alias_arg_exps) {
+static bool insert_alias_stmts(tenv_t te, exp_t e, exp_t fn_exp, list_t<intptr_t> alias_arg_exps) {
   let decls = NULL;
   // first update the function's arguments to include the coercions
   switch (fn_exp->r) {
@@ -3208,7 +3219,7 @@ static void tcExpNoInst(Tc::tc_context_t ctx, tenv_t te, type_t *topt, exp_t e) 
           fn_exp = e;
           break;
       }
-      list_t<int> alias_arg_exps = NULL;
+      list_t<intptr_t> alias_arg_exps = NULL;
       t = tcFnCall(ctx, te, loc, topt, e, e1, es, vci, &alias_arg_exps);
       if (alias_arg_exps != NULL && ok) {
         alias_arg_exps = imp_rev(alias_arg_exps);

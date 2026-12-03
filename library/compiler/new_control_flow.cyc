@@ -75,7 +75,7 @@ typedef struct CFStmtAnnot cf_stmt_annot_t;
 struct AnalEnv {
   JumpAnalysis::jump_anal_res_t all_tables;
   Hashtable::table_t<stmt_t, stmt_opt_t> succ_table;
-  Hashtable::table_t<stmt_t, int> pat_pop_table;
+  Hashtable::table_t<stmt_t, intptr_t> pat_pop_table;
   flow_env_t fenv;
   bool iterate_again;  // set to true when a visited flow is updated
   int iteration_num;   // update annotations with this on each visit
@@ -1056,9 +1056,9 @@ static $(flow_t, absRval_t)
       // for strange reasons, use_Rval is fine for the function pointer:
       let outflow = use_Rval(env, e1->loc, fst_outflow, r1);
       // we just just "use" each arg except for the "initializes" attribute
-      list_t<int> init_params          = NULL;
-      list_t<int> nolive_unique_params = NULL;
-      list_t<int> consume_params       = NULL;
+      list_t<intptr_t> init_params          = NULL;
+      list_t<intptr_t> nolive_unique_params = NULL;
+      list_t<intptr_t> consume_params       = NULL;
       switch (compress((type_t)e1->topt)) {
         case &PointerType(PtrInfo(t, _, _)):
           switch (compress(t)) {
@@ -2453,7 +2453,7 @@ static void check_dropped_unique(analenv_t env, flow_t inflow, decl_t decl) {
 // outside their scope, attempt to unconsume them in [inflow], and
 // return the resulting flow.
 static flow_t unconsume_pat_vars(analenv_t env, stmt_t src, flow_t inflow, stmt_t dest) {
-  int num_pop = Hashtable::lookup(env->pat_pop_table, src);
+  int num_pop = (int)Hashtable::lookup(env->pat_pop_table, src);
 
   for (_ x = env->unique_pat_vars; num_pop > 0; x = x->tl, --num_pop) {
     let &$(is_open, pat_stmt, roots, es) = x->hd;

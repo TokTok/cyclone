@@ -1065,7 +1065,7 @@ int sprintf(char ? @nozeroterm s, const char ? fmt, ... inject parg_t ap)
   return vsnprintf(s, numelts(s), fmt, ap);
 }
 
-static int putc_void(int c, int dummy) {
+static int putc_void(int c, intptr_t dummy) {
   return 1;
 }
 

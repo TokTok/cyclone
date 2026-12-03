@@ -153,7 +153,7 @@ extern "C include" {
   struct use_use_pci_dev uupd[100];
 
   struct module_symbol {
-    unsigned long a;
+    uintptr_t a;
     int b;
   };
 }

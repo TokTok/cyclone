@@ -119,8 +119,8 @@ namespace Bitvec {
     return ans;
   }
 
-  List::list_t<int> to_sorted_list(bitvec_t bvec, int sz) {
-    List::list_t<int> ans = NULL;
+  List::list_t<intptr_t> to_sorted_list(bitvec_t bvec, int sz) {
+    List::list_t<intptr_t> ans = NULL;
     for (int pos = sz - 1; pos >= 0;) {
       int word = POS_TO_WORD(pos);
       int bits = bvec[word];

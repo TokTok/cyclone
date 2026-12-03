@@ -290,9 +290,9 @@ static void anal_fd(jump_anal_res_t tables, fndecl_t fd) {
 
   anal_stmt(senv, fd->body);
 
-  table_t<stmt_t, int> pop_table         = make_ptr_table();
+  table_t<stmt_t, intptr_t> pop_table         = make_ptr_table();
   table_t<stmt_t, stmt_opt_t> succ_table = make_ptr_table();
-  table_t<stmt_t, int> pat_pop_table     = make_ptr_table();
+  table_t<stmt_t, intptr_t> pat_pop_table     = make_ptr_table();
 
   let stmt_info = fenv->stmt_info;
   for (let jumpers = fenv->jumpers; jumpers != NULL; jumpers = jumpers->tl) {

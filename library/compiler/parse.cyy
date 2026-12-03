@@ -58,7 +58,7 @@ using Parse;
 %token NEW QNEW ABSTRACT FALLTHRU USING NAMESPACE NOINFERENCE DATATYPE
 %token MALLOC RMALLOC RVMALLOC RMALLOC_INLINE QMALLOC CALLOC QCALLOC RCALLOC SWAP
 %token ASSERT
-%token REGION_T TAG_T REGION RNEW REGIONS
+%token REGION_T TAG_T INTPTR_T UINTPTR_T REGION RNEW REGIONS
 %token PORTON PORTOFF PRAGMA TEMPESTON TEMPESTOFF
 %token AQ_ALIASABLE  AQ_REFCNT AQ_RESTRICTED AQ_UNIQUE AQUAL_T
 %token NUMELTS TAGOF VALUEOF VALUEOF_T TAGCHECK NUMELTS_QUAL THIN_QUAL
@@ -815,6 +815,14 @@ type_specifier_notypedef
 	| UINT128_T
 		{
 		  $$ = ^$(type_spec (uint128_type, SLOC (@1)));
+		}
+	| INTPTR_T
+		{
+		  $$ = ^$(type_spec (sintptr_type, SLOC (@1)));
+		}
+	| UINTPTR_T
+		{
+		  $$ = ^$(type_spec (uintptr_type, SLOC (@1)));
 		}
 	| SIGNED
 		{
@@ -2729,6 +2737,10 @@ pattern
 		      break;
 		    case &Const_e ({ .Int_c = $(s, i) }):
 		      $$ = ^$(new_pat (new Int_p (s, i), e->loc));
+		      break;
+		    case &Const_e ({ .Long_c = $(s, i) }):
+		      // The lexer only makes long constants that fit in 32 bits.
+		      $$ = ^$(new_pat (new Int_p (s, (int)i), e->loc));
 		      break;
 		    case &Const_e ({ .Float_c = $(s, i) }):
 		      $$ = ^$(new_pat (new Float_p (s, i), e->loc));

@@ -64,6 +64,19 @@ void _push_handler(struct _handler_cons *new_handler) {
 // Invariant: result is non-null
 void _npop_handler(int n) { _npop_frame(n); }
 
+// Run body(env), the body of a try, under a handler for exceptions. Returns 1
+// if it threw, and 0 if it returned, having popped the handler. The setjmp is
+// here, not in the function with the try, so the locals of that function stay
+// defined after a throw.
+int _cyc_try(void (*body)(void *), void *env) {
+  struct _handler_cons h;
+  _push_handler(&h);
+  if (setjmp(h.handler))
+    return 1;
+  body(env);
+  return 0;
+}
+
 void _pop_handler() {
   // if (_top_frame() == NULL || _top_frame()->tag != 0) {
   //   errquit("internal error: _pop_handler");

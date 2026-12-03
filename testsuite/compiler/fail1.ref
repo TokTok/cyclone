@@ -113,8 +113,8 @@ cyclone/testsuite/compiler/fail1.cyc:536:2: x was declared with type $(int,int) 
 cyclone/testsuite/compiler/fail1.cyc:541:24: expecting unsigned int, found $(int,int)
 cyclone/testsuite/compiler/fail1.cyc:553:2: can't construct abstract struct F103
 cyclone/testsuite/compiler/fail1.cyc:560:2: too many explicit witness types
-cyclone/testsuite/compiler/fail1.cyc:565:17: field x of struct F104 expects type int != $(int,int)
-  $(int,int) and int are not compatible. 
+cyclone/testsuite/compiler/fail1.cyc:565:31: field x of struct F104 expects type __intptr_t != $(int,int)
+  $(int,int) and __intptr_t are not compatible. 
 cyclone/testsuite/compiler/fail1.cyc:572:23: field y of struct expects type int != $(int,int)
   $(int,int) and int are not compatible. 
 cyclone/testsuite/compiler/fail1.cyc:579:7: datatype constructor F107 expects argument of type int but this argument has type 
@@ -213,9 +213,9 @@ cyclone/testsuite/compiler/fail1.cyc:876:0: variable f190 has different attribut
 cyclone/testsuite/compiler/fail1.cyc:878:0: variable f190 has different type qualifiers
 cyclone/testsuite/compiler/fail1.cyc:882:0: redefinition of function f191
 cyclone/testsuite/compiler/fail1.cyc:885:0: unbound type variable `a when checking `a
-cyclone/testsuite/compiler/fail1.cyc:887:0: type int has kind B but as used here needs kind I
+cyclone/testsuite/compiler/fail1.cyc:887:0: type int has kind M but as used here needs kind I
 cyclone/testsuite/compiler/fail1.cyc:893:2: extern "C" functions cannot be implemented in Cyclone
-cyclone/testsuite/compiler/fail1.cyc:896:0: type int has kind B but as used here needs kind I
+cyclone/testsuite/compiler/fail1.cyc:896:0: type int has kind M but as used here needs kind I
 cyclone/testsuite/compiler/fail1.cyc:898:0: function declaration has repeated parameter: x
 cyclone/testsuite/compiler/fail1.cyc:900:0: unbound type variable `a when checking `a <`b::B>(`b x:ALIASABLE >= aquals(`a),ALIASABLE >= aquals(`b))
 

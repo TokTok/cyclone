@@ -944,11 +944,11 @@ CT_SUITE_BEGIN(Tc)
       e->topt = star_type(sint_type, heap_rgn_type, al_qual_type, empty_tqual(0), false_type, false_type);
       CT_ASSERT(Tcutil::coerce_to_bool(e));
       switch (compress((type_t)e->topt)) {
-      case &AppType(&IntCon(Unsigned, LongLong_sz), _):
+      case &AppType(&IntCon(Unsigned, IntPtr_sz), _):
           CT_OK();
           break;
       default:
-          CT_FAILM("Expected a pointer in a condition to become unsigned long long");
+          CT_FAILM("Expected a pointer in a condition to become uintptr_t");
       }
   }
 

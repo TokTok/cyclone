@@ -1,0 +1,45 @@
+#include "cyclone/library/std/core.h"
+#include "cyclone/testsuite/cyctest.h"
+
+// Regression tests for the types of integer constants and of the constants
+// casts of them fold to. Each used to lose its width or sign in the C.
+
+CT_SUITE_BEGIN(IntConstants)
+
+void begin() { }
+void end() { }
+
+static long long shift(long long x, int n) { return x >> n; }
+
+void test_long_long() {
+  long long a = (long long)1 << 40;
+  CT_ASSERT(shift(a, 40) == 1);
+  long long b = 1LL << 40;
+  CT_ASSERT(shift(b, 40) == 1);
+  long long z = 0LL;
+  CT_ASSERT(z == 0);
+  CT_ASSERT(-5LL < 0);
+}
+
+void test_long() {
+  long a = 1L << 20;
+  CT_ASSERT(a == 1048576);
+  long b = (long)1 << 20;
+  CT_ASSERT(b == 1048576);
+}
+
+void test_too_large_for_int() {
+  CT_ASSERT(2147483648 > 0);
+  CT_ASSERT(0xffffffff > 0);
+  CT_ASSERT(4294967296L > 0);
+}
+
+CT_SUITE_INIT
+CT_ADD_TEST(test_long_long)
+CT_ADD_TEST(test_long)
+CT_ADD_TEST(test_too_large_for_int)
+CT_SUITE_END
+
+CT_MAIN_BEGIN(print_level)
+CT_SUITE_REGISTER(IntConstants);
+CT_MAIN_END(print_level)

@@ -80,37 +80,42 @@ void pr_int(int i) {
   printf("%d;",i);
 }
 
-void pr_list(list_t<int> x) {
+void pr_intptr(intptr_t i) {
+  printf("%ld;",(long)i);
+}
+
+void pr_list(list_t<intptr_t> x) {
   printf("[");
-  List::iter(pr_int,x);
+  List::iter(pr_intptr,x);
   printf("]\n");
 }
 
 void pr_array(int ?x) {
   printf("[|");
-  Array::iter(pr_int,x);
+  for (unsigned i = 0; i < numelts(x); i++)
+    pr_int(x[i]);
   printf("|]\n");
 }
 
-int intptr_cmp(int @a, int @b) {
+int intptr_cmp(intptr_t @a, intptr_t @b) {
   if (*a == *b) return 0;
   if (*a < *b) return -1;
   return 1;
 }
 
-int int_cmp(int a, int b) {
+int int_cmp(intptr_t a, intptr_t b) {
   if (a == b) return 0;
   if (a < b) return -1;
   return 1;
 }
 
-intptr_t intptr_t_cmp(intptr_t a, intptr_t b) {
+int intptr_t_cmp(intptr_t a, intptr_t b) {
   if (a == b) return 0;
   if (a < b) return -1;
   return 1;
 }
 
-int my_add(int i, int j) { return i+j; }
-int add2(int i) { return i+2; }
-bool odd(int i) { return (1 == (i % 2)); }
-bool even(int i) { return (0 == (i % 2)); }
+intptr_t my_add(intptr_t i, intptr_t j) { return i+j; }
+intptr_t add2(intptr_t i) { return i+2; }
+bool odd(intptr_t i) { return (1 == (i % 2)); }
+bool even(intptr_t i) { return (0 == (i % 2)); }

@@ -1,6 +1,6 @@
 #include <cyc_include.h>
 
-# 90 "cyclone/library/std/core.h"
+# 101 "cyclone/library/std/core.h"
  struct _fat_ptr Cyc_Core_new_string(unsigned);struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};
 # 64 "cyclone/library/std/list.h"
 extern int Cyc_List_length(struct Cyc_List_List*);struct Cyc_Rope_Rope_node;
@@ -27,33 +27,33 @@ _TE[_T6]= _T7;i= i + 1;goto _TL3;_TL2:;}_T4= (struct Cyc_Rope_Rope_node**)_TE;}_
 # 39
 _tag_fat(_T4,sizeof(struct Cyc_Rope_Rope_node*),_TD);}_TC->f1= _T2;_T1= (struct Cyc_Rope_Array_rope_Rope_R_struct*)_TC;}_TB->v= (void*)_T1;_T0= (struct Cyc_Rope_Rope_node*)_TB;}return _T0;}
 # 49
-unsigned Cyc_Rope_length(struct Cyc_Rope_Rope_node*r){struct Cyc_Rope_Rope_node*_T0;int*_T1;int _T2;unsigned long _T3;struct _fat_ptr _T4;struct _fat_ptr _T5;unsigned char*_T6;struct Cyc_Rope_Rope_node**_T7;struct Cyc_Rope_Rope_node**_T8;unsigned _T9;int _TA;struct Cyc_Rope_Rope_node*_TB;unsigned _TC;unsigned _TD;_T0= r;{
-void*_TE=_T0->v;struct _fat_ptr _TF;_T1= (int*)_TE;_T2= *_T1;if(_T2!=0)goto _TL4;{struct Cyc_Rope_String_rope_Rope_R_struct*_T10=(struct Cyc_Rope_String_rope_Rope_R_struct*)_TE;_TF= _T10->f1;}{struct _fat_ptr ss=_TF;_T3= 
+unsigned Cyc_Rope_length(struct Cyc_Rope_Rope_node*r){struct Cyc_Rope_Rope_node*_T0;int*_T1;int _T2;unsigned long _T3;unsigned _T4;struct _fat_ptr _T5;struct _fat_ptr _T6;unsigned char*_T7;struct Cyc_Rope_Rope_node**_T8;struct Cyc_Rope_Rope_node**_T9;unsigned _TA;int _TB;struct Cyc_Rope_Rope_node*_TC;unsigned _TD;unsigned _TE;_T0= r;{
+void*_TF=_T0->v;struct _fat_ptr _T10;_T1= (int*)_TF;_T2= *_T1;if(_T2!=0)goto _TL4;{struct Cyc_Rope_String_rope_Rope_R_struct*_T11=(struct Cyc_Rope_String_rope_Rope_R_struct*)_TF;_T10= _T11->f1;}{struct _fat_ptr ss=_T10;_T3= 
 # 52
-Cyc_strlen(ss);return _T3;}_TL4:{struct Cyc_Rope_Array_rope_Rope_R_struct*_T10=(struct Cyc_Rope_Array_rope_Rope_R_struct*)_TE;_TF= _T10->f1;}{struct _fat_ptr rs=_TF;
+Cyc_strlen(ss);_T4= (unsigned)_T3;return _T4;}_TL4:{struct Cyc_Rope_Array_rope_Rope_R_struct*_T11=(struct Cyc_Rope_Array_rope_Rope_R_struct*)_TF;_T10= _T11->f1;}{struct _fat_ptr rs=_T10;
 # 54
-unsigned total=0U;_T4= rs;{unsigned sz=_get_fat_size(_T4,sizeof(struct Cyc_Rope_Rope_node*));{
+unsigned total=0U;_T5= rs;{unsigned sz=_get_fat_size(_T5,sizeof(struct Cyc_Rope_Rope_node*));{
 unsigned i=0U;_TL9: if(i < sz)goto _TL7;else{goto _TL8;}
-_TL7: _T5= rs;_T6= _T5.curr;_T7= (struct Cyc_Rope_Rope_node**)_T6;_T8= _check_null(_T7);_T9= i;_TA= (int)_T9;_TB= _T8[_TA];_TC= Cyc_Rope_length(_TB);total= total + _TC;
+_TL7: _T6= rs;_T7= _T6.curr;_T8= (struct Cyc_Rope_Rope_node**)_T7;_T9= _check_null(_T8);_TA= i;_TB= (int)_TA;_TC= _T9[_TB];_TD= Cyc_Rope_length(_TC);total= total + _TD;
 # 55
-i= i + 1;goto _TL9;_TL8:;}_TD= total;
+i= i + 1;goto _TL9;_TL8:;}_TE= total;
 # 57
-return _TD;}};}}
+return _TE;}};}}
 # 61
-static unsigned Cyc_Rope_flatten_it(struct _fat_ptr s,unsigned i,struct Cyc_Rope_Rope_node*r){struct Cyc_Rope_Rope_node*_T0;int*_T1;int _T2;struct _fat_ptr _T3;struct _fat_ptr _T4;unsigned _T5;int _T6;struct _fat_ptr _T7;struct _fat_ptr _T8;unsigned long _T9;unsigned long _TA;struct _fat_ptr _TB;int _TC;unsigned _TD;unsigned _TE;struct _fat_ptr _TF;unsigned _T10;struct _fat_ptr _T11;unsigned char*_T12;struct Cyc_Rope_Rope_node**_T13;struct Cyc_Rope_Rope_node**_T14;int _T15;struct Cyc_Rope_Rope_node*_T16;unsigned _T17;_T0= r;{
-void*_T18=_T0->v;struct _fat_ptr _T19;_T1= (int*)_T18;_T2= *_T1;if(_T2!=0)goto _TLA;{struct Cyc_Rope_String_rope_Rope_R_struct*_T1A=(struct Cyc_Rope_String_rope_Rope_R_struct*)_T18;_T19= _T1A->f1;}{struct _fat_ptr ss=_T19;
+static unsigned Cyc_Rope_flatten_it(struct _fat_ptr s,unsigned i,struct Cyc_Rope_Rope_node*r){struct Cyc_Rope_Rope_node*_T0;int*_T1;int _T2;struct _fat_ptr _T3;struct _fat_ptr _T4;unsigned _T5;int _T6;struct _fat_ptr _T7;struct _fat_ptr _T8;unsigned long _T9;unsigned _TA;unsigned long _TB;unsigned long _TC;unsigned long _TD;unsigned _TE;struct _fat_ptr _TF;int _T10;unsigned _T11;unsigned _T12;struct _fat_ptr _T13;unsigned _T14;struct _fat_ptr _T15;unsigned char*_T16;struct Cyc_Rope_Rope_node**_T17;struct Cyc_Rope_Rope_node**_T18;int _T19;struct Cyc_Rope_Rope_node*_T1A;unsigned _T1B;_T0= r;{
+void*_T1C=_T0->v;struct _fat_ptr _T1D;_T1= (int*)_T1C;_T2= *_T1;if(_T2!=0)goto _TLA;{struct Cyc_Rope_String_rope_Rope_R_struct*_T1E=(struct Cyc_Rope_String_rope_Rope_R_struct*)_T1C;_T1D= _T1E->f1;}{struct _fat_ptr ss=_T1D;
 # 64
 unsigned long len=Cyc_strlen(ss);_T3= s;_T4= 
-_fat_ptr_decrease_size(_T3,sizeof(char),1U);_T5= i;_T6= (int)_T5;_T7= _fat_ptr_plus(_T4,sizeof(char),_T6);_T8= ss;_T9= len;Cyc_strncpy(_T7,_T8,_T9);_TA= i + len;
-return _TA;}_TLA:{struct Cyc_Rope_Array_rope_Rope_R_struct*_T1A=(struct Cyc_Rope_Array_rope_Rope_R_struct*)_T18;_T19= _T1A->f1;}{struct _fat_ptr rs=_T19;_TB= rs;{
+_fat_ptr_decrease_size(_T3,sizeof(char),1U);_T5= i;_T6= (int)_T5;_T7= _fat_ptr_plus(_T4,sizeof(char),_T6);_T8= ss;_T9= len;Cyc_strncpy(_T7,_T8,_T9);_TA= i;_TB= (unsigned long)_TA;_TC= len;_TD= _TB + _TC;_TE= (unsigned)_TD;
+return _TE;}_TLA:{struct Cyc_Rope_Array_rope_Rope_R_struct*_T1E=(struct Cyc_Rope_Array_rope_Rope_R_struct*)_T1C;_T1D= _T1E->f1;}{struct _fat_ptr rs=_T1D;_TF= rs;{
 # 68
-unsigned len=_get_fat_size(_TB,sizeof(struct Cyc_Rope_Rope_node*));{
-int j=0;_TLF: _TC= j;_TD= (unsigned)_TC;_TE= len;if(_TD < _TE)goto _TLD;else{goto _TLE;}
-_TLD: _TF= s;_T10= i;_T11= rs;_T12= _T11.curr;_T13= (struct Cyc_Rope_Rope_node**)_T12;_T14= _check_null(_T13);_T15= j;_T16= _T14[_T15];i= Cyc_Rope_flatten_it(_TF,_T10,_T16);
+unsigned len=_get_fat_size(_TF,sizeof(struct Cyc_Rope_Rope_node*));{
+int j=0;_TLF: _T10= j;_T11= (unsigned)_T10;_T12= len;if(_T11 < _T12)goto _TLD;else{goto _TLE;}
+_TLD: _T13= s;_T14= i;_T15= rs;_T16= _T15.curr;_T17= (struct Cyc_Rope_Rope_node**)_T16;_T18= _check_null(_T17);_T19= j;_T1A= _T18[_T19];i= Cyc_Rope_flatten_it(_T13,_T14,_T1A);
 # 69
-j= j + 1;goto _TLF;_TLE:;}_T17= i;
+j= j + 1;goto _TLF;_TLE:;}_T1B= i;
 # 71
-return _T17;}};}}
+return _T1B;}};}}
 # 75
 struct _fat_ptr Cyc_Rope_to_string(struct Cyc_Rope_Rope_node*r){unsigned _T0;unsigned _T1;struct Cyc_Rope_Rope_node*_T2;struct Cyc_Rope_String_rope_Rope_R_struct*_T3;struct _fat_ptr _T4;_T0= 
 Cyc_Rope_length(r);_T1= _T0 + 1U;{struct _fat_ptr s=Cyc_Core_new_string(_T1);

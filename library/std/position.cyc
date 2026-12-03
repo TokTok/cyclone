@@ -42,7 +42,7 @@ seg_t segment_join(seg_t s1, seg_t s2) {
 }
 bool segment_equals(seg_t s1, seg_t s2) { return (s1 == s2); }
 
-mstring_t string_of_loc(unsigned int seg) {
+mstring_t string_of_loc(seg_t seg) {
   let $(source, loc) = seg_to_loc(seg);
   Lineno::pos_t pos  = Lineno::pos_of_abs(source, loc);
   if (use_gcc_style_location)
@@ -112,4 +112,4 @@ string_t get_line_directive(seg_t s) {
 
 seg_t loc_to_seg(unsigned int loc) { return loc; }
 
-static $(string_t, unsigned int) seg_to_loc(seg_t seg) { return $(source, seg); }
+static $(string_t, unsigned int) seg_to_loc(seg_t seg) { return $(source, (unsigned int)seg); }

@@ -14,17 +14,17 @@ struct _fat_ptr Cyc_symtab;
 struct Cyc_bucket*Cyc_firstsymbol;
 struct Cyc_bucket*Cyc_lastsymbol;
 # 34
-int Cyc_hash(struct _fat_ptr key){struct _fat_ptr _T0;unsigned char*_T1;const char*_T2;char _T3;int _T4;int _T5;struct _fat_ptr*_T6;struct _fat_ptr _T7;unsigned char*_T8;const char*_T9;char _TA;int _TB;int _TC;int _TD;
+int Cyc_hash(struct _fat_ptr key){struct _fat_ptr _T0;unsigned char*_T1;const char*_T2;char _T3;int _T4;struct _fat_ptr*_T5;struct _fat_ptr _T6;unsigned char*_T7;const char*_T8;char _T9;int _TA;int _TB;int _TC;
 # 36
 struct _fat_ptr cp;
 register int k;
 # 39
 cp= key;
 k= 0;
-_TL0: _T0= cp;_T1= _check_fat_subscript(_T0,sizeof(char),0U);_T2= (const char*)_T1;_T3= *_T2;_T4= (int)_T3;if(_T4)goto _TL1;else{goto _TL2;}
-_TL1: _T5= k << 1;_T6= & cp;_T7= _fat_ptr_inplace_plus_post(_T6,sizeof(char),1);_T8= _T7.curr;_T9= (const char*)_T8;_TA= *_T9;_TB= (int)_TA;_TC= _T5 ^ _TB;k= _TC & 16383;goto _TL0;_TL2: _TD= k % 1009;
+_TL0: _T0= cp;_T1= _check_fat_subscript(_T0,sizeof(char),0U);_T2= (const char*)_T1;_T3= *_T2;if(_T3)goto _TL1;else{goto _TL2;}
+_TL1: _T4= k << 1;_T5= & cp;_T6= _fat_ptr_inplace_plus_post(_T5,sizeof(char),1);_T7= _T6.curr;_T8= (const char*)_T7;_T9= *_T8;_TA= (int)_T9;_TB= _T4 ^ _TA;k= _TB & 16383;goto _TL0;_TL2: _TC= k % 1009;
 # 44
-return _TD;}
+return _TC;}
 # 49
 struct _fat_ptr Cyc_copys(struct _fat_ptr s){struct _fat_ptr _T0;
 # 64
@@ -83,7 +83,7 @@ Cyc_lastsymbol= bp;_TL10: _T19= Cyc_symtab;_T1A= hashval;_T1B= _check_fat_subscr
 # 128
 return _T1D;}
 # 133
-void Cyc_free_symtab (void){struct _fat_ptr _T0;int _T1;unsigned char*_T2;struct Cyc_bucket**_T3;struct Cyc_bucket*_T4;unsigned long long _T5;struct Cyc_bucket*_T6;struct _fat_ptr _T7;int _T8;unsigned char*_T9;struct Cyc_bucket**_TA;
+void Cyc_free_symtab (void){struct _fat_ptr _T0;int _T1;unsigned char*_T2;struct Cyc_bucket**_T3;struct Cyc_bucket*_T4;uintptr_t _T5;struct Cyc_bucket*_T6;struct _fat_ptr _T7;int _T8;unsigned char*_T9;struct Cyc_bucket**_TA;
 # 137
 register int i;
 register struct Cyc_bucket*bp;register struct Cyc_bucket*bptmp;
@@ -91,7 +91,7 @@ register struct Cyc_bucket*bp;register struct Cyc_bucket*bptmp;
 i= 0;_TL14: if(i < 1009)goto _TL12;else{goto _TL13;}
 # 142
 _TL12: _T0= Cyc_symtab;_T1= i;_T2= _check_fat_subscript(_T0,sizeof(struct Cyc_bucket*),_T1);_T3= (struct Cyc_bucket**)_T2;bp= *_T3;
-_TL15: _T4= bp;_T5= (unsigned long long)_T4;if(_T5)goto _TL16;else{goto _TL17;}
+_TL15: _T4= bp;_T5= (uintptr_t)_T4;if(_T5)goto _TL16;else{goto _TL17;}
 # 145
 _TL16: _T6= bp;bptmp= _T6->link;
 # 152

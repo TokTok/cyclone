@@ -281,7 +281,7 @@ static bool do_insert_checks(JumpAnalysis::jump_anal_res_t tables, list_t<Absyn:
 }
 
 static list_t<Absyn::decl_t> do_translate(
-    $(Toc::toc_context_t, table_t<Absyn::fndecl_t, table_t<Absyn::stmt_t, int> >) @ env, list_t<Absyn::decl_t> tds) {
+    $(Toc::toc_context_t, table_t<Absyn::fndecl_t, table_t<Absyn::stmt_t, intptr_t> >) @ env, list_t<Absyn::decl_t> tds) {
   let $(ctxt, pops) = *env;
   return Toc::toc(ctxt, pops, tds);
 }

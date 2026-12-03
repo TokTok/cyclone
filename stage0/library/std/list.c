@@ -1,8 +1,8 @@
 #include <cyc_include.h>
  struct Cyc_Core_Opt{void*v;};struct Cyc_Core_Not_found_exn_struct{char*tag;};
-# 147 "cyclone/library/std/core.h"
+# 160 "cyclone/library/std/core.h"
 extern struct Cyc_Core_Not_found_exn_struct Cyc_Core_Not_found_val;
-# 166
+# 179
 extern struct _RegionHandle*Cyc_Core_heap_region;struct Cyc_List_List{void*hd;struct Cyc_List_List*tl;};extern char Cyc_List_List_mismatch[14U];struct Cyc_List_List_mismatch_exn_struct{char*tag;};extern char Cyc_List_Nth[4U];struct Cyc_List_Nth_exn_struct{char*tag;};
 # 243 "cyclone/library/std/list.h"
 struct Cyc_List_List*Cyc_List_nth_tail(struct Cyc_List_List*,int);struct _tuple0{struct Cyc_List_List*f0;struct Cyc_List_List*f1;};struct _tuple1{struct Cyc_List_List*f0;struct Cyc_List_List*f1;struct Cyc_List_List*f2;};
@@ -296,36 +296,36 @@ return _T6;}
 # 330
 struct Cyc_List_List*Cyc_List_flatten(struct Cyc_List_List*x){struct Cyc_List_List*_T0;_T0= Cyc_List_rflatten(Cyc_Core_heap_region,x);return _T0;}
 # 333
-struct Cyc_List_List*Cyc_List_imp_merge(const struct _CycFn*less_eq,struct Cyc_List_List*a,struct Cyc_List_List*b){struct Cyc_List_List*_T0;struct Cyc_List_List*_T1;int _T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T5;void*_T6;struct Cyc_List_List*_T7;void*_T8;void*_T9;long _TA;struct Cyc_List_List*_TB;struct Cyc_List_List*_TC;int _TD;void(*_TE)(void);void*(*_TF)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T10;void*_T11;struct Cyc_List_List*_T12;void*_T13;void*_T14;long _T15;struct Cyc_List_List*_T16;struct Cyc_List_List*_T17;struct Cyc_List_List*_T18;struct Cyc_List_List*_T19;struct Cyc_List_List*_T1A;struct Cyc_List_List*_T1B;struct Cyc_List_List*_T1C;
+struct Cyc_List_List*Cyc_List_imp_merge(const struct _CycFn*less_eq,struct Cyc_List_List*a,struct Cyc_List_List*b){struct Cyc_List_List*_T0;struct Cyc_List_List*_T1;int _T2;void(*_T3)(void);int(*_T4)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T5;void*_T6;struct Cyc_List_List*_T7;void*_T8;struct Cyc_List_List*_T9;struct Cyc_List_List*_TA;int _TB;void(*_TC)(void);int(*_TD)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_TE;void*_TF;struct Cyc_List_List*_T10;void*_T11;struct Cyc_List_List*_T12;struct Cyc_List_List*_T13;struct Cyc_List_List*_T14;struct Cyc_List_List*_T15;struct Cyc_List_List*_T16;struct Cyc_List_List*_T17;struct Cyc_List_List*_T18;
 struct Cyc_List_List*c;struct Cyc_List_List*d;
 # 336
 if(a!=0)goto _TL91;_T0= b;
 return _T0;_TL91:
  if(b!=0)goto _TL93;_T1= a;
-return _T1;_TL93:{const struct _CycFn*_T1D=less_eq;_T3= _T1D->call;_T4= (void*(*)(const struct _CycFn*self,void*,void*))_T3;_T5= a;_T6= _T5->hd;_T7= b;_T8= _T7->hd;_T9= _T4(_T1D,_T6,_T8);_TA= (long)_T9;_T2= (int)_TA;}
+return _T1;_TL93:{const struct _CycFn*_T19=less_eq;_T3= _T19->call;_T4= (int(*)(const struct _CycFn*self,void*,void*))_T3;_T5= a;_T6= _T5->hd;_T7= b;_T8= _T7->hd;_T2= _T4(_T19,_T6,_T8);}
 # 345
 if(_T2 > 0)goto _TL95;
-c= a;_TB= a;
-a= _TB->tl;goto _TL96;
+c= a;_T9= a;
+a= _T9->tl;goto _TL96;
 # 349
-_TL95: c= b;_TC= b;
-b= _TC->tl;_TL96:
+_TL95: c= b;_TA= b;
+b= _TA->tl;_TL96:
 # 352
  d= c;
 # 354
 _TL97: if(a!=0)goto _TL9A;else{goto _TL99;}_TL9A: if(b!=0)goto _TL98;else{goto _TL99;}
 # 356
-_TL98:{const struct _CycFn*_T1D=less_eq;_TE= _T1D->call;_TF= (void*(*)(const struct _CycFn*self,void*,void*))_TE;_T10= a;_T11= _T10->hd;_T12= b;_T13= _T12->hd;_T14= _TF(_T1D,_T11,_T13);_T15= (long)_T14;_TD= (int)_T15;}if(_TD > 0)goto _TL9B;_T16= c;
-_T16->tl= a;
-c= a;_T17= a;
-a= _T17->tl;goto _TL9C;
+_TL98:{const struct _CycFn*_T19=less_eq;_TC= _T19->call;_TD= (int(*)(const struct _CycFn*self,void*,void*))_TC;_TE= a;_TF= _TE->hd;_T10= b;_T11= _T10->hd;_TB= _TD(_T19,_TF,_T11);}if(_TB > 0)goto _TL9B;_T12= c;
+_T12->tl= a;
+c= a;_T13= a;
+a= _T13->tl;goto _TL9C;
 # 361
-_TL9B: _T18= c;_T18->tl= b;
-c= b;_T19= b;
-b= _T19->tl;_TL9C: goto _TL97;_TL99: _T1A= c;
+_TL9B: _T14= c;_T14->tl= b;
+c= b;_T15= b;
+b= _T15->tl;_TL9C: goto _TL97;_TL99: _T16= c;
 # 367
-if(a!=0)goto _TL9D;_T1B= b;goto _TL9E;_TL9D: _T1B= a;_TL9E: _T1A->tl= _T1B;_T1C= d;
-return _T1C;}
+if(a!=0)goto _TL9D;_T17= b;goto _TL9E;_TL9D: _T17= a;_TL9E: _T16->tl= _T17;_T18= d;
+return _T18;}
 # 372
 struct Cyc_List_List*Cyc_List_rimp_merge_sort(const struct _CycFn*less_eq,struct Cyc_List_List*x){struct Cyc_List_List*_T0;struct Cyc_List_List*_T1;struct Cyc_List_List*_T2;struct Cyc_List_List*_T3;struct Cyc_List_List*_T4;struct Cyc_List_List*_T5;struct Cyc_List_List*_T6;struct Cyc_List_List*_T7;struct Cyc_List_List*_T8;struct Cyc_List_List*_T9;const struct _CycFn*_TA;const struct _CycFn*_TB;struct Cyc_List_List*_TC;struct Cyc_List_List*_TD;const struct _CycFn*_TE;struct Cyc_List_List*_TF;struct Cyc_List_List*_T10;struct Cyc_List_List*_T11;
 if(x!=0)goto _TL9F;_T0= x;
@@ -353,39 +353,39 @@ Cyc_List_rimp_merge_sort(_TB,_TC);_TE= less_eq;_TF= b;_T10= Cyc_List_rimp_merge_
 struct Cyc_List_List*Cyc_List_rmerge_sort(struct _RegionHandle*r,const struct _CycFn*less_eq,struct Cyc_List_List*x){const struct _CycFn*_T0;struct Cyc_List_List*_T1;struct Cyc_List_List*_T2;_T0= less_eq;_T1= 
 Cyc_List_rcopy(r,x);_T2= Cyc_List_rimp_merge_sort(_T0,_T1);return _T2;}
 # 406
-struct Cyc_List_List*Cyc_List_rmerge(struct _RegionHandle*r,const struct _CycFn*less_eq,struct Cyc_List_List*a,struct Cyc_List_List*b){struct Cyc_List_List*_T0;struct Cyc_List_List*_T1;int _T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T5;void*_T6;struct Cyc_List_List*_T7;void*_T8;void*_T9;long _TA;struct Cyc_List_List*_TB;struct _RegionHandle*_TC;struct Cyc_List_List*_TD;struct Cyc_List_List*_TE;struct Cyc_List_List*_TF;struct _RegionHandle*_T10;struct Cyc_List_List*_T11;struct Cyc_List_List*_T12;int _T13;void(*_T14)(void);void*(*_T15)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T16;void*_T17;struct Cyc_List_List*_T18;void*_T19;void*_T1A;long _T1B;struct Cyc_List_List*_T1C;struct _RegionHandle*_T1D;struct Cyc_List_List*_T1E;struct Cyc_List_List*_T1F;struct Cyc_List_List*_T20;struct Cyc_List_List*_T21;struct _RegionHandle*_T22;struct Cyc_List_List*_T23;struct Cyc_List_List*_T24;struct Cyc_List_List*_T25;struct Cyc_List_List*_T26;struct Cyc_List_List*_T27;struct Cyc_List_List*_T28;
+struct Cyc_List_List*Cyc_List_rmerge(struct _RegionHandle*r,const struct _CycFn*less_eq,struct Cyc_List_List*a,struct Cyc_List_List*b){struct Cyc_List_List*_T0;struct Cyc_List_List*_T1;int _T2;void(*_T3)(void);int(*_T4)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T5;void*_T6;struct Cyc_List_List*_T7;void*_T8;struct Cyc_List_List*_T9;struct _RegionHandle*_TA;struct Cyc_List_List*_TB;struct Cyc_List_List*_TC;struct Cyc_List_List*_TD;struct _RegionHandle*_TE;struct Cyc_List_List*_TF;struct Cyc_List_List*_T10;int _T11;void(*_T12)(void);int(*_T13)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T14;void*_T15;struct Cyc_List_List*_T16;void*_T17;struct Cyc_List_List*_T18;struct _RegionHandle*_T19;struct Cyc_List_List*_T1A;struct Cyc_List_List*_T1B;struct Cyc_List_List*_T1C;struct Cyc_List_List*_T1D;struct _RegionHandle*_T1E;struct Cyc_List_List*_T1F;struct Cyc_List_List*_T20;struct Cyc_List_List*_T21;struct Cyc_List_List*_T22;struct Cyc_List_List*_T23;struct Cyc_List_List*_T24;
 struct Cyc_List_List*c;struct Cyc_List_List*d;
 # 410
 if(a!=0)goto _TLA8;_T0= 
 Cyc_List_rcopy(r,b);return _T0;_TLA8:
  if(b!=0)goto _TLAA;_T1= 
-Cyc_List_rcopy(r,a);return _T1;_TLAA:{const struct _CycFn*_T29=less_eq;_T3= _T29->call;_T4= (void*(*)(const struct _CycFn*self,void*,void*))_T3;_T5= a;_T6= _T5->hd;_T7= b;_T8= _T7->hd;_T9= _T4(_T29,_T6,_T8);_TA= (long)_T9;_T2= (int)_TA;}
+Cyc_List_rcopy(r,a);return _T1;_TLAA:{const struct _CycFn*_T25=less_eq;_T3= _T25->call;_T4= (int(*)(const struct _CycFn*self,void*,void*))_T3;_T5= a;_T6= _T5->hd;_T7= b;_T8= _T7->hd;_T2= _T4(_T25,_T6,_T8);}
 # 419
-if(_T2 > 0)goto _TLAC;_TC= r;{struct Cyc_List_List*_T29=_region_malloc(_TC,0U,sizeof(struct Cyc_List_List));_TD= a;
-_T29->hd= _TD->hd;_T29->tl= 0;_TB= (struct Cyc_List_List*)_T29;}c= _TB;_TE= a;
-a= _TE->tl;goto _TLAD;
+if(_T2 > 0)goto _TLAC;_TA= r;{struct Cyc_List_List*_T25=_region_malloc(_TA,0U,sizeof(struct Cyc_List_List));_TB= a;
+_T25->hd= _TB->hd;_T25->tl= 0;_T9= (struct Cyc_List_List*)_T25;}c= _T9;_TC= a;
+a= _TC->tl;goto _TLAD;
 # 423
-_TLAC: _T10= r;{struct Cyc_List_List*_T29=_region_malloc(_T10,0U,sizeof(struct Cyc_List_List));_T11= b;_T29->hd= _T11->hd;_T29->tl= 0;_TF= (struct Cyc_List_List*)_T29;}c= _TF;_T12= b;
-b= _T12->tl;_TLAD:
+_TLAC: _TE= r;{struct Cyc_List_List*_T25=_region_malloc(_TE,0U,sizeof(struct Cyc_List_List));_TF= b;_T25->hd= _TF->hd;_T25->tl= 0;_TD= (struct Cyc_List_List*)_T25;}c= _TD;_T10= b;
+b= _T10->tl;_TLAD:
 # 426
  d= c;
 # 428
 _TLAE: if(a!=0)goto _TLB1;else{goto _TLB0;}_TLB1: if(b!=0)goto _TLAF;else{goto _TLB0;}
 # 430
-_TLAF:{struct Cyc_List_List*temp;{const struct _CycFn*_T29=less_eq;_T14= _T29->call;_T15= (void*(*)(const struct _CycFn*self,void*,void*))_T14;_T16= a;_T17= _T16->hd;_T18= b;_T19= _T18->hd;_T1A= _T15(_T29,_T17,_T19);_T1B= (long)_T1A;_T13= (int)_T1B;}
-if(_T13 > 0)goto _TLB2;_T1D= r;{struct Cyc_List_List*_T29=_region_malloc(_T1D,0U,sizeof(struct Cyc_List_List));_T1E= a;
-_T29->hd= _T1E->hd;_T29->tl= 0;_T1C= (struct Cyc_List_List*)_T29;}temp= _T1C;_T1F= c;
-_T1F->tl= temp;
-c= temp;_T20= a;
-a= _T20->tl;goto _TLB3;
+_TLAF:{struct Cyc_List_List*temp;{const struct _CycFn*_T25=less_eq;_T12= _T25->call;_T13= (int(*)(const struct _CycFn*self,void*,void*))_T12;_T14= a;_T15= _T14->hd;_T16= b;_T17= _T16->hd;_T11= _T13(_T25,_T15,_T17);}
+if(_T11 > 0)goto _TLB2;_T19= r;{struct Cyc_List_List*_T25=_region_malloc(_T19,0U,sizeof(struct Cyc_List_List));_T1A= a;
+_T25->hd= _T1A->hd;_T25->tl= 0;_T18= (struct Cyc_List_List*)_T25;}temp= _T18;_T1B= c;
+_T1B->tl= temp;
+c= temp;_T1C= a;
+a= _T1C->tl;goto _TLB3;
 # 437
-_TLB2: _T22= r;{struct Cyc_List_List*_T29=_region_malloc(_T22,0U,sizeof(struct Cyc_List_List));_T23= b;_T29->hd= _T23->hd;_T29->tl= 0;_T21= (struct Cyc_List_List*)_T29;}temp= _T21;_T24= c;
-_T24->tl= temp;
-c= temp;_T25= b;
-b= _T25->tl;_TLB3:;}goto _TLAE;_TLB0: _T26= c;
+_TLB2: _T1E= r;{struct Cyc_List_List*_T25=_region_malloc(_T1E,0U,sizeof(struct Cyc_List_List));_T1F= b;_T25->hd= _T1F->hd;_T25->tl= 0;_T1D= (struct Cyc_List_List*)_T25;}temp= _T1D;_T20= c;
+_T20->tl= temp;
+c= temp;_T21= b;
+b= _T21->tl;_TLB3:;}goto _TLAE;_TLB0: _T22= c;
 # 444
-if(a!=0)goto _TLB4;_T27= Cyc_List_rcopy(r,b);goto _TLB5;_TLB4: _T27= Cyc_List_rcopy(r,a);_TLB5: _T26->tl= _T27;_T28= d;
-return _T28;}
+if(a!=0)goto _TLB4;_T23= Cyc_List_rcopy(r,b);goto _TLB5;_TLB4: _T23= Cyc_List_rcopy(r,a);_TLB5: _T22->tl= _T23;_T24= d;
+return _T24;}
 # 448
 struct Cyc_List_List*Cyc_List_merge_sort(const struct _CycFn*less_eq,struct Cyc_List_List*x){struct _RegionHandle*_T0;const struct _CycFn*_T1;struct Cyc_List_List*_T2;struct Cyc_List_List*_T3;_T0= Cyc_Core_heap_region;_T1= less_eq;_T2= x;_T3= 
 Cyc_List_rmerge_sort(_T0,_T1,_T2);return _T3;}
@@ -407,45 +407,45 @@ _TLB9: if(x!=0)goto _TLBC;_T2= & Cyc_List_Nth_val;_T3= (struct Cyc_List_Nth_exn_
 # 473
 return _T5;}
 # 478
-long Cyc_List_forall(const struct _CycFn*pred,struct Cyc_List_List*x){long _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;long _T6;struct Cyc_List_List*_T7;
+intptr_t Cyc_List_forall(const struct _CycFn*pred,struct Cyc_List_List*x){intptr_t _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;long _T6;intptr_t _T7;struct Cyc_List_List*_T8;intptr_t _T9;
 _TLC1: if(x!=0)goto _TLBF;else{goto _TLC0;}
-_TLBF:{const struct _CycFn*_T8=pred;_T1= _T8->call;_T2= (void*(*)(const struct _CycFn*self,void*))_T1;_T3= x;_T4= _T3->hd;_T5= _T2(_T8,_T4);_T6= (long)_T5;_T0= (long)_T6;}if(_T0)goto _TLC2;else{goto _TLC4;}
-_TLC4: return 0;_TLC2: _T7= x;
+_TLBF:{const struct _CycFn*_TA=pred;_T1= _TA->call;_T2= (void*(*)(const struct _CycFn*self,void*))_T1;_T3= x;_T4= _T3->hd;_T5= _T2(_TA,_T4);_T6= (long)_T5;_T0= (intptr_t)_T6;}if(_T0)goto _TLC2;else{goto _TLC4;}
+_TLC4: _T7= (intptr_t)0;return _T7;_TLC2: _T8= x;
 # 479
-x= _T7->tl;goto _TLC1;_TLC0:
+x= _T8->tl;goto _TLC1;_TLC0: _T9= (intptr_t)1;
 # 482
- return 1;}
+return _T9;}
 # 484
-long Cyc_List_forall_c(const struct _CycFn*pred,void*env,struct Cyc_List_List*x){long _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);void*_T3;struct Cyc_List_List*_T4;void*_T5;void*_T6;long _T7;struct Cyc_List_List*_T8;
+intptr_t Cyc_List_forall_c(const struct _CycFn*pred,void*env,struct Cyc_List_List*x){intptr_t _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);void*_T3;struct Cyc_List_List*_T4;void*_T5;void*_T6;long _T7;intptr_t _T8;struct Cyc_List_List*_T9;intptr_t _TA;
 _TLC8: if(x!=0)goto _TLC6;else{goto _TLC7;}
-_TLC6:{const struct _CycFn*_T9=pred;_T1= _T9->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= env;_T4= x;_T5= _T4->hd;_T6= _T2(_T9,_T3,_T5);_T7= (long)_T6;_T0= (long)_T7;}if(_T0)goto _TLC9;else{goto _TLCB;}
-_TLCB: return 0;_TLC9: _T8= x;
+_TLC6:{const struct _CycFn*_TB=pred;_T1= _TB->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= env;_T4= x;_T5= _T4->hd;_T6= _T2(_TB,_T3,_T5);_T7= (long)_T6;_T0= (intptr_t)_T7;}if(_T0)goto _TLC9;else{goto _TLCB;}
+_TLCB: _T8= (intptr_t)0;return _T8;_TLC9: _T9= x;
 # 485
-x= _T8->tl;goto _TLC8;_TLC7:
+x= _T9->tl;goto _TLC8;_TLC7: _TA= (intptr_t)1;
 # 488
- return 1;}
+return _TA;}
 # 493
-long Cyc_List_exists(const struct _CycFn*pred,struct Cyc_List_List*x){long _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;long _T6;struct Cyc_List_List*_T7;
+intptr_t Cyc_List_exists(const struct _CycFn*pred,struct Cyc_List_List*x){intptr_t _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;long _T6;intptr_t _T7;struct Cyc_List_List*_T8;intptr_t _T9;
 _TLCF: if(x!=0)goto _TLCD;else{goto _TLCE;}
-_TLCD:{const struct _CycFn*_T8=pred;_T1= _T8->call;_T2= (void*(*)(const struct _CycFn*self,void*))_T1;_T3= x;_T4= _T3->hd;_T5= _T2(_T8,_T4);_T6= (long)_T5;_T0= (long)_T6;}if(!_T0)goto _TLD0;
-return 1;_TLD0: _T7= x;
+_TLCD:{const struct _CycFn*_TA=pred;_T1= _TA->call;_T2= (void*(*)(const struct _CycFn*self,void*))_T1;_T3= x;_T4= _T3->hd;_T5= _T2(_TA,_T4);_T6= (long)_T5;_T0= (intptr_t)_T6;}if(!_T0)goto _TLD0;_T7= (intptr_t)1;
+return _T7;_TLD0: _T8= x;
 # 494
-x= _T7->tl;goto _TLCF;_TLCE:
+x= _T8->tl;goto _TLCF;_TLCE: _T9= (intptr_t)0;
 # 497
- return 0;}
+return _T9;}
 # 499
-long Cyc_List_exists_c(const struct _CycFn*pred,void*env,struct Cyc_List_List*x){long _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);void*_T3;struct Cyc_List_List*_T4;void*_T5;void*_T6;long _T7;struct Cyc_List_List*_T8;
+intptr_t Cyc_List_exists_c(const struct _CycFn*pred,void*env,struct Cyc_List_List*x){intptr_t _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);void*_T3;struct Cyc_List_List*_T4;void*_T5;void*_T6;long _T7;intptr_t _T8;struct Cyc_List_List*_T9;intptr_t _TA;
 _TLD5: if(x!=0)goto _TLD3;else{goto _TLD4;}
-_TLD3:{const struct _CycFn*_T9=pred;_T1= _T9->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= env;_T4= x;_T5= _T4->hd;_T6= _T2(_T9,_T3,_T5);_T7= (long)_T6;_T0= (long)_T7;}if(!_T0)goto _TLD6;
-return 1;_TLD6: _T8= x;
+_TLD3:{const struct _CycFn*_TB=pred;_T1= _TB->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= env;_T4= x;_T5= _T4->hd;_T6= _T2(_TB,_T3,_T5);_T7= (long)_T6;_T0= (intptr_t)_T7;}if(!_T0)goto _TLD6;_T8= (intptr_t)1;
+return _T8;_TLD6: _T9= x;
 # 500
-x= _T8->tl;goto _TLD5;_TLD4:
+x= _T9->tl;goto _TLD5;_TLD4: _TA= (intptr_t)0;
 # 503
- return 0;}
+return _TA;}
 # 506
-void*Cyc_List_find_c(const struct _CycFn*pred,void*env,struct Cyc_List_List*x){void*_T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);void*_T3;struct Cyc_List_List*_T4;void*_T5;void*_T6;unsigned long long _T7;void*_T8;struct Cyc_List_List*_T9;
+void*Cyc_List_find_c(const struct _CycFn*pred,void*env,struct Cyc_List_List*x){void*_T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);void*_T3;struct Cyc_List_List*_T4;void*_T5;void*_T6;uintptr_t _T7;void*_T8;struct Cyc_List_List*_T9;
 _TLDB: if(x!=0)goto _TLD9;else{goto _TLDA;}
-_TLD9:{const struct _CycFn*_TA=pred;_T1= _TA->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= env;_T4= x;_T5= _T4->hd;_T0= _T2(_TA,_T3,_T5);}{void*v=_T0;_T6= v;_T7= (unsigned long long)_T6;
+_TLD9:{const struct _CycFn*_TA=pred;_T1= _TA->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= env;_T4= x;_T5= _T4->hd;_T0= _T2(_TA,_T3,_T5);}{void*v=_T0;_T6= v;_T7= (uintptr_t)_T6;
 if(!_T7)goto _TLDC;_T8= v;
 return _T8;_TLDC:;}_T9= x;
 # 507
@@ -569,23 +569,23 @@ _T2B.f0= result1;_T2B.f1= result2;_T2B.f2= result3;_T2A= _T2B;}return _T2A;}
 struct _tuple1 Cyc_List_split3(struct Cyc_List_List*x){struct _tuple1 _T0;_T0= 
 Cyc_List_rsplit3(Cyc_Core_heap_region,Cyc_Core_heap_region,Cyc_Core_heap_region,x);return _T0;}
 # 642
-long Cyc_List_memq(struct Cyc_List_List*l,void*x){struct Cyc_List_List*_T0;void*_T1;void*_T2;struct Cyc_List_List*_T3;
+intptr_t Cyc_List_memq(struct Cyc_List_List*l,void*x){struct Cyc_List_List*_T0;void*_T1;void*_T2;intptr_t _T3;struct Cyc_List_List*_T4;intptr_t _T5;
 _TL10C: if(l!=0)goto _TL10A;else{goto _TL10B;}
-_TL10A: _T0= l;_T1= _T0->hd;_T2= x;if(_T1!=_T2)goto _TL10D;
-return 1;_TL10D: _T3= l;
+_TL10A: _T0= l;_T1= _T0->hd;_T2= x;if(_T1!=_T2)goto _TL10D;_T3= (intptr_t)1;
+return _T3;_TL10D: _T4= l;
 # 643
-l= _T3->tl;goto _TL10C;_TL10B:
+l= _T4->tl;goto _TL10C;_TL10B: _T5= (intptr_t)0;
 # 646
- return 0;}
+return _T5;}
 # 649
-long Cyc_List_mem(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;void*_T6;long _T7;struct Cyc_List_List*_T8;
+intptr_t Cyc_List_mem(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);int(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;intptr_t _T6;struct Cyc_List_List*_T7;intptr_t _T8;
 _TL112: if(l!=0)goto _TL110;else{goto _TL111;}
-_TL110:{const struct _CycFn*_T9=cmp;_T1= _T9->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= l;_T4= _T3->hd;_T5= x;_T6= _T2(_T9,_T4,_T5);_T7= (long)_T6;_T0= (int)_T7;}if(_T0!=0)goto _TL113;
-return 1;_TL113: _T8= l;
+_TL110:{const struct _CycFn*_T9=cmp;_T1= _T9->call;_T2= (int(*)(const struct _CycFn*self,void*,void*))_T1;_T3= l;_T4= _T3->hd;_T5= x;_T0= _T2(_T9,_T4,_T5);}if(_T0!=0)goto _TL113;_T6= (intptr_t)1;
+return _T6;_TL113: _T7= l;
 # 650
-l= _T8->tl;goto _TL112;_TL111:
+l= _T7->tl;goto _TL112;_TL111: _T8= (intptr_t)0;
 # 653
- return 0;}
+return _T8;}
 # 659
 void*Cyc_List_assoc(struct Cyc_List_List*l,void*x){struct Cyc_List_List*_T0;void*_T1;struct _tuple2*_T2;struct _tuple2 _T3;void*_T4;void*_T5;struct Cyc_List_List*_T6;void*_T7;struct _tuple2*_T8;struct _tuple2 _T9;void*_TA;struct Cyc_List_List*_TB;struct Cyc_Core_Not_found_exn_struct*_TC;struct Cyc_Core_Not_found_exn_struct*_TD;
 _TL118: if(l!=0)goto _TL116;else{goto _TL117;}
@@ -594,54 +594,54 @@ return _TA;_TL119: _TB= l;
 # 660
 l= _TB->tl;goto _TL118;_TL117: _TC= & Cyc_Core_Not_found_val;_TD= (struct Cyc_Core_Not_found_exn_struct*)_TC;_rethrow(_TD);}
 # 666
-void*Cyc_List_assoc_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;struct _tuple2*_T5;struct _tuple2 _T6;void*_T7;void*_T8;void*_T9;long _TA;struct Cyc_List_List*_TB;void*_TC;struct _tuple2*_TD;struct _tuple2 _TE;void*_TF;struct Cyc_List_List*_T10;struct Cyc_Core_Not_found_exn_struct*_T11;struct Cyc_Core_Not_found_exn_struct*_T12;
+void*Cyc_List_assoc_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);int(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;struct _tuple2*_T5;struct _tuple2 _T6;void*_T7;void*_T8;struct Cyc_List_List*_T9;void*_TA;struct _tuple2*_TB;struct _tuple2 _TC;void*_TD;struct Cyc_List_List*_TE;struct Cyc_Core_Not_found_exn_struct*_TF;struct Cyc_Core_Not_found_exn_struct*_T10;
 _TL11E: if(l!=0)goto _TL11C;else{goto _TL11D;}
-_TL11C:{const struct _CycFn*_T13=cmp;_T1= _T13->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= l;_T4= _T3->hd;_T5= (struct _tuple2*)_T4;_T6= *_T5;_T7= _T6.f0;_T8= x;_T9= _T2(_T13,_T7,_T8);_TA= (long)_T9;_T0= (int)_TA;}if(_T0!=0)goto _TL11F;_TB= l;_TC= _TB->hd;_TD= (struct _tuple2*)_TC;_TE= *_TD;_TF= _TE.f1;
-return _TF;_TL11F: _T10= l;
+_TL11C:{const struct _CycFn*_T11=cmp;_T1= _T11->call;_T2= (int(*)(const struct _CycFn*self,void*,void*))_T1;_T3= l;_T4= _T3->hd;_T5= (struct _tuple2*)_T4;_T6= *_T5;_T7= _T6.f0;_T8= x;_T0= _T2(_T11,_T7,_T8);}if(_T0!=0)goto _TL11F;_T9= l;_TA= _T9->hd;_TB= (struct _tuple2*)_TA;_TC= *_TB;_TD= _TC.f1;
+return _TD;_TL11F: _TE= l;
 # 667
-l= _T10->tl;goto _TL11E;_TL11D: _T11= & Cyc_Core_Not_found_val;_T12= (struct Cyc_Core_Not_found_exn_struct*)_T11;_rethrow(_T12);}
+l= _TE->tl;goto _TL11E;_TL11D: _TF= & Cyc_Core_Not_found_val;_T10= (struct Cyc_Core_Not_found_exn_struct*)_TF;_rethrow(_T10);}
 # 677
-struct Cyc_List_List*Cyc_List_delete_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;void*_T6;long _T7;struct Cyc_List_List*_T8;struct Cyc_List_List*_T9;struct Cyc_List_List*_TA;struct Cyc_List_List*_TB;struct Cyc_List_List*_TC;struct Cyc_List_List*_TD;struct Cyc_Core_Not_found_exn_struct*_TE;struct Cyc_Core_Not_found_exn_struct*_TF;
+struct Cyc_List_List*Cyc_List_delete_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);int(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;void*_T5;struct Cyc_List_List*_T6;struct Cyc_List_List*_T7;struct Cyc_List_List*_T8;struct Cyc_List_List*_T9;struct Cyc_List_List*_TA;struct Cyc_List_List*_TB;struct Cyc_Core_Not_found_exn_struct*_TC;struct Cyc_Core_Not_found_exn_struct*_TD;
 struct Cyc_List_List*prev=0;
 struct Cyc_List_List*iter=l;
 _TL121: if(iter!=0)goto _TL122;else{goto _TL123;}
-_TL122:{const struct _CycFn*_T10=cmp;_T1= _T10->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= iter;_T4= _T3->hd;_T5= x;_T6= _T2(_T10,_T4,_T5);_T7= (long)_T6;_T0= (int)_T7;}if(_T0!=0)goto _TL124;
-if(prev!=0)goto _TL126;_T8= iter;_T9= _T8->tl;
-return _T9;_TL126: _TA= prev;_TB= iter;
-_TA->tl= _TB->tl;_TC= l;
-return _TC;_TL124:
+_TL122:{const struct _CycFn*_TE=cmp;_T1= _TE->call;_T2= (int(*)(const struct _CycFn*self,void*,void*))_T1;_T3= iter;_T4= _T3->hd;_T5= x;_T0= _T2(_TE,_T4,_T5);}if(_T0!=0)goto _TL124;
+if(prev!=0)goto _TL126;_T6= iter;_T7= _T6->tl;
+return _T7;_TL126: _T8= prev;_T9= iter;
+_T8->tl= _T9->tl;_TA= l;
+return _TA;_TL124:
 # 687
- prev= iter;_TD= iter;
-iter= _TD->tl;goto _TL121;_TL123: _TE= & Cyc_Core_Not_found_val;_TF= (struct Cyc_Core_Not_found_exn_struct*)_TE;_rethrow(_TF);}
+ prev= iter;_TB= iter;
+iter= _TB->tl;goto _TL121;_TL123: _TC= & Cyc_Core_Not_found_val;_TD= (struct Cyc_Core_Not_found_exn_struct*)_TC;_rethrow(_TD);}
 # 693
-static int Cyc_List_ptrequal(void*x,void*y){int _T0;int _T1;_T0= x==y;_T1= !_T0;return _T1;}static int Cyc_List_ptrequal(void*,void*);static void*Cyc_List_ptrequal__entry(const struct _CycFn*self,void*a0,void*a1){return(void*)((long)Cyc_List_ptrequal(a0,a1));}static const struct _CycFn Cyc_List_ptrequal__fn={(void(*)(void))Cyc_List_ptrequal__entry,(void(*)(void))Cyc_List_ptrequal};
+static int Cyc_List_ptrequal(void*x,void*y){int _T0;int _T1;_T0= x==y;_T1= !_T0;return _T1;}static int Cyc_List_ptrequal(void*,void*);static int Cyc_List_ptrequal__entry(const struct _CycFn*self,void*a0,void*a1){return Cyc_List_ptrequal(a0,a1);}static const struct _CycFn Cyc_List_ptrequal__fn={(void(*)(void))Cyc_List_ptrequal__entry,(void(*)(void))Cyc_List_ptrequal};
 # 698
 struct Cyc_List_List*Cyc_List_delete(struct Cyc_List_List*l,void*x){const struct _CycFn*_T0;struct Cyc_List_List*_T1;void*_T2;struct Cyc_List_List*_T3;_T0= & Cyc_List_ptrequal__fn;_T1= l;_T2= x;_T3= Cyc_List_delete_cmp(_T0,_T1,_T2);return _T3;}
 # 702
-long Cyc_List_mem_assoc(struct Cyc_List_List*l,void*x){struct Cyc_List_List*_T0;void*_T1;struct _tuple2*_T2;struct _tuple2 _T3;void*_T4;void*_T5;struct Cyc_List_List*_T6;
+intptr_t Cyc_List_mem_assoc(struct Cyc_List_List*l,void*x){struct Cyc_List_List*_T0;void*_T1;struct _tuple2*_T2;struct _tuple2 _T3;void*_T4;void*_T5;intptr_t _T6;struct Cyc_List_List*_T7;intptr_t _T8;
 _TL12B: if(l!=0)goto _TL129;else{goto _TL12A;}
-_TL129: _T0= l;_T1= _T0->hd;_T2= (struct _tuple2*)_T1;_T3= _T2[0];_T4= _T3.f0;_T5= x;if(_T4!=_T5)goto _TL12C;
-return 1;_TL12C: _T6= l;
+_TL129: _T0= l;_T1= _T0->hd;_T2= (struct _tuple2*)_T1;_T3= _T2[0];_T4= _T3.f0;_T5= x;if(_T4!=_T5)goto _TL12C;_T6= (intptr_t)1;
+return _T6;_TL12C: _T7= l;
 # 703
-l= _T6->tl;goto _TL12B;_TL12A:
+l= _T7->tl;goto _TL12B;_TL12A: _T8= (intptr_t)0;
 # 706
- return 0;}
+return _T8;}
 # 711
-long Cyc_List_mem_assoc_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);void*(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;struct _tuple2*_T5;struct _tuple2 _T6;void*_T7;void*_T8;void*_T9;long _TA;struct Cyc_List_List*_TB;
+intptr_t Cyc_List_mem_assoc_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l,void*x){int _T0;void(*_T1)(void);int(*_T2)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T3;void*_T4;struct _tuple2*_T5;struct _tuple2 _T6;void*_T7;void*_T8;intptr_t _T9;struct Cyc_List_List*_TA;intptr_t _TB;
 _TL131: if(l!=0)goto _TL12F;else{goto _TL130;}
-_TL12F:{const struct _CycFn*_TC=cmp;_T1= _TC->call;_T2= (void*(*)(const struct _CycFn*self,void*,void*))_T1;_T3= l;_T4= _T3->hd;_T5= (struct _tuple2*)_T4;_T6= _T5[0];_T7= _T6.f0;_T8= x;_T9= _T2(_TC,_T7,_T8);_TA= (long)_T9;_T0= (int)_TA;}if(_T0!=0)goto _TL132;
-return 1;_TL132: _TB= l;
+_TL12F:{const struct _CycFn*_TC=cmp;_T1= _TC->call;_T2= (int(*)(const struct _CycFn*self,void*,void*))_T1;_T3= l;_T4= _T3->hd;_T5= (struct _tuple2*)_T4;_T6= _T5[0];_T7= _T6.f0;_T8= x;_T0= _T2(_TC,_T7,_T8);}if(_T0!=0)goto _TL132;_T9= (intptr_t)1;
+return _T9;_TL132: _TA= l;
 # 712
-l= _TB->tl;goto _TL131;_TL130:
+l= _TA->tl;goto _TL131;_TL130: _TB= (intptr_t)0;
 # 715
- return 0;}
+return _TB;}
 # 720
-struct Cyc_Core_Opt*Cyc_List_check_unique(const struct _CycFn*cmp,struct Cyc_List_List*x){struct Cyc_List_List*_T0;struct Cyc_List_List*_T1;int _T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,void*,void*);void*_T5;struct Cyc_List_List*_T6;void*_T7;void*_T8;long _T9;struct Cyc_Core_Opt*_TA;
+struct Cyc_Core_Opt*Cyc_List_check_unique(const struct _CycFn*cmp,struct Cyc_List_List*x){struct Cyc_List_List*_T0;struct Cyc_List_List*_T1;int _T2;void(*_T3)(void);int(*_T4)(const struct _CycFn*self,void*,void*);void*_T5;struct Cyc_List_List*_T6;void*_T7;struct Cyc_Core_Opt*_T8;
 _TL134: if(x!=0)goto _TL135;else{goto _TL136;}
 _TL135: _T0= x;{void*hd=_T0->hd;_T1= x;
 x= _T1->tl;
-if(x==0)goto _TL137;{const struct _CycFn*_TB=cmp;_T3= _TB->call;_T4= (void*(*)(const struct _CycFn*self,void*,void*))_T3;_T5= hd;_T6= x;_T7= _T6->hd;_T8= _T4(_TB,_T5,_T7);_T9= (long)_T8;_T2= (int)_T9;}if(_T2!=0)goto _TL137;{struct Cyc_Core_Opt*_TB=_cycalloc(sizeof(struct Cyc_Core_Opt));
-_TB->v= hd;_TA= (struct Cyc_Core_Opt*)_TB;}return _TA;_TL137:;}goto _TL134;_TL136:
+if(x==0)goto _TL137;{const struct _CycFn*_T9=cmp;_T3= _T9->call;_T4= (int(*)(const struct _CycFn*self,void*,void*))_T3;_T5= hd;_T6= x;_T7= _T6->hd;_T2= _T4(_T9,_T5,_T7);}if(_T2!=0)goto _TL137;{struct Cyc_Core_Opt*_T9=_cycalloc(sizeof(struct Cyc_Core_Opt));
+_T9->v= hd;_T8= (struct Cyc_Core_Opt*)_T9;}return _T8;_TL137:;}goto _TL134;_TL136:
 # 727
  return 0;}
 # 731
@@ -670,58 +670,58 @@ return _T9;}}
 struct Cyc_List_List*Cyc_List_from_array(struct _fat_ptr arr){struct Cyc_List_List*_T0;_T0= 
 Cyc_List_rfrom_array(Cyc_Core_heap_region,arr);return _T0;}
 # 757
-struct Cyc_List_List*Cyc_List_rtabulate(struct _RegionHandle*r,int n,const struct _CycFn*f){struct Cyc_List_List*_T0;struct _RegionHandle*_T1;void*_T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,void*);int _T5;long _T6;void*_T7;struct Cyc_List_List*_T8;
+struct Cyc_List_List*Cyc_List_rtabulate(struct _RegionHandle*r,int n,const struct _CycFn*f){struct Cyc_List_List*_T0;struct _RegionHandle*_T1;void*_T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,int);struct Cyc_List_List*_T5;
 struct Cyc_List_List*res=0;{
 int i=0;_TL144: if(i < n)goto _TL142;else{goto _TL143;}
-_TL142: _T1= r;{struct Cyc_List_List*_T9=_region_malloc(_T1,0U,sizeof(struct Cyc_List_List));{const struct _CycFn*_TA=f;_T3= _TA->call;_T4= (void*(*)(const struct _CycFn*self,void*))_T3;_T5= i;_T6= (long)_T5;_T7= (void*)_T6;_T2= _T4(_TA,_T7);}_T9->hd= _T2;_T9->tl= res;_T0= (struct Cyc_List_List*)_T9;}res= _T0;
+_TL142: _T1= r;{struct Cyc_List_List*_T6=_region_malloc(_T1,0U,sizeof(struct Cyc_List_List));{const struct _CycFn*_T7=f;_T3= _T7->call;_T4= (void*(*)(const struct _CycFn*self,int))_T3;_T2= _T4(_T7,i);}_T6->hd= _T2;_T6->tl= res;_T0= (struct Cyc_List_List*)_T6;}res= _T0;
 # 759
-i= i + 1;goto _TL144;_TL143:;}_T8= 
+i= i + 1;goto _TL144;_TL143:;}_T5= 
 # 761
-Cyc_List_imp_rev(res);return _T8;}
+Cyc_List_imp_rev(res);return _T5;}
 # 764
 struct Cyc_List_List*Cyc_List_tabulate(int n,const struct _CycFn*f){struct _RegionHandle*_T0;int _T1;const struct _CycFn*_T2;struct Cyc_List_List*_T3;_T0= Cyc_Core_heap_region;_T1= n;_T2= f;_T3= Cyc_List_rtabulate(_T0,_T1,_T2);return _T3;}
 # 766
-struct Cyc_List_List*Cyc_List_rtabulate_c(struct _RegionHandle*r,int n,const struct _CycFn*f,void*env){struct Cyc_List_List*_T0;struct _RegionHandle*_T1;void*_T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,void*,void*);void*_T5;int _T6;long _T7;void*_T8;struct Cyc_List_List*_T9;
+struct Cyc_List_List*Cyc_List_rtabulate_c(struct _RegionHandle*r,int n,const struct _CycFn*f,void*env){struct Cyc_List_List*_T0;struct _RegionHandle*_T1;void*_T2;void(*_T3)(void);void*(*_T4)(const struct _CycFn*self,void*,int);struct Cyc_List_List*_T5;
 struct Cyc_List_List*res=0;{
 int i=0;_TL148: if(i < n)goto _TL146;else{goto _TL147;}
-_TL146: _T1= r;{struct Cyc_List_List*_TA=_region_malloc(_T1,0U,sizeof(struct Cyc_List_List));{const struct _CycFn*_TB=f;_T3= _TB->call;_T4= (void*(*)(const struct _CycFn*self,void*,void*))_T3;_T5= env;_T6= i;_T7= (long)_T6;_T8= (void*)_T7;_T2= _T4(_TB,_T5,_T8);}_TA->hd= _T2;_TA->tl= res;_T0= (struct Cyc_List_List*)_TA;}res= _T0;
+_TL146: _T1= r;{struct Cyc_List_List*_T6=_region_malloc(_T1,0U,sizeof(struct Cyc_List_List));{const struct _CycFn*_T7=f;_T3= _T7->call;_T4= (void*(*)(const struct _CycFn*self,void*,int))_T3;_T2= _T4(_T7,env,i);}_T6->hd= _T2;_T6->tl= res;_T0= (struct Cyc_List_List*)_T6;}res= _T0;
 # 768
-i= i + 1;goto _TL148;_TL147:;}_T9= 
+i= i + 1;goto _TL148;_TL147:;}_T5= 
 # 770
-Cyc_List_imp_rev(res);return _T9;}
+Cyc_List_imp_rev(res);return _T5;}
 # 773
 struct Cyc_List_List*Cyc_List_tabulate_c(int n,const struct _CycFn*f,void*env){struct _RegionHandle*_T0;int _T1;const struct _CycFn*_T2;void*_T3;struct Cyc_List_List*_T4;_T0= Cyc_Core_heap_region;_T1= n;_T2= f;_T3= env;_T4= Cyc_List_rtabulate_c(_T0,_T1,_T2,_T3);return _T4;}
 # 775
-int Cyc_List_list_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l1,struct Cyc_List_List*l2){struct Cyc_List_List*_T0;unsigned _T1;struct Cyc_List_List*_T2;unsigned _T3;int _T4;void(*_T5)(void);void*(*_T6)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T7;void*_T8;struct Cyc_List_List*_T9;void*_TA;void*_TB;long _TC;int _TD;struct Cyc_List_List*_TE;struct Cyc_List_List*_TF;int _T10;
+int Cyc_List_list_cmp(const struct _CycFn*cmp,struct Cyc_List_List*l1,struct Cyc_List_List*l2){struct Cyc_List_List*_T0;unsigned _T1;struct Cyc_List_List*_T2;unsigned _T3;int _T4;void(*_T5)(void);int(*_T6)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T7;void*_T8;struct Cyc_List_List*_T9;void*_TA;int _TB;struct Cyc_List_List*_TC;struct Cyc_List_List*_TD;int _TE;
 _TL14C: if(l1!=0)goto _TL14D;else{goto _TL14B;}_TL14D: if(l2!=0)goto _TL14A;else{goto _TL14B;}
 # 778
 _TL14A: _T0= l1;_T1= (unsigned)_T0;_T2= l2;_T3= (unsigned)_T2;if(_T1!=_T3)goto _TL14E;
-return 0;_TL14E:{const struct _CycFn*_T11=cmp;_T5= _T11->call;_T6= (void*(*)(const struct _CycFn*self,void*,void*))_T5;_T7= l1;_T8= _T7->hd;_T9= l2;_TA= _T9->hd;_TB= _T6(_T11,_T8,_TA);_TC= (long)_TB;_T4= (int)_TC;}{
+return 0;_TL14E:{const struct _CycFn*_TF=cmp;_T5= _TF->call;_T6= (int(*)(const struct _CycFn*self,void*,void*))_T5;_T7= l1;_T8= _T7->hd;_T9= l2;_TA= _T9->hd;_T4= _T6(_TF,_T8,_TA);}{
 int i=_T4;
-if(i==0)goto _TL150;_TD= i;
-return _TD;_TL150:;}_TE= l1;
+if(i==0)goto _TL150;_TB= i;
+return _TB;_TL150:;}_TC= l1;
 # 776
-l1= _TE->tl;_TF= l2;l2= _TF->tl;goto _TL14C;_TL14B:
+l1= _TC->tl;_TD= l2;l2= _TD->tl;goto _TL14C;_TL14B:
 # 784
  if(l1==0)goto _TL152;
 return 1;_TL152:
- if(l2==0)goto _TL154;_T10= - 1;
-return _T10;_TL154:
+ if(l2==0)goto _TL154;_TE= - 1;
+return _TE;_TL154:
  return 0;}
 # 792
-long Cyc_List_list_prefix(const struct _CycFn*cmp,struct Cyc_List_List*l1,struct Cyc_List_List*l2){struct Cyc_List_List*_T0;unsigned _T1;struct Cyc_List_List*_T2;unsigned _T3;int _T4;void(*_T5)(void);void*(*_T6)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T7;void*_T8;struct Cyc_List_List*_T9;void*_TA;void*_TB;long _TC;struct Cyc_List_List*_TD;struct Cyc_List_List*_TE;int _TF;
+intptr_t Cyc_List_list_prefix(const struct _CycFn*cmp,struct Cyc_List_List*l1,struct Cyc_List_List*l2){struct Cyc_List_List*_T0;unsigned _T1;struct Cyc_List_List*_T2;unsigned _T3;intptr_t _T4;int _T5;void(*_T6)(void);int(*_T7)(const struct _CycFn*self,void*,void*);struct Cyc_List_List*_T8;void*_T9;struct Cyc_List_List*_TA;void*_TB;intptr_t _TC;struct Cyc_List_List*_TD;struct Cyc_List_List*_TE;int _TF;intptr_t _T10;
 _TL159: if(l1!=0)goto _TL15A;else{goto _TL158;}_TL15A: if(l2!=0)goto _TL157;else{goto _TL158;}
 # 795
-_TL157: _T0= l1;_T1= (unsigned)_T0;_T2= l2;_T3= (unsigned)_T2;if(_T1!=_T3)goto _TL15B;
-return 1;_TL15B:{const struct _CycFn*_T10=cmp;_T5= _T10->call;_T6= (void*(*)(const struct _CycFn*self,void*,void*))_T5;_T7= l1;_T8= _T7->hd;_T9= l2;_TA= _T9->hd;_TB= _T6(_T10,_T8,_TA);_TC= (long)_TB;_T4= (int)_TC;}
-if(_T4==0)goto _TL15D;
-return 0;_TL15D: _TD= l1;
+_TL157: _T0= l1;_T1= (unsigned)_T0;_T2= l2;_T3= (unsigned)_T2;if(_T1!=_T3)goto _TL15B;_T4= (intptr_t)1;
+return _T4;_TL15B:{const struct _CycFn*_T11=cmp;_T6= _T11->call;_T7= (int(*)(const struct _CycFn*self,void*,void*))_T6;_T8= l1;_T9= _T8->hd;_TA= l2;_TB= _TA->hd;_T5= _T7(_T11,_T9,_TB);}
+if(_T5==0)goto _TL15D;_TC= (intptr_t)0;
+return _TC;_TL15D: _TD= l1;
 # 793
-l1= _TD->tl;_TE= l2;l2= _TE->tl;goto _TL159;_TL158: _TF= l1==0;
+l1= _TD->tl;_TE= l2;l2= _TE->tl;goto _TL159;_TL158: _TF= l1==0;_T10= (intptr_t)_TF;
 # 800
-return _TF;}
+return _T10;}
 # 803
-struct Cyc_List_List*Cyc_List_rfilter_c(struct _RegionHandle*r,const struct _CycFn*f,void*env,struct Cyc_List_List*l){struct _RegionHandle*_T0;struct Cyc_List_List*_T1;struct Cyc_List_List*_T2;struct Cyc_List_List*_T3;long _T4;void(*_T5)(void);void*(*_T6)(const struct _CycFn*self,void*,void*);void*_T7;struct Cyc_List_List*_T8;void*_T9;void*_TA;long _TB;struct Cyc_List_List*_TC;struct _RegionHandle*_TD;struct Cyc_List_List*_TE;struct Cyc_List_List*_TF;struct Cyc_List_List*_T10;struct Cyc_List_List*_T11;struct Cyc_List_List*_T12;
+struct Cyc_List_List*Cyc_List_rfilter_c(struct _RegionHandle*r,const struct _CycFn*f,void*env,struct Cyc_List_List*l){struct _RegionHandle*_T0;struct Cyc_List_List*_T1;struct Cyc_List_List*_T2;struct Cyc_List_List*_T3;intptr_t _T4;void(*_T5)(void);void*(*_T6)(const struct _CycFn*self,void*,void*);void*_T7;struct Cyc_List_List*_T8;void*_T9;void*_TA;long _TB;struct Cyc_List_List*_TC;struct _RegionHandle*_TD;struct Cyc_List_List*_TE;struct Cyc_List_List*_TF;struct Cyc_List_List*_T10;struct Cyc_List_List*_T11;struct Cyc_List_List*_T12;
 if(l!=0)goto _TL15F;
 return 0;_TL15F: {
 # 807
@@ -729,7 +729,7 @@ struct Cyc_List_List*result;_T0= r;result= _region_malloc(_T0,0U,sizeof(struct C
 struct Cyc_List_List*end=result;
 struct Cyc_List_List*temp;
 _TL164: if(l!=0)goto _TL162;else{goto _TL163;}
-_TL162:{const struct _CycFn*_T13=f;_T5= _T13->call;_T6= (void*(*)(const struct _CycFn*self,void*,void*))_T5;_T7= env;_T8= l;_T9= _T8->hd;_TA= _T6(_T13,_T7,_T9);_TB= (long)_TA;_T4= (long)_TB;}if(!_T4)goto _TL165;_TD= r;{struct Cyc_List_List*_T13=_region_malloc(_TD,0U,sizeof(struct Cyc_List_List));_TE= l;
+_TL162:{const struct _CycFn*_T13=f;_T5= _T13->call;_T6= (void*(*)(const struct _CycFn*self,void*,void*))_T5;_T7= env;_T8= l;_T9= _T8->hd;_TA= _T6(_T13,_T7,_T9);_TB= (long)_TA;_T4= (intptr_t)_TB;}if(!_T4)goto _TL165;_TD= r;{struct Cyc_List_List*_T13=_region_malloc(_TD,0U,sizeof(struct Cyc_List_List));_TE= l;
 _T13->hd= _TE->hd;_T13->tl= 0;_TC= (struct Cyc_List_List*)_T13;}temp= _TC;_TF= end;
 _TF->tl= temp;
 end= temp;goto _TL166;_TL165: _TL166: _T10= l;
@@ -741,7 +741,7 @@ return _T12;}}}
 struct Cyc_List_List*Cyc_List_filter_c(const struct _CycFn*f,void*env,struct Cyc_List_List*l){struct _RegionHandle*_T0;const struct _CycFn*_T1;void*_T2;struct Cyc_List_List*_T3;struct Cyc_List_List*_T4;_T0= Cyc_Core_heap_region;_T1= f;_T2= env;_T3= l;_T4= 
 Cyc_List_rfilter_c(_T0,_T1,_T2,_T3);return _T4;}
 # 823
-struct Cyc_List_List*Cyc_List_rfilter(struct _RegionHandle*r,const struct _CycFn*f,struct Cyc_List_List*l){struct _RegionHandle*_T0;struct Cyc_List_List*_T1;struct Cyc_List_List*_T2;struct Cyc_List_List*_T3;long _T4;void(*_T5)(void);void*(*_T6)(const struct _CycFn*self,void*);struct Cyc_List_List*_T7;void*_T8;void*_T9;long _TA;struct Cyc_List_List*_TB;struct _RegionHandle*_TC;struct Cyc_List_List*_TD;struct Cyc_List_List*_TE;struct Cyc_List_List*_TF;struct Cyc_List_List*_T10;struct Cyc_List_List*_T11;
+struct Cyc_List_List*Cyc_List_rfilter(struct _RegionHandle*r,const struct _CycFn*f,struct Cyc_List_List*l){struct _RegionHandle*_T0;struct Cyc_List_List*_T1;struct Cyc_List_List*_T2;struct Cyc_List_List*_T3;intptr_t _T4;void(*_T5)(void);void*(*_T6)(const struct _CycFn*self,void*);struct Cyc_List_List*_T7;void*_T8;void*_T9;long _TA;struct Cyc_List_List*_TB;struct _RegionHandle*_TC;struct Cyc_List_List*_TD;struct Cyc_List_List*_TE;struct Cyc_List_List*_TF;struct Cyc_List_List*_T10;struct Cyc_List_List*_T11;
 if(l!=0)goto _TL167;
 return 0;_TL167: {
 # 827
@@ -749,7 +749,7 @@ struct Cyc_List_List*result;_T0= r;result= _region_malloc(_T0,0U,sizeof(struct C
 struct Cyc_List_List*end=result;
 struct Cyc_List_List*temp;
 _TL16C: if(l!=0)goto _TL16A;else{goto _TL16B;}
-_TL16A:{const struct _CycFn*_T12=f;_T5= _T12->call;_T6= (void*(*)(const struct _CycFn*self,void*))_T5;_T7= l;_T8= _T7->hd;_T9= _T6(_T12,_T8);_TA= (long)_T9;_T4= (long)_TA;}if(!_T4)goto _TL16D;_TC= r;{struct Cyc_List_List*_T12=_region_malloc(_TC,0U,sizeof(struct Cyc_List_List));_TD= l;
+_TL16A:{const struct _CycFn*_T12=f;_T5= _T12->call;_T6= (void*(*)(const struct _CycFn*self,void*))_T5;_T7= l;_T8= _T7->hd;_T9= _T6(_T12,_T8);_TA= (long)_T9;_T4= (intptr_t)_TA;}if(!_T4)goto _TL16D;_TC= r;{struct Cyc_List_List*_T12=_region_malloc(_TC,0U,sizeof(struct Cyc_List_List));_TD= l;
 _T12->hd= _TD->hd;_T12->tl= 0;_TB= (struct Cyc_List_List*)_T12;}temp= _TB;_TE= end;
 _TE->tl= temp;
 end= temp;goto _TL16E;_TL16D: _TL16E: _TF= l;

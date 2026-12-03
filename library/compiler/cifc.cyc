@@ -242,14 +242,13 @@ static type_t expand_c_type(Tc::tc_context_t ctx, seg_t loc, tenv_t te, Toc::toc
 }
 
 static bool is_boxed_kind(type_t t) {
-  // int, long, region, tag_t, non-fat ptrs
+  // intptr_t, region, non-fat ptrs
   switch (t) {
     case &AppType(tc, ts):
       switch (tc) {
         case &IntCon(_, sz):
-          return sz == Int_sz || sz == Long_sz;
+          return Tcutil::is_word_size(sz);
         case &RgnHandleCon:
-        case &TagCon:
           return true;
         default:
           return false;

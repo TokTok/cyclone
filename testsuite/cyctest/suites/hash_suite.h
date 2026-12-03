@@ -11,9 +11,9 @@ void end() {
 }
 
 
-int hash_int(int i) { return i; }
+int hash_int(intptr_t i) { return (int)i; }
 void hashtable_test() {
-  table_t<int,int> x = Hashtable::create(17,int_cmp,hash_int);
+  table_t<intptr_t,intptr_t> x = Hashtable::create(17,int_cmp,hash_int);
   Hashtable::insert(x,1,2);
   Hashtable::insert(x,-4,445);
   Hashtable::insert(x,300,2828);

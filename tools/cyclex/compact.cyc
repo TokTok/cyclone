@@ -20,11 +20,13 @@ struct Lex_tables {
   int ?check;    // Check (compacted)
 };
 
+static int hash_intptr(intptr_t x) { return (int)x; }
+
 // Determine the integer occurring most frequently in an array
 static int most_frequent_elt(int ?v) {
   region rgn; {
-  Hashtable::table_t<int,int@> frequencies =
-    Hashtable::create(17, intcmp, identity);
+  Hashtable::table_t<intptr_t,int@> frequencies =
+    Hashtable::create(17, intptrcmp, hash_intptr);
   int max_freq  = 0;
   int most_freq = 0;
   for(int i=0; i < numelts(v); ++i) {
