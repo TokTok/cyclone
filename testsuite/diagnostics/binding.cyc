@@ -1,0 +1,94 @@
+// Name resolution (`binding.cyc`).
+void vararg_without_name(int x, ...int) {}  // expect-error {{missing name for vararg}}
+
+datatype D1 { A1 };
+datatype D2 { A2 };
+void field_of_other_datatype(datatype D2.A1 x);  // expect-error {{A1 is a variant of D2 not D1 (shadowing not yet implemented properly)}}
+
+struct S1 { int x; };
+void struct_as_union(union S1 *x);  // expect-error {{struct vs. union mismatch with earlier declaration}}
+
+union U1 { int x; };
+void untagged_as_tagged(@tagged union U1 *x);  // expect-error {{@tagged mismatch with earlier declaration}}
+
+void struct_tag_pattern(struct S1 *x) {
+  switch (x) {
+  case S1: break;  // expect-error {{struct tag used without arguments in pattern}}
+  default: break;
+  }
+}
+
+enum E1 { K1 };
+void enum_tag_with_arguments(enum E1 x) {
+  switch (x) {
+  case K1(y): break;  // expect-error {{enum tag used with arguments in pattern}}
+  default: break;
+  }
+}
+
+void unknown_constructor(int x) {
+  switch (x) {
+  case nothing(y): break;  // expect-error {{nothing is not a constructor in pattern}}
+  default: break;
+  }
+}
+
+void unknown_aggregate(struct S1 *x) {
+  switch (x) {
+  case &Undef{.x = y}: break;  // expect-error {{Undef is an undefined aggregate}}
+  default: break;
+  }
+}
+
+let toplevel_let = 3;  // expect-error {{let not allowed at top-level}}
+
+void nested_typedef() {
+  typedef int t;  // expect-error {{nested type definitions are not yet supported}}
+  t x;  // expect-error {{unbound typdef name t}}
+}
+
+void nested_struct() {
+  struct S { int x; };  // expect-error {{nested type definitions are not yet supported}}
+}
+
+void nested_enum() {
+  enum E { K };  // expect-error {{nested type definitions are not yet supported}}
+}
+
+extern "C include" {
+  int c1(int x) { return x; }
+} cyclone_override {
+  int c1(int x) { return x; }  // expect-error {{Function declaration not permitted within cyclone_override block}}
+} export { c1 }
+
+extern "C include" {
+  int c2(int x) { return x; }
+} cyclone_override {
+  datatype Override { OK };
+} export { * }  // expect-error {{Unexpected binding from extern C Include}}
+
+int unknown_namespace() {
+  return NoSuchNamespace::x;  // expect-error {{namespace NoSuchNamespace not found}} expect-error {{undeclared identifier NoSuchNamespace::x}}
+}
+
+region top_level;  // expect-error {{region not allowed at top-level}}
+
+unsigned top_level_statement = ({ unsigned x = 1; x; });  // expect-error {{statement expression not allowed at top-level}}
+
+// A type or a clause can't run code.
+datatype exn { Thrown };
+extern unsigned bound_n;
+extern unsigned bound_m;
+void bound_increment(int *@numelts(bound_n++) p);  // expect-error {{increment is not allowed in a type}}
+void bound_assign(int *@numelts(bound_n = 2) p);  // expect-error {{assignment is not allowed in a type}}
+void bound_new(int *@numelts(sizeof(new 1U)) p);  // expect-error {{allocation is not allowed in a type}}
+void bound_malloc(int *@numelts(sizeof(malloc(1))) p);  // expect-error {{allocation is not allowed in a type}}
+void bound_swap(int *@numelts(sizeof(bound_n :=: bound_m)) p);  // expect-error {{swap is not allowed in a type}}
+void bound_throw(int *@numelts(sizeof(throw new Thrown)) p);  // expect-error {{throw is not allowed in a type}}
+void bound_asm(int *@numelts(sizeof(asm(""))) p);  // expect-error {{asm is not allowed in a type}}
+void bound_statement(int *@numelts(({ unsigned y = 2; y; })) p);  // expect-error {{statement expression is not allowed in a type}}
+void bound_requires(unsigned n) @requires(n++ > 0);  // expect-error {{increment is not allowed in @requires}}
+int bound_aligned __attribute__((aligned(bound_n++)));  // expect-error {{increment is not allowed in an attribute}}
+void bound_local() {
+  int x[bound_n = 2];  // expect-error {{assignment is not allowed in a type}}
+}

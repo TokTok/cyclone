@@ -1,0 +1,9 @@
+// Constant evaluation (`evexp.cyc`).
+
+int left_shift[1 << -1];  // expect-warning {{left shift count is negative}}
+
+int right_shift[8 >> -1];  // expect-warning {{right shift count is negative}}
+
+// The prover mustn't divide by 0 when it knows the divisor.
+int prover_div_zero(int *@numelts(4) a, unsigned y) @requires(y == 0) { return a[5U / y]; }
+int prover_mod_zero(int *@numelts(4) a, unsigned y) @requires(y == 0) { return a[5U % y]; }

@@ -1,0 +1,36 @@
+// Constant evaluation (`evexp.cyc`).
+
+int div_zero[1 / 0];  // expect-error {{division by zero in constant expression}}
+
+int mod_zero[5 % 0];  // expect-error {{division by zero in constant expression}}
+
+enum Div_zero { DIV_ZERO = 1 / 0 };  // expect-error {{division by zero in constant expression}}
+
+struct Div_zero_width { int x : 3 / 0; };  // expect-error {{division by zero in constant expression}}
+
+void div_zero_case(int x) {
+  switch (x) {
+    case 1 / 0: break;  // expect-error {{division by zero in constant expression}}
+    default: break;
+  }
+}
+
+extern int aligned_div_zero __attribute__((aligned(1 / 0)));  // expect-error {{division by zero in constant expression}}
+
+struct Aligned_div_zero {
+  int x __attribute__((aligned(1 / 0)));  // expect-error {{division by zero in constant expression}}
+};
+
+void aligned_div_zero_local() {
+  int x __attribute__((aligned(1 / 0)));  // expect-error {{division by zero in constant expression}}
+}
+
+unsigned alignment;
+extern int aligned_variable __attribute__((aligned(alignment)));  // expect-error {{aligned attribute does not have a constant argument}}
+extern int aligned_sizeof __attribute__((aligned(sizeof(double))));
+
+// INT_MIN / -1 overflows. The compiler mustn't trap on it.
+int div_overflow[(-2147483647 - 1) / -1];
+int mod_overflow[(-2147483647 - 1) % -1 + 1];
+int div_overflow_clause(int x) @requires(x == (-2147483647 - 1) / -1) { return x; }
+int mod_overflow_clause(int x) @requires(x == (-2147483647 - 1) % -1) { return x; }

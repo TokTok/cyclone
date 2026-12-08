@@ -4,7 +4,7 @@
 #    name = "mmap_test",
 #    size = "small",
 #    srcs = ["mmap_test.cyc"],
-#    args = ["$(location test_file.txt)"],
+#    args = ["$(rootpath test_file.txt)"],
 #    data = ["test_file.txt"],
 #    deps = ["//cyclone/library/std"],
 #)
